@@ -1,0 +1,3714 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PİKSEL FONU — 1.000 × 1.000 Dijital Reklam Panosu</title>
+  <meta name="description" content="Okul Öncesi Öğretmenliği öğrencisinin üniversite masraflarını kendi emeğiyle karşılamak için kurduğu 1.000 x 1.000 piksellik dijital reklam ve anı panosu." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Supabase JS v2 SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --bg-0: #05070d;
+      --bg-1: #0b101d;
+      --bg-2: #11182b;
+      --bg-3: #18223a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(0, 240, 255, 0.35);
+      --text-0: #f8fafc;
+      --text-1: #cbd5e1;
+      --text-2: #8a9bb5;
+      --neon-cyan: #00f0ff;
+      --neon-purple: #a855f7;
+      --neon-green: #10b981;
+      --neon-amber: #f59e0b;
+      --neon-red: #ef4444;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-glow: 0 0 24px rgba(0, 240, 255, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-0);
+      color: var(--text-0);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(0, 240, 255, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 4%, rgba(168, 85, 247, 0.08), transparent 36%);
+    }
+
+    /* Demo Uyarı Şeridi */
+    .demo-banner {
+      display: none;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(168, 85, 247, 0.16));
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 12px;
+      padding: 7px 14px;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .demo-banner.visible { display: block; }
+    .demo-banner strong { color: #fff; }
+
+    /* Üst Header & Fon İlerleme Çubuğu */
+    .topbar {
+      background: rgba(11, 16, 29, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-0);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(168, 85, 247, 0.28));
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      display: grid;
+      grid-template-columns: repeat(2, 8px);
+      gap: 3px;
+      place-content: center;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+      flex-shrink: 0;
+    }
+    .brand-icon span {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--neon-cyan);
+    }
+    .brand-icon span:nth-child(2) { background: var(--neon-purple); }
+    .brand-icon span:nth-child(3) { background: rgba(255,255,255,0.85); }
+    .brand-icon span:nth-child(4) { background: var(--neon-green); }
+
+    .brand-text h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+    .brand-text h1 span { color: var(--neon-cyan); }
+    .brand-text p {
+      font-size: 11.5px;
+      color: var(--text-2);
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-0);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: rgba(0, 240, 255, 0.45);
+      background: var(--bg-3);
+      transform: translateY(-1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00d4e8, #7c3aed);
+      border-color: rgba(0, 240, 255, 0.6);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #00f0ff, #9333ea);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.4);
+    }
+
+    .btn-success {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+    .btn-success:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.3);
+      border-color: #10b981;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: #ef4444;
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-1);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--border);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    /* Fon İlerleme Paneli */
+    .fund-panel {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 12px;
+      background: rgba(17, 24, 43, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+    }
+
+    .fund-progress-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .fund-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fund-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
+      display: inline-block;
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .fund-numbers {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--text-0);
+    }
+    .fund-numbers strong {
+      color: var(--neon-cyan);
+      font-size: 15px;
+    }
+    .fund-numbers .pct-badge {
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--neon-cyan);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(2, 6, 23, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-green));
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fund-stats-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border-left: 1px solid var(--border);
+      padding-left: 12px;
+    }
+
+    .stat-mini {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .stat-mini-label {
+      font-size: 10.5px;
+      color: var(--text-2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-mini-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-0);
+      margin-top: 2px;
+    }
+    .stat-mini-sub {
+      font-size: 10.5px;
+      color: var(--text-2);
+    }
+    .tier-highlight {
+      color: var(--neon-cyan);
+    }
+
+    /* Pano Araç Çubuğu */
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 16px 14px;
+      gap: 10px;
+    }
+
+    .board-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .segmented button.active {
+      background: rgba(0, 240, 255, 0.16);
+      color: var(--neon-cyan);
+      box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.35);
+    }
+
+    .zoom-readout {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-1);
+      min-width: 46px;
+      text-align: center;
+    }
+
+    .selection-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .selection-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      color: var(--neon-cyan);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+    .selection-pill.visible { display: inline-flex; align-items: center; gap: 6px; }
+    .selection-pill.invalid {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    /* Canvas Alanı */
+    .board-stage {
+      position: relative;
+      flex: 1;
+      min-height: 500px;
+      height: calc(100dvh - 255px);
+      background: #04060b;
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.85), var(--shadow-glow);
+    }
+
+    #boardCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    #boardCanvas.pan-mode { cursor: grab; }
+    #boardCanvas.pan-mode.grabbing { cursor: grabbing; }
+    #boardCanvas.pointer-ad { cursor: pointer; }
+
+    .coords-hud {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(5, 7, 13, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-1);
+      pointer-events: none;
+      display: flex;
+      gap: 10px;
+    }
+
+    .legend-hud {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(5, 7, 13, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Tooltip */
+    .board-tooltip {
+      position: fixed;
+      z-index: 60;
+      width: 280px;
+      max-width: calc(100vw - 24px);
+      background: rgba(11, 16, 29, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.65), 0 0 22px rgba(0, 240, 255, 0.14);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      display: none;
+    }
+    .board-tooltip.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .board-tooltip.interactive {
+      pointer-events: auto;
+    }
+
+    .tt-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .tt-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-0);
+      object-fit: contain;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      overflow: hidden;
+    }
+    .tt-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .tt-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-0);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .tt-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      margin-top: 3px;
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+    .tt-badge.pending {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .tt-msg {
+      font-size: 12.5px;
+      color: var(--text-1);
+      line-height: 1.45;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+    .tt-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-2);
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+    }
+    .tt-link-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 6px 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .admin-trigger {
+      background: transparent;
+      border: none;
+      color: rgba(138, 155, 181, 0.45);
+      font-size: 11.5px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: color 0.15s;
+    }
+    .admin-trigger:hover { color: var(--neon-cyan); }
+
+    /* Modallar */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: calc(100dvh - 32px);
+      background: var(--bg-1);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 32px rgba(0, 240, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 0.2s ease;
+    }
+    .modal-card.wide { max-width: 920px; }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(17, 24, 43, 0.75);
+    }
+    .modal-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-close {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      color: var(--text-1);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover {
+      border-color: var(--neon-cyan);
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Paket Kartları */
+    .package-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .package-card {
+      background: var(--bg-2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: left;
+      color: var(--text-0);
+      font-family: inherit;
+      position: relative;
+    }
+    .package-card:hover { border-color: rgba(0, 240, 255, 0.4); }
+    .package-card.selected {
+      border-color: var(--neon-cyan);
+      background: linear-gradient(145deg, rgba(0, 240, 255, 0.1), rgba(168, 85, 247, 0.1));
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+    }
+    .package-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .package-card p {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.4;
+    }
+    .pkg-req {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text-1);
+    }
+
+    .tiktok-bonus-badge {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(0, 240, 255, 0.14));
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #f3e8ff;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .warn-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Form Elemanları */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+    .form-control {
+      width: 100%;
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-0);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-control:focus { border-color: var(--neon-cyan); }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .swatch-btn:hover { transform: scale(1.1); }
+    .swatch-btn.active { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.45); }
+    input[type="color"].color-picker-native {
+      width: 34px;
+      height: 30px;
+      border: 1px solid var(--border);
+      background: var(--bg-0);
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .upload-zone {
+      border: 1.5px dashed rgba(0, 240, 255, 0.38);
+      background: rgba(0, 240, 255, 0.04);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .upload-zone:hover { background: rgba(0, 240, 255, 0.08); }
+    .upload-preview {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-0);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 22px;
+      color: var(--text-2);
+    }
+    .upload-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Fiyat Özet Kutusu */
+    .price-summary-box {
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-1);
+    }
+    .price-row.total {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-0);
+    }
+    .price-row.total strong {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--neon-cyan);
+    }
+
+    /* Ödeme & Tapu Ekranı */
+    .payment-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .order-code-box {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .order-code-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      letter-spacing: 0.06em;
+    }
+
+    .iban-card {
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .iban-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .deed-preview-card {
+      background: var(--bg-0);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .deed-preview-img {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      background: #04060b;
+    }
+
+    /* Hikâye & Fiyat Tablosu */
+    .story-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-1);
+    }
+    .story-prose strong { color: var(--text-0); }
+    .story-quote {
+      border-left: 3px solid var(--neon-cyan);
+      background: rgba(0, 240, 255, 0.06);
+      padding: 12px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-0);
+      font-size: 13.5px;
+    }
+
+    .tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .tier-table th, .tier-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tier-table th {
+      color: var(--text-2);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tier-table tr.active-tier {
+      background: rgba(0, 240, 255, 0.09);
+    }
+    .tier-table tr.active-tier td:first-child {
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    /* Admin Paneli */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .admin-stat-card {
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+    .admin-stat-card span { font-size: 11px; color: var(--text-2); display: block; }
+    .admin-stat-card strong { font-family: 'JetBrains Mono', monospace; font-size: 16px; color: var(--text-0); margin-top: 4px; display: block; }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .admin-item {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .admin-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-0);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      text-align: center;
+      padding: 4px;
+    }
+    .admin-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .admin-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .admin-info-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .status-pill.pending { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .status-pill.approved { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .admin-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Toast Bildirimleri */
+    .toast-container {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      background: rgba(11, 16, 29, 0.96);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--neon-cyan);
+      color: var(--text-0);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+      animation: toastIn 0.2s ease;
+    }
+    .toast.error { border-left-color: var(--neon-red); border-color: rgba(239,68,68,0.45); }
+    .toast.success { border-left-color: var(--neon-green); border-color: rgba(16,185,129,0.45); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Mobil Uyumluluk */
+    @media (max-width: 900px) {
+      .fund-panel { grid-template-columns: 1fr; }
+      .fund-stats-col {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 8px;
+      }
+      .payment-layout { grid-template-columns: 1fr; }
+      .admin-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 12px; }
+      .workspace { padding: 8px 10px 12px; }
+      .board-stage { height: calc(100dvh - 300px); min-height: 410px; }
+      .package-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .admin-item { grid-template-columns: 1fr; }
+      .admin-actions { flex-direction: row; }
+      .legend-hud { display: none; }
+      .hint-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Demo Modu Bilgi Şeridi (Supabase bilgileri girilince otomatik gizlenir) -->
+  <div id="demoBanner" class="demo-banner">
+    <strong>Önizleme Modu Aktif:</strong> <code>SUPABASE_URL</code> ve <code>SUPABASE_ANON_KEY</code> sabitlerini doldurduğunda veriler gerçek Supabase veritabanına bağlanacak. Şu an tüm özellikleri (seçim, sipariş, Piksel Tapusu, #admin paneli) yerelde test edebilirsin.
+  </div>
+
+  <!-- Üst Menü ve Canlı Üniversite Fonu Çubuğu -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <a href="#" class="brand" id="brandResetBtn">
+          <div class="brand-icon" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="brand-text">
+            <h1>PİKSEL<span>FONU</span></h1>
+            <p>1.000 × 1.000 Piksel • Üniversite Emeği Dijital Reklam Panosu</p>
+          </div>
+        </a>
+
+        <nav class="nav-actions">
+          <button type="button" class="btn btn-sm" id="openStoryBtn">Neden Yapıyorum?</button>
+          <button type="button" class="btn btn-sm" id="openPricingBtn">Fiyat Dilimleri</button>
+          <button type="button" class="btn btn-primary btn-sm" id="quickBuyBtn">Alan Seç &amp; Yerini Al</button>
+        </nav>
+      </div>
+
+      <!-- Üniversite Fonu Hedefi İlerleme Çubuğu -->
+      <div class="fund-panel" aria-label="Üniversite Fonu İlerleme Durumu">
+        <div class="fund-progress-col">
+          <div class="fund-header">
+            <span class="fund-title">
+              <span class="pulse-dot"></span>
+              Üniversite Fonu Hedefi (Kira, Kitap &amp; Yaşam)
+            </span>
+            <span class="fund-numbers">
+              <strong id="fundCollected">0 TL</strong> / <span id="fundGoalText">180.000 TL</span>
+              <span class="pct-badge" id="fundPercent">%0,0</span>
+            </span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="fundProgressBar"></div>
+          </div>
+        </div>
+
+        <div class="fund-stats-col">
+          <div class="stat-mini">
+            <span class="stat-mini-label">Satılan Blok</span>
+            <span class="stat-mini-val" id="statSoldBlocks">0 / 10.000</span>
+            <span class="stat-mini-sub" id="statSoldPixels">0 piksel dolu</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-mini-label">Kalan Alan</span>
+            <span class="stat-mini-val" id="statRemainBlocks">10.000 blok</span>
+            <span class="stat-mini-sub" id="statRemainPixels">1.000.000 px boş</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-mini-label">Aktif Dilim</span>
+            <span class="stat-mini-val tier-highlight" id="statCurrentPrice">40 TL/blok</span>
+            <span class="stat-mini-sub" id="statCurrentTier">Kurucu Dilim</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana Pano Çalışma Alanı -->
+  <main class="workspace">
+    <div class="board-toolbar">
+      <div class="toolbar-group">
+        <div class="segmented" role="group" aria-label="Etkileşim Modu">
+          <button type="button" id="modeSelectBtn" class="active">⬚ Blok Seç</button>
+          <button type="button" id="modePanBtn">✋ Gezin</button>
+        </div>
+
+        <button type="button" class="btn btn-sm" id="zoomOutBtn" title="Uzaklaştır">−</button>
+        <span class="zoom-readout" id="zoomReadout">100%</span>
+        <button type="button" class="btn btn-sm" id="zoomInBtn" title="Yakınlaştır">+</button>
+        <button type="button" class="btn btn-sm" id="zoomFitBtn" title="Panoyu Sığdır">Sığdır</button>
+        <button type="button" class="btn btn-sm" id="refreshBoardBtn" title="Panoyu Yenile">↻</button>
+      </div>
+
+      <div class="selection-bar">
+        <span class="hint-text" id="toolbarHint">Boş bir alana tıkla veya sürükleyerek dikdörtgen seç.</span>
+        <div class="selection-pill" id="selectionPill"></div>
+        <button type="button" class="btn btn-sm btn-ghost" id="clearSelectionBtn" style="display:none;">Temizle</button>
+        <button type="button" class="btn btn-sm btn-primary" id="openOrderModalBtn" style="display:none;">Bu Alanı Rezerve Et →</button>
+      </div>
+    </div>
+
+    <div class="board-stage" id="boardStage">
+      <canvas id="boardCanvas"></canvas>
+
+      <div class="coords-hud" id="coordsHud">
+        <span>X: 0</span>
+        <span>Y: 0</span>
+        <span>Blok: (0, 0)</span>
+      </div>
+
+      <div class="legend-hud">
+        <span class="legend-item"><span class="legend-dot" style="background:#00f0ff;"></span> Seçim</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> Onay Bekliyor</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> Çakışma</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Alt Bilgi -->
+  <footer class="site-footer">
+    <span>© 2026 PİKSEL FONU • 10.000 Blokluk Bağımsız Öğrenci Projesi</span>
+    <div>
+      <button type="button" class="admin-trigger" id="hiddenAdminBtn" title="Yönetici Girişi">⚙ Yönetim</button>
+    </div>
+  </footer>
+
+  <!-- Reklam Bilgi Tooltip'i -->
+  <div class="board-tooltip" id="boardTooltip" role="tooltip"></div>
+
+  <!-- MODAL 1: Neden Yapıyorum? -->
+  <div class="modal-backdrop" id="storyModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Neden Yapıyorum?</h2>
+        <button type="button" class="modal-close" data-close="storyModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="story-prose">
+          <p>
+            Merhaba. <strong>Okul Öncesi Öğretmenliği</strong> okuyan bir üniversite öğrencisiyim. Kira, kitap, ulaşım ve temel yaşam giderlerimi kimseye yük olmadan, kendi emeğim ve ürettiğim bir dijital proje üzerinden karşılamak için bu panoyu kurdum.
+          </p>
+          <div class="story-quote">
+            Burada bağış toplamıyorum; ortaya kalıcı bir dijital reklam vitrini, anı duvarı ve sosyal medya görünürlüğü koyuyorum.
+          </div>
+          <p>
+            Pano tam <strong>1.000 × 1.000 piksel</strong> boyutunda ve <strong>10×10 piksellik 10.000 bloktan</strong> oluşuyor. İster 1 blokluk bir öğrenci/anı izi bırakabilir, ister işletmenin logosunu 4+ blokluk vitrine yerleştirerek günlük paylaşacağım TikTok/Reels yerleştirme videolarında yerini alabilirsin.
+          </p>
+          <p>
+            Her katkı doğrudan <strong>180.000 TL'lik yıllık üniversite fonu hedefine</strong> eklenir ve alım yaptığın anda sana özel koordinatlı <strong>Dijital Piksel Tapusu</strong> otomatik üretilir. Destek olan, paylaşan veya sadece meraktan gelip inceleyen herkese teşekkürler.
+          </p>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-primary" data-close="storyModal">Panoya Dön</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Kademeli Fiyat Dilimleri -->
+  <div class="modal-backdrop" id="pricingModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Kademeli Fiyat Dilimleri</h2>
+        <button type="button" class="modal-close" data-close="pricingModal">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13.5px; color:var(--text-1); line-height:1.55;">
+          Pano doldukça ve proje daha fazla görünürlük kazandıkça birim blok fiyatı otomatik olarak bir üst dilime geçer. Erken gelenler en avantajlı fiyattan kalıcı yerini alır.
+        </p>
+
+        <table class="tier-table" id="tierTable">
+          <thead>
+            <tr>
+              <th>Dilim</th>
+              <th>Blok Aralığı</th>
+              <th>Birim Fiyat</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody id="tierTableBody"></tbody>
+        </table>
+
+        <div class="tiktok-bonus-badge">
+          <span style="font-size:18px;">🎬</span>
+          <div>
+            <strong>Marka / Esnaf Vitrini Bonusu (4+ Blok):</strong> Logonuzu 20×20 piksel ve üzeri bir alana yerleştirdiğinizde, günlük TikTok/Reels pano güncelleme videosunda markanız eklenirken hesabınız etiketlenir.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Reklam / Anı Bloğu Ekleme Formu -->
+  <div class="modal-backdrop" id="orderModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Alanını Özelleştir</h2>
+        <button type="button" class="modal-close" data-close="orderModal">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- Paket Seçimi -->
+        <div class="package-grid">
+          <button type="button" class="package-card selected" id="pkgIndividualBtn" data-pkg="individual">
+            <h3>✨ Bireysel / Anı Bloğu</h3>
+            <p>Renk seç, kısa yazı veya kullanıcı adını bırak, profiline yönlendir.</p>
+            <span class="pkg-req">1+ Blok (10×10 px ve üzeri)</span>
+          </button>
+          <button type="button" class="package-card" id="pkgBrandBtn" data-pkg="brand">
+            <h3>🏪 Marka / Esnaf Vitrini</h3>
+            <p>Logo yükle, web/Instagram linki ekle, vitrinde öne çık.</p>
+            <span class="pkg-req">4+ Blok (20×20 px ve üzeri)</span>
+          </button>
+        </div>
+
+        <!-- Marka Bonusu Rozeti -->
+        <div class="tiktok-bonus-badge" id="brandBonusBox" style="display:none;">
+          <span style="font-size:18px;">🎬</span>
+          <div>
+            <strong>Bonus Aktif:</strong> Günlük TikTok/Reels videosunda panoya yerleştirilirken markan/hesabın etiketlenme bonusu dahil!
+          </div>
+        </div>
+
+        <!-- 4 Bloktan Küçük Seçim Uyarısı -->
+        <div class="warn-box" id="brandMinBlocksWarn" style="display:none;">
+          <span>Marka / Esnaf Vitrini için en az <strong>4 blok (20×20 px)</strong> seçmelisin. Şu an seçili: <strong id="warnCurrentBlocks">1</strong> blok.</span>
+          <button type="button" class="btn btn-sm btn-primary" id="autoExpandBrandBtn">Otomatik 2×2 Yap</button>
+        </div>
+
+        <form id="orderForm" class="form-grid" novalidate>
+          <div class="form-group full">
+            <label for="adTitle">Adın / Kullanıcı Adın veya Marka Adı *</label>
+            <input type="text" id="adTitle" class="form-control" maxlength="50" placeholder="Örn: @kullaniciadi veya Kahraman Kafe" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="adUrl">Yönlendirme Linki (Web Sitesi / Instagram / X) *</label>
+            <input type="url" id="adUrl" class="form-control" maxlength="200" placeholder="https://instagram.com/hesabin" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="adMessage">Kısa Mesaj / Slogan (Üzerine gelince görünür)</label>
+            <input type="text" id="adMessage" class="form-control" maxlength="110" placeholder="Örn: Yolun açık olsun! veya Gaziantep'in en taze kahvesi" />
+          </div>
+
+          <!-- Bireysel Alanlar -->
+          <div class="form-group" id="fieldLabelGroup">
+            <label for="adLabel">Blok İçi Kısa Etiket (Opsiyonel)</label>
+            <input type="text" id="adLabel" class="form-control" maxlength="16" placeholder="Örn: AYŞE, GS, 2026" />
+          </div>
+
+          <div class="form-group" id="fieldColorGroup">
+            <label>Blok Arka Plan Rengi</label>
+            <div class="color-row" id="colorSwatches">
+              <button type="button" class="swatch-btn active" data-color="#00f0ff" style="background:#00f0ff;"></button>
+              <button type="button" class="swatch-btn" data-color="#a855f7" style="background:#a855f7;"></button>
+              <button type="button" class="swatch-btn" data-color="#10b981" style="background:#10b981;"></button>
+              <button type="button" class="swatch-btn" data-color="#f59e0b" style="background:#f59e0b;"></button>
+              <button type="button" class="swatch-btn" data-color="#ec4899" style="background:#ec4899;"></button>
+              <button type="button" class="swatch-btn" data-color="#3b82f6" style="background:#3b82f6;"></button>
+              <button type="button" class="swatch-btn" data-color="#111827" style="background:#111827; border:1px solid #475569;"></button>
+              <button type="button" class="swatch-btn" data-color="#ffffff" style="background:#ffffff;"></button>
+              <input type="color" id="adColor" class="color-picker-native" value="#00f0ff" title="Özel renk seç" />
+            </div>
+          </div>
+
+          <!-- Marka Logo Yükleme Alanı -->
+          <div class="form-group full" id="fieldLogoGroup" style="display:none;">
+            <label>Logo / Görsel Yükle (PNG, JPG, WEBP — Maks. 2 MB) *</label>
+            <label class="upload-zone" for="adLogoInput">
+              <div class="upload-preview" id="logoPreviewBox">🖼️</div>
+              <div style="flex:1;">
+                <div style="font-size:13px; font-weight:600; color:var(--text-0);" id="logoFileName">Görsel seçmek için tıkla</div>
+                <div style="font-size:11.5px; color:var(--text-2); margin-top:3px;">Seçtiğin alanın en-boy oranına bozulmadan otomatik uyarlanır.</div>
+              </div>
+              <input type="file" id="adLogoInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+            </label>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:12px; color:var(--text-2);">Görsel Sığdırma Modu:</span>
+              <div class="segmented" id="logoFitToggle">
+                <button type="button" class="active" data-fit="contain">Logoyu Tam Sığdır</button>
+                <button type="button" data-fit="cover">Alanı Doldur</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fiyat & Koordinat Özeti -->
+          <div class="form-group full">
+            <div class="price-summary-box" id="orderPriceSummary"></div>
+          </div>
+
+          <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn" data-close="orderModal">Vazgeç</button>
+            <button type="submit" class="btn btn-primary" id="submitOrderBtn">Siparişi Oluştur &amp; Tapunu Al →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Ödeme Adımı & Dijital Piksel Tapusu -->
+  <div class="modal-backdrop" id="paymentModal" aria-hidden="true">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h2>🎉 Alanın Kilitlendi — Ödeme &amp; Piksel Tapun Hazır</h2>
+        <button type="button" class="modal-close" data-close="paymentModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="payment-layout">
+          <!-- Sol: Ödeme Bilgileri -->
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <p style="font-size:13.5px; color:var(--text-1); line-height:1.5;">
+              Seçtiğin koordinatlar şu an senin adına <strong>kilitlendi</strong> (başkası seçemez). Aşağıdaki yöntemlerden biriyle ödemeni tamamladıktan sonra kaydın onaylanıp panoda canlıya alınacaktır.
+            </p>
+
+            <div class="order-code-box">
+              <div>
+                <div style="font-size:11px; color:var(--text-2); text-transform:uppercase;">Benzersiz Sipariş Kodun</div>
+                <div class="order-code-val" id="payOrderCode">PX-000000</div>
+              </div>
+              <button type="button" class="btn btn-sm" id="copyOrderCodeBtn">Kodu Kopyala</button>
+            </div>
+
+            <div class="price-summary-box">
+              <div class="price-row">
+                <span>Seçilen Koordinat</span>
+                <span class="mono" id="payCoords">-</span>
+              </div>
+              <div class="price-row">
+                <span>Alan / Paket</span>
+                <span id="payPackage">-</span>
+              </div>
+              <div class="price-row total">
+                <span>Ödenecek Tutar</span>
+                <strong id="payAmount">0 TL</strong>
+              </div>
+            </div>
+
+            <!-- Shopier Ödeme -->
+            <div class="iban-card">
+              <div style="font-weight:700; color:var(--text-0);">1. Seçenek: Kredi / Banka Kartı (Shopier)</div>
+              <p style="font-size:12px; color:var(--text-2); line-height:1.45;">
+                Ödeme ekranındaki <strong>Sipariş Notu</strong> kısmına <strong class="mono" style="color:var(--neon-cyan);" id="payShopierNoteCode">PX-000000</strong> kodunu yazmayı unutma.
+              </p>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="shopierPayLink">
+                Shopier ile Güvenli Öde ↗
+              </a>
+            </div>
+
+            <!-- IBAN Havale / EFT -->
+            <div class="iban-card">
+              <div style="font-weight:700; color:var(--text-0);">2. Seçenek: FAST / Havale / EFT</div>
+              <div class="iban-line">
+                <span style="color:var(--text-2);">Banka / Alıcı:</span>
+                <strong id="payBankRecipient">-</strong>
+              </div>
+              <div class="iban-line">
+                <span class="mono" id="payIbanText" style="font-size:12.5px; color:var(--text-0);">-</span>
+                <button type="button" class="btn btn-sm" id="copyIbanBtn">IBAN Kopyala</button>
+              </div>
+              <div class="iban-line">
+                <span style="color:var(--text-2);">Açıklama Kısmına Yaz:</span>
+                <strong class="mono" style="color:var(--neon-cyan);" id="payDescCode">PX-000000</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ: Dijital Piksel Tapusu -->
+          <div class="deed-preview-card">
+            <div style="font-size:13px; font-weight:700; color:#e9d5ff;">📜 Dijital Piksel Tapun (Instagram Hikâye)</div>
+            <img id="deedPreviewImg" class="deed-preview-img" alt="Dijital Piksel Tapusu Önizlemesi" />
+            <div style="font-size:11.5px; color:var(--text-2); text-align:center;">
+              1080 × 1920 px yüksek çözünürlüklü PNG. Hikâyende paylaşıp projeye destek olabilirsin!
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%;" id="downloadDeedBtn">
+              ⬇ Piksel Tapusunu İndir (PNG)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Dahili Yönetim (Admin) Paneli -->
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h2>🔐 Yönetim Paneli</h2>
+        <button type="button" class="modal-close" data-close="adminModal">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- Giriş Ekranı -->
+        <form id="adminLoginForm" style="max-width:380px; margin:18px auto; width:100%; display:flex; flex-direction:column; gap:12px;">
+          <div class="form-group">
+            <label for="adminPasswordInput">Yönetici Şifresi</label>
+            <input type="password" id="adminPasswordInput" class="form-control" placeholder="Şifreni gir..." autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" id="adminLoginBtn">Panele Giriş Yap</button>
+        </form>
+
+        <!-- Yönetim İçeriği -->
+        <div id="adminDashboard" style="display:none; flex-direction:column; gap:14px;">
+          <div class="admin-stats">
+            <div class="admin-stat-card">
+              <span>Onay Bekleyen</span>
+              <strong id="admPendingCount" style="color:var(--neon-amber);">0</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span>Yayında (Onaylı)</span>
+              <strong id="admApprovedCount" style="color:var(--neon-green);">0</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span>Onaylı Gelir</span>
+              <strong id="admApprovedRevenue" style="color:var(--neon-cyan);">0 TL</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span>Bekleyen Tutar</span>
+              <strong id="admPendingRevenue">0 TL</strong>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div class="segmented" id="adminFilterTabs">
+              <button type="button" class="active" data-filter="pending">Onay Bekleyenler</button>
+              <button type="button" data-filter="approved">Yayındakiler</button>
+              <button type="button" data-filter="all">Tümü</button>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-sm" id="adminRefreshBtn">↻ Yenile</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="adminLogoutBtn">Çıkış</button>
+            </div>
+          </div>
+
+          <div class="admin-list" id="adminOrderList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirim Alanı -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Tapu Çizimi İçin Gizli Canvas (1080x1920) -->
+  <canvas id="deedCanvas" width="1080" height="1920" style="display:none;"></canvas>
+
+  <script>
+    /* =========================================================================
+       1. KOLAY DÜZENLENEBİLİR CANLI YAPILANDIRMA SABİTLERİ
+       ========================================================================= */
+    const SUPABASE_URL = 'https://mrnnfuynjcebadpackos.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_ufVyDvqpq-blPht2yMRknQ_90EAdbim';
+    const ADMIN_PASSWORD = 'OzGurKaHrAmAn';
+    const SHOPIER_PAYMENT_URL = 'https://www.shopier.com/BURAYA_DUKKAN_LINKIN';
+
+    const SITE_CONFIG = {
+      SITE_NAME: 'PİKSEL FONU',
+      SITE_DOMAIN: 'pikselfonu.com',
+      FUND_GOAL_TL: 180000,
+      IBAN_NUMBER: 'TR00 0000 0000 0000 0000 0000 00',
+      IBAN_RECIPIENT: 'Ad Soyad',
+      IBAN_BANK: 'Banka Adı',
+      TABLE_NAME: 'ads',
+      STORAGE_BUCKET: 'logos',
+      BOARD_SIZE: 1000,
+      BLOCK_SIZE: 10,
+      GRID_COUNT: 100, // 100 x 100 = 10.000 blok
+      MAX_FILE_BYTES: 2 * 1024 * 1024 // 2 MB
+    };
+
+    const PRICING_TIERS = [
+      { id: 1, name: 'Kurucu Dilim',      from: 1,    to: 500,   price: 40  },
+      { id: 2, name: 'Büyüme Dilimi',     from: 501,  to: 2500,  price: 100 },
+      { id: 3, name: 'Vitrin Dilimi',     from: 2501, to: 7500,  price: 200 },
+      { id: 4, name: 'Koleksiyon Dilimi', from: 7501, to: 10000, price: 400 }
+    ];
+
+    /* =========================================================================
+       2. SUPABASE İSTEMCİSİ & UYGULAMA DURUMU (STATE)
+       ========================================================================= */
+    const CLEAN_SUPABASE_URL = (SUPABASE_URL || '')
+      .trim()
+      .replace(/\/rest\/v1\/?$/i, '')
+      .replace(/\/+$/, '');
+    const CLEAN_SUPABASE_KEY = (SUPABASE_ANON_KEY || '').trim();
+
+    const IS_DEMO_MODE =
+      !CLEAN_SUPABASE_URL ||
+      !CLEAN_SUPABASE_KEY ||
+      CLEAN_SUPABASE_URL.includes('BURAYA_') ||
+      CLEAN_SUPABASE_KEY.includes('BURAYA_');
+
+    let supabaseClient = null;
+    if (!IS_DEMO_MODE && window.supabase) {
+      supabaseClient = window.supabase.createClient(CLEAN_SUPABASE_URL, CLEAN_SUPABASE_KEY);
+    }
+
+    const state = {
+      ads: [],
+      imageCache: new Map(), // url -> { img, loaded, error }
+      mode: 'select',        // 'select' | 'pan'
+      view: {
+        scale: 1,
+        minScale: 0.35,
+        maxScale: 8,
+        panX: 0,
+        panY: 0,
+        initialized: false
+      },
+      selection: null,       // { x, y, width, height, blocks, valid }
+      isDraggingSelect: false,
+      dragStartBlock: null,
+      isPanning: false,
+      panStart: { x: 0, y: 0, panX: 0, panY: 0 },
+      pinch: { active: false, dist: 0, midX: 0, midY: 0, startScale: 1, startPanX: 0, startPanY: 0 },
+      pointerDownPos: null,
+      hoverAd: null,
+      lockedMobileTooltipAd: null,
+      hoverBlock: { col: 0, row: 0 },
+      selectedPackage: 'individual', // 'individual' | 'brand'
+      selectedLogoFile: null,
+      selectedLogoDataUrl: null,
+      selectedLogoFit: 'contain',
+      lastCreatedOrder: null,
+      lastDeedDataUrl: null,
+      adminAuthed: false,
+      adminSecretSession: '',
+      adminFilter: 'pending'
+    };
+
+    // Demo modunda kullanıcıyı karşılayacak 3 örnek blok (gerçek Supabase'de yüklenmez)
+    const DEMO_SEED_ADS = [
+      {
+        id: 'demo-1',
+        order_code: 'PX-DEMO01',
+        package_type: 'brand',
+        title: 'Kurucu Destekçi Vitrini',
+        message: 'İlk 500 blok Kurucu Dilimden yerini aldı!',
+        url: 'https://instagram.com',
+        color: '#0f172a',
+        label: 'KURUCU',
+        image_url: null,
+        image_fit: 'contain',
+        x: 40,
+        y: 40,
+        width: 40,
+        height: 40,
+        blocks_count: 16,
+        price_tl: 640,
+        status: 'approved',
+        created_at: new Date().toISOString()
+      },
+      {
+        id: 'demo-2',
+        order_code: 'PX-DEMO02',
+        package_type: 'individual',
+        title: '@ogrenci_destek',
+        message: 'Okul Öncesi yolunda başarılar!',
+        url: 'https://instagram.com',
+        color: '#a855f7',
+        label: 'BAŞARILAR',
+        image_url: null,
+        image_fit: 'contain',
+        x: 110,
+        y: 60,
+        width: 30,
+        height: 10,
+        blocks_count: 3,
+        price_tl: 120,
+        status: 'approved',
+        created_at: new Date().toISOString()
+      },
+      {
+        id: 'demo-3',
+        order_code: 'PX-DEMO03',
+        package_type: 'brand',
+        title: 'Örnek Onay Bekleyen Kafe',
+        message: 'Ödeme kontrolü bekleniyor (#admin panelinden onaylayabilirsin)',
+        url: 'https://example.com',
+        color: '#10b981',
+        label: 'KAFE',
+        image_url: null,
+        image_fit: 'contain',
+        x: 160,
+        y: 40,
+        width: 20,
+        height: 20,
+        blocks_count: 4,
+        price_tl: 160,
+        status: 'pending',
+        created_at: new Date().toISOString()
+      }
+    ];
+
+    /* =========================================================================
+       3. DOM REFERANSLARI
+       ========================================================================= */
+    const dom = {
+      demoBanner: document.getElementById('demoBanner'),
+      boardStage: document.getElementById('boardStage'),
+      canvas: document.getElementById('boardCanvas'),
+      coordsHud: document.getElementById('coordsHud'),
+      tooltip: document.getElementById('boardTooltip'),
+      fundCollected: document.getElementById('fundCollected'),
+      fundGoalText: document.getElementById('fundGoalText'),
+      fundPercent: document.getElementById('fundPercent'),
+      fundProgressBar: document.getElementById('fundProgressBar'),
+      statSoldBlocks: document.getElementById('statSoldBlocks'),
+      statSoldPixels: document.getElementById('statSoldPixels'),
+      statRemainBlocks: document.getElementById('statRemainBlocks'),
+      statRemainPixels: document.getElementById('statRemainPixels'),
+      statCurrentPrice: document.getElementById('statCurrentPrice'),
+      statCurrentTier: document.getElementById('statCurrentTier'),
+      modeSelectBtn: document.getElementById('modeSelectBtn'),
+      modePanBtn: document.getElementById('modePanBtn'),
+      zoomOutBtn: document.getElementById('zoomOutBtn'),
+      zoomInBtn: document.getElementById('zoomInBtn'),
+      zoomFitBtn: document.getElementById('zoomFitBtn'),
+      zoomReadout: document.getElementById('zoomReadout'),
+      refreshBoardBtn: document.getElementById('refreshBoardBtn'),
+      toolbarHint: document.getElementById('toolbarHint'),
+      selectionPill: document.getElementById('selectionPill'),
+      clearSelectionBtn: document.getElementById('clearSelectionBtn'),
+      openOrderModalBtn: document.getElementById('openOrderModalBtn'),
+      quickBuyBtn: document.getElementById('quickBuyBtn'),
+      openStoryBtn: document.getElementById('openStoryBtn'),
+      openPricingBtn: document.getElementById('openPricingBtn'),
+      hiddenAdminBtn: document.getElementById('hiddenAdminBtn'),
+      brandResetBtn: document.getElementById('brandResetBtn'),
+      tierTableBody: document.getElementById('tierTableBody'),
+      // Order Modal
+      pkgIndividualBtn: document.getElementById('pkgIndividualBtn'),
+      pkgBrandBtn: document.getElementById('pkgBrandBtn'),
+      brandBonusBox: document.getElementById('brandBonusBox'),
+      brandMinBlocksWarn: document.getElementById('brandMinBlocksWarn'),
+      warnCurrentBlocks: document.getElementById('warnCurrentBlocks'),
+      autoExpandBrandBtn: document.getElementById('autoExpandBrandBtn'),
+      orderForm: document.getElementById('orderForm'),
+      adTitle: document.getElementById('adTitle'),
+      adUrl: document.getElementById('adUrl'),
+      adMessage: document.getElementById('adMessage'),
+      adLabel: document.getElementById('adLabel'),
+      adColor: document.getElementById('adColor'),
+      colorSwatches: document.getElementById('colorSwatches'),
+      fieldLabelGroup: document.getElementById('fieldLabelGroup'),
+      fieldLogoGroup: document.getElementById('fieldLogoGroup'),
+      adLogoInput: document.getElementById('adLogoInput'),
+      logoPreviewBox: document.getElementById('logoPreviewBox'),
+      logoFileName: document.getElementById('logoFileName'),
+      logoFitToggle: document.getElementById('logoFitToggle'),
+      orderPriceSummary: document.getElementById('orderPriceSummary'),
+      submitOrderBtn: document.getElementById('submitOrderBtn'),
+      // Payment Modal
+      payOrderCode: document.getElementById('payOrderCode'),
+      copyOrderCodeBtn: document.getElementById('copyOrderCodeBtn'),
+      payCoords: document.getElementById('payCoords'),
+      payPackage: document.getElementById('payPackage'),
+      payAmount: document.getElementById('payAmount'),
+      payShopierNoteCode: document.getElementById('payShopierNoteCode'),
+      shopierPayLink: document.getElementById('shopierPayLink'),
+      payBankRecipient: document.getElementById('payBankRecipient'),
+      payIbanText: document.getElementById('payIbanText'),
+      copyIbanBtn: document.getElementById('copyIbanBtn'),
+      payDescCode: document.getElementById('payDescCode'),
+      deedCanvas: document.getElementById('deedCanvas'),
+      deedPreviewImg: document.getElementById('deedPreviewImg'),
+      downloadDeedBtn: document.getElementById('downloadDeedBtn'),
+      // Admin Modal
+      adminLoginForm: document.getElementById('adminLoginForm'),
+      adminPasswordInput: document.getElementById('adminPasswordInput'),
+      adminLoginBtn: document.getElementById('adminLoginBtn'),
+      adminDashboard: document.getElementById('adminDashboard'),
+      admPendingCount: document.getElementById('admPendingCount'),
+      admApprovedCount: document.getElementById('admApprovedCount'),
+      admApprovedRevenue: document.getElementById('admApprovedRevenue'),
+      admPendingRevenue: document.getElementById('admPendingRevenue'),
+      adminFilterTabs: document.getElementById('adminFilterTabs'),
+      adminRefreshBtn: document.getElementById('adminRefreshBtn'),
+      adminLogoutBtn: document.getElementById('adminLogoutBtn'),
+      adminOrderList: document.getElementById('adminOrderList'),
+      toastContainer: document.getElementById('toastContainer')
+    };
+
+    const ctx = dom.canvas.getContext('2d');
+
+    /* =========================================================================
+       4. YARDIMCI FONKSİYONLAR
+       ========================================================================= */
+    function formatTL(amount) {
+      return new Intl.NumberFormat('tr-TR').format(Math.round(amount)) + ' TL';
+    }
+
+    function formatNumber(num) {
+      return new Intl.NumberFormat('tr-TR').format(num);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(rawUrl) {
+      const trimmed = (rawUrl || '').trim();
+      if (!trimmed) return null;
+      const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
+      try {
+        const parsed = new URL(withProto);
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+        return parsed.href;
+      } catch {
+        return null;
+      }
+    }
+
+    function generateOrderCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = 'PX-';
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    function showToast(message, type = 'info') {
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      dom.toastContainer.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(16px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 3400);
+    }
+
+    async function copyToClipboard(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`${label} kopyalandı: ${text}`, 'success');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(`${label} kopyalandı.`, 'success');
+      }
+    }
+
+    function getContrastColor(hex) {
+      const clean = (hex || '#000000').replace('#', '');
+      if (clean.length !== 6) return '#ffffff';
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return luminance > 0.6 ? '#05070d' : '#ffffff';
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('open');
+      el.setAttribute('aria-hidden', 'false');
+      hideTooltip(true);
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('open');
+      el.setAttribute('aria-hidden', 'true');
+      if (id === 'adminModal' && window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    /* =========================================================================
+       5. KADEMELİ FİYATLANDIRMA VE ÇAKIŞMA HESAPLAMALARI
+       ========================================================================= */
+    function getReservedBlocksCount() {
+      return state.ads.reduce((acc, ad) => acc + (ad.blocks_count || ((ad.width / 10) * (ad.height / 10))), 0);
+    }
+
+    function getApprovedStats() {
+      let blocks = 0;
+      let revenue = 0;
+      for (const ad of state.ads) {
+        if (ad.status === 'approved') {
+          blocks += ad.blocks_count || ((ad.width / 10) * (ad.height / 10));
+          revenue += Number(ad.price_tl) || 0;
+        }
+      }
+      return { blocks, revenue };
+    }
+
+    function getCurrentTierInfo(reservedBlocks) {
+      const nextBlockIndex = Math.min(10000, reservedBlocks + 1);
+      for (const tier of PRICING_TIERS) {
+        if (nextBlockIndex >= tier.from && nextBlockIndex <= tier.to) {
+          return tier;
+        }
+      }
+      return PRICING_TIERS[PRICING_TIERS.length - 1];
+    }
+
+    // Birden fazla dilim sınırına denk gelen alımları bile blok bazlı kuruşu kuruşuna doğru hesaplar
+    function calculateProgressivePrice(currentReservedBlocks, requestedBlocks) {
+      let total = 0;
+      const breakdownMap = new Map();
+      const start = currentReservedBlocks + 1;
+      const end = Math.min(10000, currentReservedBlocks + requestedBlocks);
+
+      for (let b = start; b <= end; b++) {
+        let tier = PRICING_TIERS[PRICING_TIERS.length - 1];
+        for (const t of PRICING_TIERS) {
+          if (b >= t.from && b <= t.to) {
+            tier = t;
+            break;
+          }
+        }
+        total += tier.price;
+        const prev = breakdownMap.get(tier.id) || { tier, count: 0, subtotal: 0 };
+        prev.count += 1;
+        prev.subtotal += tier.price;
+        breakdownMap.set(tier.id, prev);
+      }
+
+      return {
+        total,
+        breakdown: Array.from(breakdownMap.values())
+      };
+    }
+
+    function rectsOverlap(a, b) {
+      return (
+        a.x < b.x + b.width &&
+        a.x + a.width > b.x &&
+        a.y < b.y + b.height &&
+        a.y + a.height > b.y
+      );
+    }
+
+    function hasCollision(rect) {
+      if (
+        rect.x < 0 ||
+        rect.y < 0 ||
+        rect.x + rect.width > SITE_CONFIG.BOARD_SIZE ||
+        rect.y + rect.height > SITE_CONFIG.BOARD_SIZE
+      ) {
+        return true;
+      }
+      return state.ads.some(ad => rectsOverlap(rect, ad));
+    }
+
+    function findAdAtBoardPoint(bx, by) {
+      if (bx < 0 || by < 0 || bx >= SITE_CONFIG.BOARD_SIZE || by >= SITE_CONFIG.BOARD_SIZE) return null;
+      for (let i = state.ads.length - 1; i >= 0; i--) {
+        const ad = state.ads[i];
+        if (bx >= ad.x && bx < ad.x + ad.width && by >= ad.y && by < ad.y + ad.height) {
+          return ad;
+        }
+      }
+      return null;
+    }
+
+    /* =========================================================================
+       6. VERİTABANI İŞLEMLERİ (SUPABASE + DEMO DESTEĞİ)
+       ========================================================================= */
+    async function loadAds() {
+      if (IS_DEMO_MODE) {
+        if (state.ads.length === 0) {
+          state.ads = [...DEMO_SEED_ADS];
+        }
+        preloadAdImages();
+        updateStatsUI();
+        renderPricingTable();
+        requestDraw();
+        if (state.adminAuthed) renderAdminList();
+        return;
+      }
+
+      const { data, error } = await supabaseClient
+        .from(SITE_CONFIG.TABLE_NAME)
+        .select('*')
+        .in('status', ['approved', 'pending'])
+        .order('created_at', { ascending: true });
+
+      if (error) {
+        console.error('Supabase veri çekme hatası:', error);
+        showToast('Veriler yüklenemedi. Supabase bağlantı ve SQL kurulumunu kontrol et.', 'error');
+        return;
+      }
+
+      state.ads = data || [];
+      preloadAdImages();
+      updateStatsUI();
+      renderPricingTable();
+      requestDraw();
+      if (state.adminAuthed) renderAdminList();
+    }
+
+    function preloadAdImages() {
+      for (const ad of state.ads) {
+        if (!ad.image_url) continue;
+        if (state.imageCache.has(ad.image_url)) continue;
+
+        const entry = { img: new Image(), loaded: false, error: false };
+        entry.img.crossOrigin = 'anonymous';
+        entry.img.onload = () => {
+          entry.loaded = true;
+          requestDraw();
+        };
+        entry.img.onerror = () => {
+          entry.error = true;
+        };
+        entry.img.src = ad.image_url;
+        state.imageCache.set(ad.image_url, entry);
+      }
+    }
+
+    async function uploadLogoToStorage(file, orderCode) {
+      if (IS_DEMO_MODE) {
+        return state.selectedLogoDataUrl;
+      }
+
+      const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const filePath = `${orderCode.toLowerCase()}-${Date.now()}.${ext}`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from(SITE_CONFIG.STORAGE_BUCKET)
+        .upload(filePath, file, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: file.type
+        });
+
+      if (uploadError) {
+        throw new Error('Logo yüklenemedi: ' + uploadError.message);
+      }
+
+      const { data: urlData } = supabaseClient.storage
+        .from(SITE_CONFIG.STORAGE_BUCKET)
+        .getPublicUrl(filePath);
+
+      return urlData.publicUrl;
+    }
+
+    async function createOrderInDb(payload) {
+      if (IS_DEMO_MODE) {
+        const demoRecord = {
+          ...payload,
+          id: 'demo-' + Date.now(),
+          created_at: new Date().toISOString()
+        };
+        state.ads.push(demoRecord);
+        preloadAdImages();
+        updateStatsUI();
+        renderPricingTable();
+        requestDraw();
+        return demoRecord;
+      }
+
+      const { data, error } = await supabaseClient
+        .from(SITE_CONFIG.TABLE_NAME)
+        .insert([payload])
+        .select()
+        .single();
+
+      if (error) {
+        if (error.message && error.message.toLowerCase().includes('overlap')) {
+          throw new Error('Seçtiğin alan az önce başkası tarafından rezerve edildi. Lütfen yeni bir boş alan seç.');
+        }
+        throw new Error('Sipariş kaydedilemedi: ' + error.message);
+      }
+
+      await loadAds();
+      return data;
+    }
+
+    async function verifyAdminPasswordServer(secret) {
+      if (IS_DEMO_MODE) {
+        return secret === ADMIN_PASSWORD;
+      }
+      const { data, error } = await supabaseClient.rpc('admin_verify_password', {
+        p_secret: secret
+      });
+      if (error) {
+        console.error('Admin doğrulama RPC hatası:', error);
+        throw new Error('Doğrulama servisi bulunamadı. Verilen SQL kodunu Supabase SQL Editor’de çalıştırdığından emin ol.');
+      }
+      return data === true;
+    }
+
+    async function approveAdById(adId) {
+      if (IS_DEMO_MODE) {
+        const target = state.ads.find(a => a.id === adId);
+        if (target) target.status = 'approved';
+        updateStatsUI();
+        requestDraw();
+        renderAdminList();
+        return;
+      }
+
+      const { data, error } = await supabaseClient.rpc('admin_approve_ad', {
+        p_ad_id: adId,
+        p_secret: state.adminSecretSession
+      });
+      if (error || !data || data.ok !== true) {
+        throw new Error((data && data.message) || (error && error.message) || 'Onaylama başarısız.');
+      }
+      await loadAds();
+    }
+
+    async function deleteAdById(adId) {
+      if (IS_DEMO_MODE) {
+        state.ads = state.ads.filter(a => a.id !== adId);
+        updateStatsUI();
+        renderPricingTable();
+        requestDraw();
+        renderAdminList();
+        return;
+      }
+
+      const { data, error } = await supabaseClient.rpc('admin_delete_ad', {
+        p_ad_id: adId,
+        p_secret: state.adminSecretSession
+      });
+      if (error || !data || data.ok !== true) {
+        throw new Error((data && data.message) || (error && error.message) || 'Silme işlemi başarısız.');
+      }
+      await loadAds();
+    }
+
+    /* =========================================================================
+       7. ÜST İSTATİSTİKLER & FİYAT TABLOSU GÜNCELLEME
+       ========================================================================= */
+    function updateStatsUI() {
+      const reservedBlocks = getReservedBlocksCount();
+      const remainingBlocks = Math.max(0, 10000 - reservedBlocks);
+      const approved = getApprovedStats();
+      const goal = SITE_CONFIG.FUND_GOAL_TL;
+      const pct = Math.min(100, (approved.revenue / goal) * 100);
+      const tier = getCurrentTierInfo(reservedBlocks);
+
+      dom.fundCollected.textContent = formatTL(approved.revenue);
+      dom.fundGoalText.textContent = formatTL(goal);
+      dom.fundPercent.textContent = '%' + pct.toFixed(1).replace('.', ',');
+      dom.fundProgressBar.style.width = `${pct}%`;
+
+      dom.statSoldBlocks.textContent = `${formatNumber(reservedBlocks)} / 10.000`;
+      dom.statSoldPixels.textContent = `${formatNumber(reservedBlocks * 100)} px dolu`;
+      dom.statRemainBlocks.textContent = `${formatNumber(remainingBlocks)} blok`;
+      dom.statRemainPixels.textContent = `${formatNumber(remainingBlocks * 100)} px boş`;
+      dom.statCurrentPrice.textContent = `${tier.price} TL/blok`;
+      dom.statCurrentTier.textContent = tier.name;
+    }
+
+    function renderPricingTable() {
+      const reserved = getReservedBlocksCount();
+      const activeTier = getCurrentTierInfo(reserved);
+
+      dom.tierTableBody.innerHTML = PRICING_TIERS.map(t => {
+        const isCurrent = t.id === activeTier.id && reserved < 10000;
+        const isDone = reserved >= t.to;
+        const statusText = isDone ? 'Doldu' : isCurrent ? '● Aktif Dilim' : 'Sırada';
+        return `
+          <tr class="${isCurrent ? 'active-tier' : ''}">
+            <td>${escapeHtml(t.name)}</td>
+            <td class="mono">${formatNumber(t.from)} – ${formatNumber(t.to)}. blok</td>
+            <td class="mono"><strong>${t.price} TL</strong> / blok</td>
+            <td>${statusText}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       8. HTML5 CANVAS PİKSEL PANOSU ÇİZİM MOTORU
+       ========================================================================= */
+    let drawScheduled = false;
+    function requestDraw() {
+      if (drawScheduled) return;
+      drawScheduled = true;
+      requestAnimationFrame(() => {
+        drawScheduled = false;
+        drawBoard();
+      });
+    }
+
+    function resizeCanvas(fitIfFirst = false) {
+      const rect = dom.boardStage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dom.canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      dom.canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      if (fitIfFirst && !state.view.initialized) {
+        fitBoardToView();
+        state.view.initialized = true;
+      } else {
+        requestDraw();
+      }
+    }
+
+    function fitBoardToView() {
+      const rect = dom.boardStage.getBoundingClientRect();
+      const pad = rect.width < 640 ? 18 : 34;
+      const scale = Math.min(
+        (rect.width - pad * 2) / SITE_CONFIG.BOARD_SIZE,
+        (rect.height - pad * 2) / SITE_CONFIG.BOARD_SIZE
+      );
+      state.view.scale = Math.max(0.28, Math.min(2, scale));
+      state.view.minScale = Math.max(0.25, state.view.scale * 0.75);
+      state.view.panX = (rect.width - SITE_CONFIG.BOARD_SIZE * state.view.scale) / 2;
+      state.view.panY = (rect.height - SITE_CONFIG.BOARD_SIZE * state.view.scale) / 2;
+      updateZoomReadout();
+      requestDraw();
+    }
+
+    function updateZoomReadout() {
+      dom.zoomReadout.textContent = `${Math.round(state.view.scale * 100)}%`;
+    }
+
+    function zoomAt(factor, screenX, screenY) {
+      const oldScale = state.view.scale;
+      const newScale = Math.max(state.view.minScale, Math.min(state.view.maxScale, oldScale * factor));
+      if (Math.abs(newScale - oldScale) < 0.0001) return;
+
+      const boardX = (screenX - state.view.panX) / oldScale;
+      const boardY = (screenY - state.view.panY) / oldScale;
+
+      state.view.scale = newScale;
+      state.view.panX = screenX - boardX * newScale;
+      state.view.panY = screenY - boardY * newScale;
+      updateZoomReadout();
+      requestDraw();
+    }
+
+    function screenToBoard(clientX, clientY) {
+      const rect = dom.canvas.getBoundingClientRect();
+      const sx = clientX - rect.left;
+      const sy = clientY - rect.top;
+      return {
+        bx: (sx - state.view.panX) / state.view.scale,
+        by: (sy - state.view.panY) / state.view.scale,
+        sx,
+        sy
+      };
+    }
+
+    function drawAd(ad) {
+      const { x, y, width, height } = ad;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, width, height);
+      ctx.clip();
+
+      if (ad.status === 'pending') {
+        // Onay bekleyen blok: kilitli koyu amber taralı görünüm
+        ctx.fillStyle = '#1b1609';
+        ctx.fillRect(x, y, width, height);
+
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.34)';
+        ctx.lineWidth = Math.max(0.8, 1 / state.view.scale);
+        const step = 6;
+        for (let d = -height; d < width + height; d += step) {
+          ctx.beginPath();
+          ctx.moveTo(x + d, y);
+          ctx.lineTo(x + d - height, y + height);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
+        ctx.lineWidth = Math.max(0.9, 1.2 / state.view.scale);
+        ctx.strokeRect(x + 0.5, y + 0.5, width - 1, height - 1);
+
+        if (width >= 20 && height >= 10) {
+          ctx.fillStyle = '#fcd34d';
+          const fs = Math.max(3.5, Math.min(height * 0.34, width / 6.5, 9));
+          ctx.font = `700 ${fs}px "JetBrains Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('KİLİTLİ', x + width / 2, y + height / 2);
+        }
+        ctx.restore();
+        return;
+      }
+
+      // Onaylı (approved) blok çizimi
+      ctx.fillStyle = ad.color || '#111827';
+      ctx.fillRect(x, y, width, height);
+
+      if (ad.image_url) {
+        const entry = state.imageCache.get(ad.image_url);
+        if (entry && entry.loaded && !entry.error) {
+          const img = entry.img;
+          const imgRatio = img.naturalWidth / img.naturalHeight;
+          const boxRatio = width / height;
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+
+          if (ad.image_fit === 'cover') {
+            let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+            if (imgRatio > boxRatio) {
+              sw = img.naturalHeight * boxRatio;
+              sx = (img.naturalWidth - sw) / 2;
+            } else {
+              sh = img.naturalWidth / boxRatio;
+              sy = (img.naturalHeight - sh) / 2;
+            }
+            ctx.drawImage(img, sx, sy, sw, sh, x, y, width, height);
+          } else {
+            const pad = Math.min(width, height) * 0.05;
+            const availW = width - pad * 2;
+            const availH = height - pad * 2;
+            let dw = availW;
+            let dh = availH;
+            if (imgRatio > availW / availH) {
+              dh = availW / imgRatio;
+            } else {
+              dw = availH * imgRatio;
+            }
+            const dx = x + (width - dw) / 2;
+            const dy = y + (height - dh) / 2;
+            ctx.drawImage(img, dx, dy, dw, dh);
+          }
+        }
+      } else {
+        // Bireysel renkli blok & kısa etiket
+        const text = (ad.label || ad.title || '').trim();
+        if (text) {
+          ctx.fillStyle = getContrastColor(ad.color || '#00f0ff');
+          let fontSize = Math.min(height * 0.56, (width * 1.45) / Math.max(2, text.length));
+          fontSize = Math.max(3, Math.min(fontSize, 26));
+          ctx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, x + width / 2, y + height / 2, width - 2);
+        }
+      }
+
+      // Logoyu boğmayan çok ince çerçeve
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = Math.max(0.4, 0.7 / state.view.scale);
+      ctx.strokeRect(x + 0.25, y + 0.25, width - 0.5, height - 0.5);
+
+      ctx.restore();
+    }
+
+    function drawBoard() {
+      const rect = dom.boardStage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      ctx.save();
+      ctx.translate(state.view.panX, state.view.panY);
+      ctx.scale(state.view.scale, state.view.scale);
+
+      const S = SITE_CONFIG.BOARD_SIZE;
+
+      // 1. Pano Ana Koyu Zemin
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, S, S);
+
+      // 2. İnce Neon Izgara Çizgileri (Logoların arkasında kalır, gözü yormaz)
+      const invScale = 1 / state.view.scale;
+
+      // 10px'lik blok çizgileri (yakınlaştırma yeterliyse çiz)
+      if (state.view.scale >= 0.45) {
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.075)';
+        ctx.lineWidth = Math.max(0.5, 0.75 * invScale);
+        for (let i = 10; i < S; i += 10) {
+          if (i % 100 === 0) continue;
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i, S);
+          ctx.moveTo(0, i);
+          ctx.lineTo(S, i);
+        }
+        ctx.stroke();
+      }
+
+      // 100px'lik ana sektör çizgileri
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.17)';
+      ctx.lineWidth = Math.max(0.7, 1 * invScale);
+      for (let i = 100; i < S; i += 100) {
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, S);
+        ctx.moveTo(0, i);
+        ctx.lineTo(S, i);
+      }
+      ctx.stroke();
+
+      // Dış Neon Çerçeve
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.52)';
+      ctx.lineWidth = Math.max(1.2, 1.8 * invScale);
+      ctx.strokeRect(0, 0, S, S);
+
+      // Koordinat Cetveli (Pano dışında sade rakamlar)
+      ctx.fillStyle = 'rgba(138, 155, 181, 0.65)';
+      const rulerFont = Math.max(8, 10 * invScale);
+      ctx.font = `500 ${rulerFont}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      for (let i = 0; i <= S; i += 100) {
+        ctx.fillText(String(i), i, -4 * invScale);
+      }
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i <= S; i += 100) {
+        ctx.fillText(String(i), -6 * invScale, i);
+      }
+
+      // 3. Tüm Reklam Blokları (Onaylı ve Onay Bekleyen)
+      for (const ad of state.ads) {
+        drawAd(ad);
+      }
+
+      // 4. Üzerine Gelinen Onaylı Reklam Vurgusu
+      if (state.hoverAd && state.hoverAd.status === 'approved' && !state.isDraggingSelect) {
+        ctx.save();
+        ctx.strokeStyle = '#00f0ff';
+        ctx.lineWidth = Math.max(1.2, 2.2 * invScale);
+        ctx.shadowColor = 'rgba(0, 240, 255, 0.85)';
+        ctx.shadowBlur = 10;
+        ctx.strokeRect(
+          state.hoverAd.x,
+          state.hoverAd.y,
+          state.hoverAd.width,
+          state.hoverAd.height
+        );
+        ctx.restore();
+      }
+
+      // 5. Aktif Kullanıcı Seçim Dikdörtgeni
+      if (state.selection) {
+        const sel = state.selection;
+        ctx.save();
+        if (sel.valid) {
+          ctx.fillStyle = 'rgba(0, 240, 255, 0.24)';
+          ctx.strokeStyle = '#00f0ff';
+          ctx.shadowColor = 'rgba(0, 240, 255, 0.8)';
+        } else {
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.32)';
+          ctx.strokeStyle = '#ef4444';
+          ctx.shadowColor = 'rgba(239, 68, 68, 0.9)';
+        }
+        ctx.lineWidth = Math.max(1.2, 2.2 * invScale);
+        ctx.shadowBlur = 12;
+        ctx.fillRect(sel.x, sel.y, sel.width, sel.height);
+        ctx.strokeRect(sel.x, sel.y, sel.width, sel.height);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       9. SEÇİM YÖNETİMİ VE TOOLTIP
+       ========================================================================= */
+    function updateSelectionFromBlocks(colA, rowA, colB, rowB) {
+      const minCol = Math.max(0, Math.min(colA, colB));
+      const maxCol = Math.min(SITE_CONFIG.GRID_COUNT - 1, Math.max(colA, colB));
+      const minRow = Math.max(0, Math.min(rowA, rowB));
+      const maxRow = Math.min(SITE_CONFIG.GRID_COUNT - 1, Math.max(rowA, rowB));
+
+      const x = minCol * SITE_CONFIG.BLOCK_SIZE;
+      const y = minRow * SITE_CONFIG.BLOCK_SIZE;
+      const width = (maxCol - minCol + 1) * SITE_CONFIG.BLOCK_SIZE;
+      const height = (maxRow - minRow + 1) * SITE_CONFIG.BLOCK_SIZE;
+      const blocks = (width / 10) * (height / 10);
+      const valid = !hasCollision({ x, y, width, height });
+
+      state.selection = { x, y, width, height, blocks, valid };
+      updateSelectionToolbar();
+      requestDraw();
+    }
+
+    function clearSelection() {
+      state.selection = null;
+      updateSelectionToolbar();
+      requestDraw();
+    }
+
+    function updateSelectionToolbar() {
+      const sel = state.selection;
+      if (!sel) {
+        dom.selectionPill.className = 'selection-pill';
+        dom.selectionPill.textContent = '';
+        dom.clearSelectionBtn.style.display = 'none';
+        dom.openOrderModalBtn.style.display = 'none';
+        dom.toolbarHint.style.display = '';
+        return;
+      }
+
+      dom.toolbarHint.style.display = 'none';
+      dom.clearSelectionBtn.style.display = 'inline-flex';
+
+      if (!sel.valid) {
+        dom.selectionPill.className = 'selection-pill visible invalid';
+        dom.selectionPill.textContent = `⚠ Çakışma var! (${sel.width}×${sel.height} px) — Boş bir alan seç`;
+        dom.openOrderModalBtn.style.display = 'none';
+      } else {
+        const pricing = calculateProgressivePrice(getReservedBlocksCount(), sel.blocks);
+        dom.selectionPill.className = 'selection-pill visible';
+        dom.selectionPill.textContent = `X:${sel.x} Y:${sel.y} • ${sel.blocks} Blok (${sel.width}×${sel.height}px) • ${formatTL(pricing.total)}`;
+        dom.openOrderModalBtn.style.display = 'inline-flex';
+      }
+    }
+
+    function showTooltipForAd(ad, clientX, clientY, interactive = false) {
+      if (!ad) {
+        hideTooltip();
+        return;
+      }
+
+      const isPending = ad.status === 'pending';
+      const blocks = ad.blocks_count || ((ad.width / 10) * (ad.height / 10));
+      const pkgLabel = isPending
+        ? 'Onay Bekliyor (Kilitli)'
+        : ad.package_type === 'brand'
+          ? 'Marka / Esnaf Vitrini'
+          : 'Bireysel Anı Bloğu';
+
+      const thumbHtml = !isPending && ad.image_url
+        ? `<div class="tt-thumb"><img src="${escapeHtml(ad.image_url)}" alt="" /></div>`
+        : `<div class="tt-thumb" style="background:${escapeHtml(isPending ? '#29200b' : (ad.color || '#111827'))}; color:${getContrastColor(isPending ? '#29200b' : (ad.color || '#111827'))};">${escapeHtml(isPending ? '🔒' : (ad.label || ad.title || 'PX').slice(0, 3).toUpperCase())}</div>`;
+
+      const safeUrl = sanitizeUrl(ad.url);
+      let domainDisplay = '';
+      if (safeUrl) {
+        try { domainDisplay = new URL(safeUrl).hostname.replace(/^www\./, ''); } catch {}
+      }
+
+      dom.tooltip.innerHTML = `
+        <div class="tt-head">
+          ${thumbHtml}
+          <div style="min-width:0; flex:1;">
+            <div class="tt-title">${isPending ? 'Rezerve Edilmiş Alan' : escapeHtml(ad.title)}</div>
+            <span class="tt-badge ${isPending ? 'pending' : ''}">${pkgLabel}</span>
+          </div>
+          ${interactive ? '<button type="button" id="ttCloseBtn" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;padding:0 4px;">×</button>' : ''}
+        </div>
+        ${isPending
+          ? '<div class="tt-msg">Bu alan için sipariş oluşturuldu, ödeme onayı bekleniyor.</div>'
+          : (ad.message ? `<div class="tt-msg">${escapeHtml(ad.message)}</div>` : '')
+        }
+        <div class="tt-meta">
+          <span>X:${ad.x}–${ad.x + ad.width}, Y:${ad.y}–${ad.y + ad.height}</span>
+          <span>${blocks} Blok (${blocks * 100} px²)</span>
+        </div>
+        ${!isPending && safeUrl ? `
+          <div class="tt-link-hint">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(domainDisplay)}</span>
+            ${interactive
+              ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" style="padding:4px 9px;font-size:11.5px;">Siteye Git ↗</a>`
+              : '<span>Açmak için tıkla ↗</span>'
+            }
+          </div>
+        ` : ''}
+      `;
+
+      dom.tooltip.classList.add('visible');
+      dom.tooltip.classList.toggle('interactive', interactive);
+
+      const ttRect = dom.tooltip.getBoundingClientRect();
+      let left = clientX + 16;
+      let top = clientY + 16;
+      if (left + ttRect.width > window.innerWidth - 12) {
+        left = Math.max(12, clientX - ttRect.width - 16);
+      }
+      if (top + ttRect.height > window.innerHeight - 12) {
+        top = Math.max(12, clientY - ttRect.height - 16);
+      }
+      dom.tooltip.style.left = `${left}px`;
+      dom.tooltip.style.top = `${top}px`;
+
+      if (interactive) {
+        const closeBtn = document.getElementById('ttCloseBtn');
+        if (closeBtn) closeBtn.onclick = () => hideTooltip(true);
+      }
+    }
+
+    function hideTooltip(force = false) {
+      if (state.lockedMobileTooltipAd && !force) return;
+      state.lockedMobileTooltipAd = null;
+      dom.tooltip.classList.remove('visible', 'interactive');
+    }
+
+    /* =========================================================================
+       10. FARE & DOKUNMATİK (MOBİL PINCH-ZOOM / PAN / SEÇİM) ETKİLEŞİMLERİ
+       ========================================================================= */
+    function setMode(newMode) {
+      state.mode = newMode;
+      dom.modeSelectBtn.classList.toggle('active', newMode === 'select');
+      dom.modePanBtn.classList.toggle('active', newMode === 'pan');
+      dom.canvas.classList.toggle('pan-mode', newMode === 'pan');
+      if (newMode === 'pan') {
+        state.isDraggingSelect = false;
+      }
+    }
+
+    // Fare Tekerleği ile Yakınlaştırma
+    dom.canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = dom.canvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left;
+      const sy = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.15 : 0.87;
+      zoomAt(factor, sx, sy);
+    }, { passive: false });
+
+    // Sağ tık menüsünü panoda kapat (sağ tıkla sürükleyerek kaydırma için)
+    dom.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    dom.canvas.addEventListener('mousedown', (e) => {
+      hideTooltip(true);
+      state.pointerDownPos = { x: e.clientX, y: e.clientY, button: e.button };
+
+      const wantsPan = state.mode === 'pan' || e.button === 1 || e.button === 2 || e.shiftKey;
+      if (wantsPan) {
+        state.isPanning = true;
+        dom.canvas.classList.add('grabbing');
+        state.panStart = {
+          x: e.clientX,
+          y: e.clientY,
+          panX: state.view.panX,
+          panY: state.view.panY
+        };
+        return;
+      }
+
+      if (e.button !== 0) return;
+
+      const { bx, by } = screenToBoard(e.clientX, e.clientY);
+      if (bx < 0 || by < 0 || bx >= SITE_CONFIG.BOARD_SIZE || by >= SITE_CONFIG.BOARD_SIZE) return;
+
+      // Dolu onaylı reklama tıklandıysa sürükleme başlatma (mouseup'ta link açılacak)
+      const clickedAd = findAdAtBoardPoint(bx, by);
+      if (clickedAd && clickedAd.status === 'approved') {
+        return;
+      }
+
+      const col = Math.floor(bx / SITE_CONFIG.BLOCK_SIZE);
+      const row = Math.floor(by / SITE_CONFIG.BLOCK_SIZE);
+      state.isDraggingSelect = true;
+      state.dragStartBlock = { col, row };
+      updateSelectionFromBlocks(col, row, col, row);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (state.isPanning) {
+        state.view.panX = state.panStart.panX + (e.clientX - state.panStart.x);
+        state.view.panY = state.panStart.panY + (e.clientY - state.panStart.y);
+        requestDraw();
+        return;
+      }
+
+      const { bx, by } = screenToBoard(e.clientX, e.clientY);
+      const inside = bx >= 0 && by >= 0 && bx < SITE_CONFIG.BOARD_SIZE && by < SITE_CONFIG.BOARD_SIZE;
+
+      if (inside) {
+        const col = Math.floor(bx / SITE_CONFIG.BLOCK_SIZE);
+        const row = Math.floor(by / SITE_CONFIG.BLOCK_SIZE);
+        state.hoverBlock = { col, row };
+        dom.coordsHud.innerHTML = `<span>X: ${col * 10}</span><span>Y: ${row * 10}</span><span>Blok: (${col}, ${row})</span>`;
+      }
+
+      if (state.isDraggingSelect && state.dragStartBlock) {
+        const clampedCol = Math.max(0, Math.min(99, Math.floor(bx / SITE_CONFIG.BLOCK_SIZE)));
+        const clampedRow = Math.max(0, Math.min(99, Math.floor(by / SITE_CONFIG.BLOCK_SIZE)));
+        updateSelectionFromBlocks(state.dragStartBlock.col, state.dragStartBlock.row, clampedCol, clampedRow);
+        hideTooltip(true);
+        return;
+      }
+
+      // Hover Tooltip Kontrolü
+      const targetRect = dom.canvas.getBoundingClientRect();
+      const overCanvas =
+        e.clientX >= targetRect.left &&
+        e.clientX <= targetRect.right &&
+        e.clientY >= targetRect.top &&
+        e.clientY <= targetRect.bottom;
+
+      if (!overCanvas || !inside) {
+        if (state.hoverAd) {
+          state.hoverAd = null;
+          dom.canvas.classList.remove('pointer-ad');
+          requestDraw();
+        }
+        hideTooltip();
+        return;
+      }
+
+      const ad = findAdAtBoardPoint(bx, by);
+      if (ad !== state.hoverAd) {
+        state.hoverAd = ad;
+        dom.canvas.classList.toggle('pointer-ad', Boolean(ad && ad.status === 'approved'));
+        requestDraw();
+      }
+
+      if (ad) {
+        showTooltipForAd(ad, e.clientX, e.clientY, false);
+      } else {
+        hideTooltip();
+      }
+    });
+
+    window.addEventListener('mouseup', (e) => {
+      if (state.isPanning) {
+        state.isPanning = false;
+        dom.canvas.classList.remove('grabbing');
+      }
+
+      if (state.isDraggingSelect) {
+        state.isDraggingSelect = false;
+        state.dragStartBlock = null;
+        if (state.selection && !state.selection.valid) {
+          showToast('Seçtiğin alan dolu veya onay bekleyen bloklarla çakışıyor.', 'error');
+        }
+      }
+
+      // Kısa tıklamada onaylı reklam linkini yeni sekmede aç
+      if (state.pointerDownPos && state.pointerDownPos.button === 0) {
+        const dist = Math.hypot(e.clientX - state.pointerDownPos.x, e.clientY - state.pointerDownPos.y);
+        if (dist < 6) {
+          const rect = dom.canvas.getBoundingClientRect();
+          if (
+            e.clientX >= rect.left && e.clientX <= rect.right &&
+            e.clientY >= rect.top && e.clientY <= rect.bottom
+          ) {
+            const { bx, by } = screenToBoard(e.clientX, e.clientY);
+            const ad = findAdAtBoardPoint(bx, by);
+            if (ad && ad.status === 'approved') {
+              const safeUrl = sanitizeUrl(ad.url);
+              if (safeUrl) {
+                window.open(safeUrl, '_blank', 'noopener,noreferrer');
+              }
+            }
+          }
+        }
+      }
+      state.pointerDownPos = null;
+    });
+
+    // Dokunmatik (Mobil) Etkileşimler: 2 parmakla pinch-zoom/pan, 1 parmakla moda göre seçim veya pan
+    dom.canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        state.isDraggingSelect = false;
+        state.isPanning = false;
+        const t1 = e.touches[0];
+        const t2 = e.touches[1];
+        const rect = dom.canvas.getBoundingClientRect();
+        state.pinch = {
+          active: true,
+          dist: Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY),
+          midX: ((t1.clientX + t2.clientX) / 2) - rect.left,
+          midY: ((t1.clientY + t2.clientY) / 2) - rect.top,
+          startScale: state.view.scale,
+          startPanX: state.view.panX,
+          startPanY: state.view.panY
+        };
+        return;
+      }
+
+      if (e.touches.length === 1) {
+        e.preventDefault();
+        const t = e.touches[0];
+        state.pointerDownPos = { x: t.clientX, y: t.clientY, time: Date.now() };
+
+        const { bx, by } = screenToBoard(t.clientX, t.clientY);
+        const tappedAd = findAdAtBoardPoint(bx, by);
+
+        if (state.mode === 'pan') {
+          state.isPanning = true;
+          state.panStart = {
+            x: t.clientX,
+            y: t.clientY,
+            panX: state.view.panX,
+            panY: state.view.panY
+          };
+          return;
+        }
+
+        // Seçim modunda dolu bir bloğa dokunulduysa tooltip göstermek üzere işaretle
+        if (tappedAd) {
+          return;
+        }
+
+        if (bx >= 0 && by >= 0 && bx < SITE_CONFIG.BOARD_SIZE && by < SITE_CONFIG.BOARD_SIZE) {
+          hideTooltip(true);
+          const col = Math.floor(bx / SITE_CONFIG.BLOCK_SIZE);
+          const row = Math.floor(by / SITE_CONFIG.BLOCK_SIZE);
+          state.isDraggingSelect = true;
+          state.dragStartBlock = { col, row };
+          updateSelectionFromBlocks(col, row, col, row);
+        }
+      }
+    }, { passive: false });
+
+    dom.canvas.addEventListener('touchmove', (e) => {
+      if (state.pinch.active && e.touches.length === 2) {
+        e.preventDefault();
+        const t1 = e.touches[0];
+        const t2 = e.touches[1];
+        const rect = dom.canvas.getBoundingClientRect();
+        const newDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+        const newMidX = ((t1.clientX + t2.clientX) / 2) - rect.left;
+        const newMidY = ((t1.clientY + t2.clientY) / 2) - rect.top;
+
+        const ratio = newDist / Math.max(1, state.pinch.dist);
+        const newScale = Math.max(state.view.minScale, Math.min(state.view.maxScale, state.pinch.startScale * ratio));
+
+        const boardMidX = (state.pinch.midX - state.pinch.startPanX) / state.pinch.startScale;
+        const boardMidY = (state.pinch.midY - state.pinch.startPanY) / state.pinch.startScale;
+
+        state.view.scale = newScale;
+        state.view.panX = newMidX - boardMidX * newScale;
+        state.view.panY = newMidY - boardMidY * newScale;
+        updateZoomReadout();
+        requestDraw();
+        return;
+      }
+
+      if (e.touches.length === 1) {
+        e.preventDefault();
+        const t = e.touches[0];
+        if (state.isPanning) {
+          state.view.panX = state.panStart.panX + (t.clientX - state.panStart.x);
+          state.view.panY = state.panStart.panY + (t.clientY - state.panStart.y);
+          requestDraw();
+          return;
+        }
+        if (state.isDraggingSelect && state.dragStartBlock) {
+          const { bx, by } = screenToBoard(t.clientX, t.clientY);
+          const col = Math.max(0, Math.min(99, Math.floor(bx / SITE_CONFIG.BLOCK_SIZE)));
+          const row = Math.max(0, Math.min(99, Math.floor(by / SITE_CONFIG.BLOCK_SIZE)));
+          updateSelectionFromBlocks(state.dragStartBlock.col, state.dragStartBlock.row, col, row);
+        }
+      }
+    }, { passive: false });
+
+    dom.canvas.addEventListener('touchend', (e) => {
+      if (state.pinch.active && e.touches.length < 2) {
+        state.pinch.active = false;
+      }
+      if (state.isPanning && e.touches.length === 0) {
+        state.isPanning = false;
+      }
+      if (state.isDraggingSelect && e.touches.length === 0) {
+        state.isDraggingSelect = false;
+        state.dragStartBlock = null;
+        if (state.selection && !state.selection.valid) {
+          showToast('Seçilen alan başka bloklarla çakışıyor.', 'error');
+        }
+      }
+
+      // Mobilde dolu bloğa kısa dokunuşta interaktif tooltip aç
+      if (state.pointerDownPos && e.changedTouches.length === 1) {
+        const t = e.changedTouches[0];
+        const dist = Math.hypot(t.clientX - state.pointerDownPos.x, t.clientY - state.pointerDownPos.y);
+        if (dist < 10) {
+          const { bx, by } = screenToBoard(t.clientX, t.clientY);
+          const ad = findAdAtBoardPoint(bx, by);
+          if (ad) {
+            state.lockedMobileTooltipAd = ad;
+            showTooltipForAd(ad, t.clientX, t.clientY, true);
+          } else {
+            hideTooltip(true);
+          }
+        }
+      }
+      state.pointerDownPos = null;
+    });
+
+    /* =========================================================================
+       11. SİPARİŞ MODALI & PAKET MANTIĞI
+       ========================================================================= */
+    function openOrderModal() {
+      if (!state.selection || !state.selection.valid) {
+        showToast('Önce panodan boş bir blok veya dikdörtgen alan seç.', 'error');
+        return;
+      }
+
+      // 4 ve üzeri blok seçildiyse varsayılan olarak Marka Vitrini öner, yoksa Bireysel
+      setSelectedPackage(state.selection.blocks >= 4 ? 'brand' : 'individual');
+      renderOrderPriceSummary();
+      openModal('orderModal');
+    }
+
+    function setSelectedPackage(pkg) {
+      state.selectedPackage = pkg;
+      dom.pkgIndividualBtn.classList.toggle('selected', pkg === 'individual');
+      dom.pkgBrandBtn.classList.toggle('selected', pkg === 'brand');
+
+      const isBrand = pkg === 'brand';
+      dom.brandBonusBox.style.display = isBrand ? 'flex' : 'none';
+      dom.fieldLogoGroup.style.display = isBrand ? 'flex' : 'none';
+      dom.fieldLabelGroup.style.display = isBrand ? 'none' : 'flex';
+
+      const sel = state.selection;
+      const tooSmallForBrand = isBrand && sel && sel.blocks < 4;
+      dom.brandMinBlocksWarn.style.display = tooSmallForBrand ? 'flex' : 'none';
+      if (tooSmallForBrand) {
+        dom.warnCurrentBlocks.textContent = String(sel.blocks);
+      }
+      dom.submitOrderBtn.disabled = Boolean(tooSmallForBrand);
+      renderOrderPriceSummary();
+    }
+
+    function autoExpandSelectionTo2x2() {
+      if (!state.selection) return;
+      const baseCol = state.selection.x / 10;
+      const baseRow = state.selection.y / 10;
+
+      // Mevcut bloğun etrafında çakışmasız ilk 2x2 alanı dene
+      const candidates = [
+        [baseCol, baseRow],
+        [baseCol - 1, baseRow],
+        [baseCol, baseRow - 1],
+        [baseCol - 1, baseRow - 1]
+      ];
+
+      for (const [c, r] of candidates) {
+        if (c < 0 || r < 0 || c + 1 > 99 || r + 1 > 99) continue;
+        const rect = { x: c * 10, y: r * 10, width: 20, height: 20 };
+        if (!hasCollision(rect)) {
+          updateSelectionFromBlocks(c, r, c + 1, r + 1);
+          setSelectedPackage('brand');
+          showToast('Seçimin çakışmasız 2×2 (4 Blok) olarak genişletildi.', 'success');
+          return;
+        }
+      }
+
+      showToast('Bu noktanın etrafı dolu. Lütfen panoda en az 2×2 boş bir alan seç.', 'error');
+    }
+
+    function renderOrderPriceSummary() {
+      const sel = state.selection;
+      if (!sel) return;
+
+      const reserved = getReservedBlocksCount();
+      const pricing = calculateProgressivePrice(reserved, sel.blocks);
+      const breakdownHtml = pricing.breakdown.map(item => `
+        <div class="price-row">
+          <span>${escapeHtml(item.tier.name)} (${item.count} blok × ${item.tier.price} TL)</span>
+          <span class="mono">${formatTL(item.subtotal)}</span>
+        </div>
+      `).join('');
+
+      dom.orderPriceSummary.innerHTML = `
+        <div class="price-row">
+          <span>Koordinatlar</span>
+          <span class="mono">X: ${sel.x}–${sel.x + sel.width}, Y: ${sel.y}–${sel.y + sel.height}</span>
+        </div>
+        <div class="price-row">
+          <span>Seçilen Alan</span>
+          <span class="mono">${sel.blocks} Blok (${sel.width}×${sel.height} px)</span>
+        </div>
+        ${breakdownHtml}
+        <div class="price-row total">
+          <span>Toplam Ödenecek Tutar</span>
+          <strong>${formatTL(pricing.total)}</strong>
+        </div>
+      `;
+    }
+
+    // Logo Yükleme İşleyicisi
+    dom.adLogoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Lütfen geçerli bir görsel dosyası (PNG, JPG, WEBP) seç.', 'error');
+        dom.adLogoInput.value = '';
+        return;
+      }
+      if (file.size > SITE_CONFIG.MAX_FILE_BYTES) {
+        showToast('Logo dosyası en fazla 2 MB olabilir.', 'error');
+        dom.adLogoInput.value = '';
+        return;
+      }
+
+      state.selectedLogoFile = file;
+      dom.logoFileName.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.selectedLogoDataUrl = ev.target.result;
+        dom.logoPreviewBox.innerHTML = `<img src="${ev.target.result}" alt="Logo Önizleme" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Sipariş Formu Gönderimi
+    dom.orderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const sel = state.selection;
+      if (!sel || !sel.valid) {
+        showToast('Geçerli bir boş alan seçmelisin.', 'error');
+        return;
+      }
+
+      const isBrand = state.selectedPackage === 'brand';
+      if (isBrand && sel.blocks < 4) {
+        showToast('Marka / Esnaf Vitrini için en az 4 blok seçmelisin.', 'error');
+        return;
+      }
+
+      const title = dom.adTitle.value.trim();
+      const rawUrl = dom.adUrl.value.trim();
+      const message = dom.adMessage.value.trim();
+      const label = dom.adLabel.value.trim();
+      const color = dom.adColor.value || '#00f0ff';
+
+      if (!title) {
+        showToast('Lütfen adını veya marka adını yaz.', 'error');
+        dom.adTitle.focus();
+        return;
+      }
+
+      const safeUrl = sanitizeUrl(rawUrl);
+      if (!safeUrl) {
+        showToast('Lütfen geçerli bir web sitesi veya sosyal medya linki gir.', 'error');
+        dom.adUrl.focus();
+        return;
+      }
+
+      if (isBrand && !state.selectedLogoFile) {
+        showToast('Marka / Esnaf Vitrini için lütfen bir logo/görsel yükle.', 'error');
+        return;
+      }
+
+      dom.submitOrderBtn.disabled = true;
+      dom.submitOrderBtn.textContent = 'Alan Kilitleniyor...';
+
+      try {
+        // Anlık çakışma kontrolü için veriyi tazele
+        if (!IS_DEMO_MODE) {
+          await loadAds();
+          if (hasCollision(sel)) {
+            throw new Error('Seçtiğin alan az önce başkası tarafından alındı. Lütfen yeni bir boş alan seç.');
+          }
+        }
+
+        const orderCode = generateOrderCode();
+        const pricing = calculateProgressivePrice(getReservedBlocksCount(), sel.blocks);
+
+        let imageUrl = null;
+        if (isBrand && state.selectedLogoFile) {
+          dom.submitOrderBtn.textContent = 'Logo Yükleniyor...';
+          imageUrl = await uploadLogoToStorage(state.selectedLogoFile, orderCode);
+        }
+
+        dom.submitOrderBtn.textContent = 'Kaydediliyor...';
+        const payload = {
+          order_code: orderCode,
+          package_type: state.selectedPackage,
+          title,
+          message,
+          url: safeUrl,
+          color,
+          label: isBrand ? '' : (label || title.slice(0, 12)),
+          image_url: imageUrl,
+          image_fit: state.selectedLogoFit,
+          x: sel.x,
+          y: sel.y,
+          width: sel.width,
+          height: sel.height,
+          blocks_count: sel.blocks,
+          price_tl: pricing.total,
+          status: 'pending'
+        };
+
+        const savedOrder = await createOrderInDb(payload);
+        state.lastCreatedOrder = savedOrder;
+
+        // Dijital Piksel Tapusunu üret (local DataURL ile CORS hatasız)
+        const deedDataUrl = await generateDigitalDeed(savedOrder, state.selectedLogoDataUrl);
+        state.lastDeedDataUrl = deedDataUrl;
+
+        // Ödeme ekranını doldur ve aç
+        populatePaymentModal(savedOrder, deedDataUrl);
+
+        // Formu ve seçimi sıfırla
+        dom.orderForm.reset();
+        state.selectedLogoFile = null;
+        state.selectedLogoDataUrl = null;
+        dom.logoPreviewBox.innerHTML = '🖼️';
+        dom.logoFileName.textContent = 'Görsel seçmek için tıkla';
+        clearSelection();
+
+        closeModal('orderModal');
+        openModal('paymentModal');
+        showToast(`Siparişin (${orderCode}) oluşturuldu ve alanın kilitlendi!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || 'Bir hata oluştu.', 'error');
+      } finally {
+        dom.submitOrderBtn.disabled = false;
+        dom.submitOrderBtn.textContent = 'Siparişi Oluştur & Tapunu Al →';
+      }
+    });
+
+    function populatePaymentModal(order, deedDataUrl) {
+      dom.payOrderCode.textContent = order.order_code;
+      dom.payShopierNoteCode.textContent = order.order_code;
+      dom.payDescCode.textContent = order.order_code;
+      dom.payCoords.textContent = `X:${order.x}–${order.x + order.width}, Y:${order.y}–${order.y + order.height}`;
+      dom.payPackage.textContent = `${order.blocks_count} Blok • ${order.package_type === 'brand' ? 'Marka Vitrini' : 'Bireysel Anı'}`;
+      dom.payAmount.textContent = formatTL(order.price_tl);
+
+      dom.shopierPayLink.href = SHOPIER_PAYMENT_URL;
+      dom.payBankRecipient.textContent = `${SITE_CONFIG.IBAN_BANK} — ${SITE_CONFIG.IBAN_RECIPIENT}`;
+      dom.payIbanText.textContent = SITE_CONFIG.IBAN_NUMBER;
+
+      dom.deedPreviewImg.src = deedDataUrl;
+    }
+
+    /* =========================================================================
+       12. DİJİTAL "PİKSEL TAPUSU" ÜRETİCİSİ (1080×1920 INSTAGRAM HİKÂYE PNG)
+       ========================================================================= */
+    function drawRoundedRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function loadImageSafe(src) {
+      return new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function generateDigitalDeed(order, localLogoDataUrl) {
+      const c = dom.deedCanvas.getContext('2d');
+      const W = 1080;
+      const H = 1920;
+
+      // 1. Arka Plan Gradyan + Neon Işıltı
+      const bg = c.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#04060d');
+      bg.addColorStop(0.5, '#091022');
+      bg.addColorStop(1, '#05070f');
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      const glow1 = c.createRadialGradient(200, 260, 20, 200, 260, 520);
+      glow1.addColorStop(0, 'rgba(0, 240, 255, 0.18)');
+      glow1.addColorStop(1, 'rgba(0, 240, 255, 0)');
+      c.fillStyle = glow1;
+      c.fillRect(0, 0, W, H);
+
+      const glow2 = c.createRadialGradient(880, 1520, 20, 880, 1520, 560);
+      glow2.addColorStop(0, 'rgba(168, 85, 247, 0.22)');
+      glow2.addColorStop(1, 'rgba(168, 85, 247, 0)');
+      c.fillStyle = glow2;
+      c.fillRect(0, 0, W, H);
+
+      // Arka Plan İnce Piksel Izgarası
+      c.strokeStyle = 'rgba(0, 240, 255, 0.045)';
+      c.lineWidth = 1;
+      for (let x = 0; x <= W; x += 45) {
+        c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
+      }
+      for (let y = 0; y <= H; y += 45) {
+        c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+      }
+
+      // 2. Dış Neon Sertifika Çerçevesi
+      drawRoundedRect(c, 52, 52, W - 104, H - 104, 38);
+      c.strokeStyle = 'rgba(0, 240, 255, 0.48)';
+      c.lineWidth = 3;
+      c.stroke();
+
+      drawRoundedRect(c, 70, 70, W - 140, H - 140, 28);
+      c.strokeStyle = 'rgba(168, 85, 247, 0.28)';
+      c.lineWidth = 1.5;
+      c.stroke();
+
+      // 3. Üst Başlık & Rozet
+      c.textAlign = 'center';
+      c.fillStyle = '#00f0ff';
+      c.font = '700 28px "JetBrains Mono", monospace';
+      c.fillText('RESMİ DİJİTAL SERTİFİKA', W / 2, 168);
+
+      c.fillStyle = '#ffffff';
+      c.font = '700 74px "Space Grotesk", sans-serif';
+      c.fillText('PİKSEL TAPUSU', W / 2, 252);
+
+      // Sipariş Kodu Hapı
+      drawRoundedRect(c, W / 2 - 180, 288, 360, 56, 28);
+      c.fillStyle = 'rgba(0, 240, 255, 0.12)';
+      c.fill();
+      c.strokeStyle = 'rgba(0, 240, 255, 0.45)';
+      c.lineWidth = 2;
+      c.stroke();
+      c.fillStyle = '#00f0ff';
+      c.font = '700 26px "JetBrains Mono", monospace';
+      c.fillText(`TAPU NO: ${order.order_code}`, W / 2, 326);
+
+      // 4. Alıcı Vitrin Kartı (Logo veya Renk Bloğu)
+      drawRoundedRect(c, 110, 392, W - 220, 440, 28);
+      c.fillStyle = 'rgba(13, 19, 36, 0.9)';
+      c.fill();
+      c.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      c.lineWidth = 2;
+      c.stroke();
+
+      // Görsel / Renk Kutusu
+      const boxW = 240;
+      const boxH = 240;
+      const boxX = (W - boxW) / 2;
+      const boxY = 432;
+
+      drawRoundedRect(c, boxX, boxY, boxW, boxH, 24);
+      c.fillStyle = order.color || '#111827';
+      c.fill();
+      c.strokeStyle = 'rgba(0, 240, 255, 0.65)';
+      c.lineWidth = 3;
+      c.stroke();
+
+      const logoImg = await loadImageSafe(localLogoDataUrl || order.image_url);
+      if (logoImg) {
+        c.save();
+        drawRoundedRect(c, boxX + 6, boxY + 6, boxW - 12, boxH - 12, 18);
+        c.clip();
+        const r = logoImg.naturalWidth / logoImg.naturalHeight;
+        let dw = boxW - 24;
+        let dh = boxH - 24;
+        if (r > 1) dh = dw / r; else dw = dh * r;
+        c.drawImage(logoImg, boxX + (boxW - dw) / 2, boxY + (boxH - dh) / 2, dw, dh);
+        c.restore();
+      } else {
+        c.fillStyle = getContrastColor(order.color || '#00f0ff');
+        c.font = '700 44px "Space Grotesk", sans-serif';
+        c.textBaseline = 'middle';
+        const lbl = (order.label || order.title || 'PX').slice(0, 10);
+        c.fillText(lbl, W / 2, boxY + boxH / 2, boxW - 24);
+        c.textBaseline = 'alphabetic';
+      }
+
+      // Alıcı Adı
+      c.fillStyle = '#ffffff';
+      c.font = '700 44px "Space Grotesk", sans-serif';
+      c.fillText(order.title, W / 2, 742, W - 280);
+
+      // Alt Paket Yazısı
+      c.fillStyle = '#c084fc';
+      c.font = '600 24px "Inter", sans-serif';
+      c.fillText(
+        order.package_type === 'brand'
+          ? '★ MARKA / ESNAF VİTRİNİ SAHİBİ'
+          : '✦ BİREYSEL ANI BLOĞU SAHİBİ',
+        W / 2,
+        792
+      );
+
+      // 5. Mini 1000×1000 Radar Konum Haritası
+      const mapSize = 320;
+      const mapX = (W - mapSize) / 2;
+      const mapY = 876;
+
+      drawRoundedRect(c, mapX - 18, mapY - 18, mapSize + 36, mapSize + 36, 22);
+      c.fillStyle = 'rgba(7, 11, 20, 0.95)';
+      c.fill();
+      c.strokeStyle = 'rgba(0, 240, 255, 0.35)';
+      c.lineWidth = 2;
+      c.stroke();
+
+      // Harita içi 10x10 sektör ızgarası
+      c.strokeStyle = 'rgba(0, 240, 255, 0.14)';
+      c.lineWidth = 1;
+      for (let i = 0; i <= 10; i++) {
+        const p = (mapSize / 10) * i;
+        c.beginPath(); c.moveTo(mapX + p, mapY); c.lineTo(mapX + p, mapY + mapSize); c.stroke();
+        c.beginPath(); c.moveTo(mapX, mapY + p); c.lineTo(mapX + mapSize, mapY + p); c.stroke();
+      }
+
+      // Alıcının bloğunun haritadaki konumu + hedef çizgileri
+      const rx = mapX + (order.x / 1000) * mapSize;
+      const ry = mapY + (order.y / 1000) * mapSize;
+      const rw = Math.max(8, (order.width / 1000) * mapSize);
+      const rh = Math.max(8, (order.height / 1000) * mapSize);
+
+      c.strokeStyle = 'rgba(0, 240, 255, 0.45)';
+      c.setLineDash([6, 6]);
+      c.beginPath();
+      c.moveTo(rx + rw / 2, mapY); c.lineTo(rx + rw / 2, mapY + mapSize);
+      c.moveTo(mapX, ry + rh / 2); c.lineTo(mapX + mapSize, ry + rh / 2);
+      c.stroke();
+      c.setLineDash([]);
+
+      c.save();
+      c.fillStyle = '#00f0ff';
+      c.shadowColor = '#00f0ff';
+      c.shadowBlur = 22;
+      c.fillRect(rx, ry, rw, rh);
+      c.restore();
+
+      c.fillStyle = '#8a9bb5';
+      c.font = '600 20px "JetBrains Mono", monospace';
+      c.fillText('1.000 × 1.000 PİKSEL HARİTASINDAKİ KONUMUN', W / 2, mapY + mapSize + 52);
+
+      // 6. Bilgi Kartları (2×2 Grid)
+      const dateStr = new Date(order.created_at || Date.now()).toLocaleDateString('tr-TR', {
+        day: '2-digit', month: '2-digit', year: 'numeric'
+      });
+
+      const cards = [
+        { label: 'KOORDİNATLAR', value: `X:${order.x}–${order.x + order.width} | Y:${order.y}–${order.y + order.height}` },
+        { label: 'ALAN BÜYÜKLÜĞÜ', value: `${order.blocks_count} Blok (${formatNumber(order.blocks_count * 100)} px²)` },
+        { label: 'TARİH', value: dateStr },
+        { label: 'ÜNİVERSİTE FONU KATKISI', value: formatTL(order.price_tl) }
+      ];
+
+      const cardW = 415;
+      const cardH = 128;
+      const startX = 110;
+      const startY = 1295;
+      const gap = 30;
+
+      cards.forEach((item, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const cx = startX + col * (cardW + gap);
+        const cy = startY + row * (cardH + gap);
+
+        drawRoundedRect(c, cx, cy, cardW, cardH, 20);
+        c.fillStyle = 'rgba(17, 24, 43, 0.85)';
+        c.fill();
+        c.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+        c.lineWidth = 1.5;
+        c.stroke();
+
+        c.textAlign = 'left';
+        c.fillStyle = '#8a9bb5';
+        c.font = '600 20px "Inter", sans-serif';
+        c.fillText(item.label, cx + 26, cy + 46);
+
+        c.fillStyle = idx === 3 ? '#10b981' : '#f8fafc';
+        c.font = '700 27px "JetBrains Mono", monospace';
+        c.fillText(item.value, cx + 26, cy + 94, cardW - 52);
+      });
+
+      // 7. Alt İmza & Site Adresi
+      c.textAlign = 'center';
+      drawRoundedRect(c, 160, 1615, W - 320, 74, 37);
+      c.fillStyle = 'rgba(16, 185, 129, 0.14)';
+      c.fill();
+      c.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+      c.lineWidth = 2;
+      c.stroke();
+
+      c.fillStyle = '#6ee7b7';
+      c.font = '600 24px "Inter", sans-serif';
+      c.fillText('🎓 Okul Öncesi Öğretmenliği Üniversite Fonuna Destek Oldu', W / 2, 1661);
+
+      c.fillStyle = '#ffffff';
+      c.font = '700 36px "Space Grotesk", sans-serif';
+      c.fillText(SITE_CONFIG.SITE_NAME, W / 2, 1766);
+
+      c.fillStyle = '#00f0ff';
+      c.font = '600 26px "JetBrains Mono", monospace';
+      c.fillText(SITE_CONFIG.SITE_DOMAIN, W / 2, 1814);
+
+      return dom.deedCanvas.toDataURL('image/png');
+    }
+
+    /* =========================================================================
+       13. DAHİLİ YÖNETİM (ADMIN) PANELİ
+       ========================================================================= */
+    function checkAdminHash() {
+      if (window.location.hash === '#admin') {
+        openAdminModal();
+      }
+    }
+
+    function openAdminModal() {
+      openModal('adminModal');
+      if (state.adminAuthed) {
+        dom.adminLoginForm.style.display = 'none';
+        dom.adminDashboard.style.display = 'flex';
+        renderAdminList();
+      } else {
+        dom.adminLoginForm.style.display = 'flex';
+        dom.adminDashboard.style.display = 'none';
+        dom.adminPasswordInput.value = '';
+        setTimeout(() => dom.adminPasswordInput.focus(), 80);
+      }
+    }
+
+    dom.adminLoginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const entered = dom.adminPasswordInput.value;
+      if (!entered) return;
+
+      dom.adminLoginBtn.disabled = true;
+      dom.adminLoginBtn.textContent = 'Doğrulanıyor...';
+      try {
+        const ok = await verifyAdminPasswordServer(entered);
+        if (!ok) {
+          showToast('Yönetici şifresi hatalı.', 'error');
+          return;
+        }
+        state.adminAuthed = true;
+        state.adminSecretSession = entered;
+        dom.adminLoginForm.style.display = 'none';
+        dom.adminDashboard.style.display = 'flex';
+        await loadAds();
+        renderAdminList();
+        showToast('Yönetim paneline giriş yapıldı.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Giriş sırasında hata oluştu.', 'error');
+      } finally {
+        dom.adminLoginBtn.disabled = false;
+        dom.adminLoginBtn.textContent = 'Panele Giriş Yap';
+      }
+    });
+
+    function renderAdminList() {
+      const pendingAds = state.ads.filter(a => a.status === 'pending');
+      const approvedAds = state.ads.filter(a => a.status === 'approved');
+
+      const approvedRev = approvedAds.reduce((s, a) => s + (Number(a.price_tl) || 0), 0);
+      const pendingRev = pendingAds.reduce((s, a) => s + (Number(a.price_tl) || 0), 0);
+
+      dom.admPendingCount.textContent = String(pendingAds.length);
+      dom.admApprovedCount.textContent = String(approvedAds.length);
+      dom.admApprovedRevenue.textContent = formatTL(approvedRev);
+      dom.admPendingRevenue.textContent = formatTL(pendingRev);
+
+      const list = state.adminFilter === 'pending'
+        ? pendingAds
+        : state.adminFilter === 'approved'
+          ? approvedAds
+          : state.ads;
+
+      // En yeni sipariş üstte görünsün
+      const sorted = [...list].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+      if (sorted.length === 0) {
+        dom.adminOrderList.innerHTML = `
+          <div style="text-align:center; padding:32px 16px; color:var(--text-2); border:1px dashed var(--border); border-radius:12px;">
+            Bu sekmede gösterilecek sipariş bulunmuyor.
+          </div>
+        `;
+        return;
+      }
+
+      dom.adminOrderList.innerHTML = sorted.map(ad => {
+        const safeUrl = sanitizeUrl(ad.url) || '#';
+        const thumbHtml = ad.image_url
+          ? `<img src="${escapeHtml(ad.image_url)}" alt="Logo" />`
+          : `<span style="color:${getContrastColor(ad.color || '#111827')}">${escapeHtml((ad.label || ad.title).slice(0, 6))}</span>`;
+        const thumbBg = ad.image_url ? '#05070d' : (ad.color || '#111827');
+        const dateStr = ad.created_at ? new Date(ad.created_at).toLocaleString('tr-TR') : '-';
+
+        return `
+          <div class="admin-item">
+            <div class="admin-thumb" style="background:${escapeHtml(thumbBg)};">${thumbHtml}</div>
+            <div class="admin-info">
+              <div class="admin-info-top">
+                <strong style="font-size:14px;">${escapeHtml(ad.title)}</strong>
+                <span class="mono" style="font-size:12px; color:var(--neon-cyan);">${escapeHtml(ad.order_code)}</span>
+                <span class="status-pill ${ad.status === 'approved' ? 'approved' : 'pending'}">
+                  ${ad.status === 'approved' ? 'Yayında' : 'Onay Bekliyor'}
+                </span>
+                <span class="mono" style="font-size:12px; font-weight:700; color:#fff;">${formatTL(ad.price_tl)}</span>
+              </div>
+              <div style="font-size:12px; color:var(--text-1);">
+                ${ad.message ? escapeHtml(ad.message) + ' • ' : ''}
+                <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan);">${escapeHtml(ad.url)}</a>
+              </div>
+              <div class="mono" style="font-size:11.5px; color:var(--text-2);">
+                Koordinat: X:${ad.x}–${ad.x + ad.width}, Y:${ad.y}–${ad.y + ad.height} (${ad.blocks_count} blok) •
+                ${ad.package_type === 'brand' ? 'Marka Vitrini' : 'Bireysel'} • ${escapeHtml(dateStr)}
+              </div>
+            </div>
+            <div class="admin-actions">
+              ${ad.status === 'pending'
+                ? `<button type="button" class="btn btn-sm btn-success" data-approve-id="${escapeHtml(ad.id)}">✓ Onayla (Canlıya Al)</button>`
+                : ''
+              }
+              <button type="button" class="btn btn-sm btn-danger" data-delete-id="${escapeHtml(ad.id)}">✕ Reddet / Sil</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    dom.adminOrderList.addEventListener('click', async (e) => {
+      const approveBtn = e.target.closest('[data-approve-id]');
+      const deleteBtn = e.target.closest('[data-delete-id]');
+
+      if (approveBtn) {
+        const id = approveBtn.getAttribute('data-approve-id');
+        approveBtn.disabled = true;
+        approveBtn.textContent = 'Onaylanıyor...';
+        try {
+          await approveAdById(id);
+          showToast('Sipariş onaylandı ve panoda canlıya alındı!', 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+          approveBtn.disabled = false;
+          approveBtn.textContent = '✓ Onayla (Canlıya Al)';
+        }
+      }
+
+      if (deleteBtn) {
+        const id = deleteBtn.getAttribute('data-delete-id');
+        if (!confirm('Bu siparişi silmek ve blokları tekrar boşa çıkarmak istediğine emin misin?')) return;
+        deleteBtn.disabled = true;
+        deleteBtn.textContent = 'Siliniyor...';
+        try {
+          await deleteAdById(id);
+          showToast('Sipariş silindi, bloklar tekrar boşa çıktı.', 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+          deleteBtn.disabled = false;
+          deleteBtn.textContent = '✕ Reddet / Sil';
+        }
+      }
+    });
+
+    /* =========================================================================
+       14. OLAY DİNLEYİCİLERİ VE BAŞLATMA
+       ========================================================================= */
+    dom.modeSelectBtn.addEventListener('click', () => setMode('select'));
+    dom.modePanBtn.addEventListener('click', () => setMode('pan'));
+
+    dom.zoomInBtn.addEventListener('click', () => {
+      const r = dom.canvas.getBoundingClientRect();
+      zoomAt(1.25, r.width / 2, r.height / 2);
+    });
+    dom.zoomOutBtn.addEventListener('click', () => {
+      const r = dom.canvas.getBoundingClientRect();
+      zoomAt(0.8, r.width / 2, r.height / 2);
+    });
+    dom.zoomFitBtn.addEventListener('click', fitBoardToView);
+    dom.brandResetBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      fitBoardToView();
+    });
+    dom.refreshBoardBtn.addEventListener('click', async () => {
+      await loadAds();
+      showToast('Pano güncellendi.', 'success');
+    });
+
+    dom.clearSelectionBtn.addEventListener('click', clearSelection);
+    dom.openOrderModalBtn.addEventListener('click', openOrderModal);
+
+    dom.quickBuyBtn.addEventListener('click', () => {
+      if (state.selection && state.selection.valid) {
+        openOrderModal();
+      } else {
+        setMode('select');
+        showToast('Panoda boş bir bloğa tıkla veya sürükleyerek alanını seç.', 'info');
+      }
+    });
+
+    dom.openStoryBtn.addEventListener('click', () => openModal('storyModal'));
+    dom.openPricingBtn.addEventListener('click', () => {
+      renderPricingTable();
+      openModal('pricingModal');
+    });
+    dom.hiddenAdminBtn.addEventListener('click', openAdminModal);
+
+    // Paket butonları
+    dom.pkgIndividualBtn.addEventListener('click', () => setSelectedPackage('individual'));
+    dom.pkgBrandBtn.addEventListener('click', () => setSelectedPackage('brand'));
+    dom.autoExpandBrandBtn.addEventListener('click', autoExpandSelectionTo2x2);
+
+    // Renk paleti seçimi
+    dom.colorSwatches.addEventListener('click', (e) => {
+      const btn = e.target.closest('.swatch-btn');
+      if (!btn) return;
+      const color = btn.getAttribute('data-color');
+      dom.adColor.value = color;
+      dom.colorSwatches.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+    dom.adColor.addEventListener('input', () => {
+      dom.colorSwatches.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+    });
+
+    // Logo sığdırma modu
+    dom.logoFitToggle.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-fit]');
+      if (!btn) return;
+      state.selectedLogoFit = btn.getAttribute('data-fit');
+      dom.logoFitToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+
+    // Kopyalama ve Tapu İndirme
+    dom.copyOrderCodeBtn.addEventListener('click', () => {
+      copyToClipboard(dom.payOrderCode.textContent, 'Sipariş kodu');
+    });
+    dom.copyIbanBtn.addEventListener('click', () => {
+      copyToClipboard(SITE_CONFIG.IBAN_NUMBER, 'IBAN');
+    });
+    dom.downloadDeedBtn.addEventListener('click', () => {
+      if (!state.lastDeedDataUrl || !state.lastCreatedOrder) return;
+      const a = document.createElement('a');
+      a.href = state.lastDeedDataUrl;
+      a.download = `piksel-tapusu-${state.lastCreatedOrder.order_code}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Dijital Piksel Tapun indirildi!', 'success');
+    });
+
+    // Admin Sekmeleri & Çıkış
+    dom.adminFilterTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      state.adminFilter = btn.getAttribute('data-filter');
+      dom.adminFilterTabs.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderAdminList();
+    });
+
+    dom.adminRefreshBtn.addEventListener('click', async () => {
+      await loadAds();
+      showToast('Sipariş listesi yenilendi.', 'success');
+    });
+
+    dom.adminLogoutBtn.addEventListener('click', () => {
+      state.adminAuthed = false;
+      state.adminSecretSession = '';
+      closeModal('adminModal');
+      showToast('Yönetici oturumu kapatıldı.', 'info');
+    });
+
+    // Tüm Modalların Kapatma Butonları & Dışa Tıklama & ESC
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
+        hideTooltip(true);
+      }
+    });
+
+    window.addEventListener('hashchange', checkAdminHash);
+    window.addEventListener('resize', () => resizeCanvas(false));
+
+    // Uygulamayı Başlat
+    (async function init() {
+      if (IS_DEMO_MODE) {
+        dom.demoBanner.classList.add('visible');
+      }
+      resizeCanvas(true);
+      await loadAds();
+      checkAdminHash();
+    })();
+  </script>
+</body>
+</html>
