@@ -21,7 +21,7 @@
       --bg-3: #1c2742;
       --border: rgba(148, 163, 184, 0.22);
       --border-light: rgba(255, 255, 255, 0.14);
-      --border-dark: rgba(0, 0, 0, 0.75);
+      --border-dark: rgba(0, 0, 0, 0.78);
       --border-strong: rgba(0, 240, 255, 0.45);
       --text-0: #f8fafc;
       --text-1: #cbd5e1;
@@ -65,7 +65,7 @@
       position: relative;
     }
 
-    /* Hafif Nostaljik CRT Scanline Dokusu (Logoları etkilemez) */
+    /* Hafif Nostaljik CRT Scanline Dokusu */
     body::after {
       content: "";
       position: fixed;
@@ -79,7 +79,15 @@
         rgba(0, 0, 0, 0.16) 3px,
         rgba(0, 0, 0, 0.16) 4px
       );
-      opacity: 0.28;
+      opacity: 0.26;
+    }
+
+    /* Tüm piksel görseller için keskin nearest-neighbor render */
+    .pixelated-img {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
     }
 
     /* Demo Uyarı Şeridi */
@@ -484,15 +492,16 @@
       box-shadow: var(--bevel-in);
       border-radius: var(--radius-sm);
       padding: 2px;
+      flex-wrap: wrap;
     }
     .segmented button {
       border: none;
       background: transparent;
       color: var(--text-2);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: var(--radius-xs);
       cursor: pointer;
       transition: all 0.15s;
@@ -559,6 +568,7 @@
       display: block;
       touch-action: none;
       cursor: crosshair;
+      image-rendering: pixelated;
     }
     #boardCanvas.pan-mode { cursor: grab; }
     #boardCanvas.pan-mode.grabbing { cursor: grabbing; }
@@ -641,8 +651,8 @@
       margin-bottom: 8px;
     }
     .tt-thumb {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg-0);
@@ -660,6 +670,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      image-rendering: pixelated;
     }
     .tt-title {
       font-weight: 700;
@@ -756,7 +767,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 580px;
+      max-width: 600px;
       max-height: calc(100dvh - 32px);
       background: var(--bg-1);
       border: 2px solid rgba(0, 240, 255, 0.35);
@@ -959,11 +970,12 @@
       padding: 2px;
     }
 
+    /* Retro Piksel Yükleme & Canlı Sprite Önizleme Kutusu */
     .upload-zone {
-      border: 1.5px dashed rgba(0, 240, 255, 0.42);
+      border: 1.5px dashed rgba(0, 240, 255, 0.45);
       background: rgba(0, 240, 255, 0.04);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 12px;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -972,22 +984,63 @@
     }
     .upload-zone:hover { background: rgba(0, 240, 255, 0.08); }
     .upload-preview {
-      width: 64px;
-      height: 64px;
+      width: 76px;
+      height: 76px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-0);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      background-color: #05070d;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.04) 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
       display: grid;
       place-items: center;
       overflow: hidden;
       flex-shrink: 0;
-      font-size: 22px;
+      font-size: 24px;
       color: var(--text-2);
     }
     .upload-preview img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .pixel-studio-panel {
+      background: #080c17;
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      box-shadow: var(--bevel-in);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 6px;
+    }
+    .pixel-studio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pixel-studio-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-1);
+    }
+    .pixel-spec-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--neon-green);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
     }
 
     /* Fiyat Özet Kutusu */
@@ -1178,7 +1231,12 @@
       text-align: center;
       padding: 4px;
     }
-    .admin-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .admin-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
     .admin-info {
       display: flex;
       flex-direction: column;
@@ -1280,7 +1338,7 @@
           <div class="brand-text">
             <div class="brand-title-line">
               <h1 id="brandTitleHeading">PİKSEL<span>FONU</span></h1>
-              <span class="retro-era-tag">1000×1000 • RETRO GRID</span>
+              <span class="retro-era-tag">1000×1000 • PIXEL ART</span>
             </div>
             <p id="brandSubtitle">1.000 × 1.000 Piksel • Üniversite Emeği Dijital Reklam Panosu</p>
           </div>
@@ -1455,7 +1513,7 @@
           </button>
           <button type="button" class="package-card" id="pkgBrandBtn" data-pkg="brand">
             <h3 id="pkgBrandTitle">🏪 Marka / Esnaf Vitrini</h3>
-            <p id="pkgBrandDesc">Logo yükle, web/Instagram linki ekle, vitrinde öne çık.</p>
+            <p id="pkgBrandDesc">Logonu yükle, otomatik retro piksel sanata dönüşsün ve vitrinde öne çıksın.</p>
             <span class="pkg-req" id="pkgBrandReq">4+ Blok (20×20 px ve üzeri)</span>
           </button>
         </div>
@@ -1503,23 +1561,47 @@
             </div>
           </div>
 
-          <!-- Marka Logo Yükleme Alanı -->
+          <!-- Marka Logo Yükleme & Retro Piksel Dönüştürücü Stüdyosu -->
           <div class="form-group full" id="fieldLogoGroup" style="display:none;">
-            <label id="lblLogoUpload">Logo / Görsel Yükle (PNG, JPG, WEBP — Maks. 2 MB) *</label>
+            <label id="lblLogoUpload">Logo / Görsel Yükle — Otomatik Retro Piksel Dönüştürücü *</label>
             <label class="upload-zone" for="adLogoInput">
-              <div class="upload-preview" id="logoPreviewBox">🖼️</div>
-              <div style="flex:1;">
+              <div class="upload-preview" id="logoPreviewBox">👾</div>
+              <div style="flex:1; min-width:0;">
                 <div style="font-size:13px; font-weight:600; color:var(--text-0);" id="logoFileName">Görsel seçmek için tıkla</div>
-                <div style="font-size:11.5px; color:var(--text-2); margin-top:3px;" id="logoSubHint">Seçtiğin alanın en-boy oranına bozulmadan otomatik uyarlanır.</div>
+                <div style="font-size:11.5px; color:var(--text-2); margin-top:3px;" id="logoSubHint">Yüklediğin görsel seçili alana göre otomatik piksel-art görünümüne çevrilir.</div>
+                <div style="margin-top:6px;">
+                  <span class="pixel-spec-badge" id="pixelGridSpecBadge">PIXEL GRID: 20×20 PX</span>
+                </div>
               </div>
               <input type="file" id="adLogoInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
             </label>
 
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:12px; color:var(--text-2);" id="lblLogoFit">Görsel Sığdırma Modu:</span>
-              <div class="segmented" id="logoFitToggle">
-                <button type="button" class="active" data-fit="contain" id="fitContainBtn">Logoyu Tam Sığdır</button>
-                <button type="button" data-fit="cover" id="fitCoverBtn">Alanı Doldur</button>
+            <div class="pixel-studio-panel">
+              <div class="pixel-studio-row">
+                <span class="pixel-studio-label" id="lblPixelDensity">Piksel Yoğunluğu:</span>
+                <div class="segmented" id="pixelDensityToggle">
+                  <button type="button" class="active" data-density="exact" id="densExactBtn">1:1 Tam Retro</button>
+                  <button type="button" data-density="chunky" id="densChunkyBtn">8-Bit Büyük</button>
+                  <button type="button" data-density="fine" id="densFineBtn">İnce Piksel</button>
+                </div>
+              </div>
+
+              <div class="pixel-studio-row">
+                <span class="pixel-studio-label" id="lblPixelPalette">Retro Renk Paleti:</span>
+                <div class="segmented" id="pixelPaletteToggle">
+                  <button type="button" class="active" data-palette="original" id="palOrigBtn">Orijinal</button>
+                  <button type="button" data-palette="retro16" id="pal16Btn">16-Bit</button>
+                  <button type="button" data-palette="gameboy" id="palGbBtn">GameBoy</button>
+                  <button type="button" data-palette="cyber" id="palCyberBtn">Neon</button>
+                </div>
+              </div>
+
+              <div class="pixel-studio-row">
+                <span class="pixel-studio-label" id="lblLogoFit">Sığdırma Modu:</span>
+                <div class="segmented" id="logoFitToggle">
+                  <button type="button" class="active" data-fit="contain" id="fitContainBtn">Logoyu Tam Sığdır</button>
+                  <button type="button" data-fit="cover" id="fitCoverBtn">Alanı Doldur</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1679,7 +1761,7 @@
     </div>
   </div>
 
-  <!-- Toast Bildirim Alanı -->
+  <!-- Toast Bildirimleri -->
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Tapu Çizimi İçin Gizli Canvas (1080x1920) -->
@@ -1759,7 +1841,7 @@
             Burada bağış toplamıyorum; ortaya kalıcı bir dijital reklam vitrini ve anı duvarı koyuyorum.
           </div>
           <p>
-            Pano tam <strong>1.000 × 1.000 piksel</strong> boyutunda ve <strong>10×10 piksellik 10.000 bloktan</strong> oluşuyor. İster 1 blokluk bir öğrenci/anı izi bırakabilir, ister işletmenin logosunu 4+ blokluk vitrine yerleştirerek markanı kalıcı olarak sergileyebilirsin.
+            Pano tam <strong>1.000 × 1.000 piksel</strong> boyutunda ve <strong>10×10 piksellik 10.000 bloktan</strong> oluşuyor. İster 1 blokluk bir öğrenci/anı izi bırakabilir, ister işletmenin logosunu 4+ blokluk vitrine yerleştirerek nostaljik piksel-art görünümüyle markanı kalıcı olarak sergileyebilirsin.
           </p>
           <p>
             Her katkı doğrudan <strong>180.000 TL'lik üniversite fonu hedefine</strong> eklenir ve alım yaptığın anda sana özel koordinatlı <strong>Dijital Piksel Tapusu</strong> otomatik üretilir. Destek olan, paylaşan veya inceleyen herkese teşekkürler.
@@ -1782,7 +1864,7 @@
         pkgIndDesc: 'Renk seç, kısa yazı veya kullanıcı adını bırak, profiline yönlendir.',
         pkgIndReq: '1+ Blok (10×10 px ve üzeri)',
         pkgBrandTitle: '🏪 Marka / Esnaf Vitrini',
-        pkgBrandDesc: 'Logo yükle, web/Instagram linki ekle, vitrinde öne çık.',
+        pkgBrandDesc: 'Logonu yükle, otomatik retro piksel sanata dönüşsün ve vitrinde öne çıksın.',
         pkgBrandReq: '4+ Blok (20×20 px ve üzeri)',
         brandMinWarnHtml: (b) => `Marka / Esnaf Vitrini için en az <strong>4 blok (20×20 px)</strong> seçmelisin. Şu an seçili: <strong>${b}</strong> blok.`,
         autoExpandBtn: 'Otomatik 2×2 Yap',
@@ -1795,10 +1877,19 @@
         lblAdLabel: 'Blok İçi Kısa Etiket (Opsiyonel)',
         phAdLabel: 'Örn: AYŞE, GS, 2026',
         lblAdColor: 'Blok Arka Plan Rengi',
-        lblLogoUpload: 'Logo / Görsel Yükle (PNG, JPG, WEBP — Maks. 2 MB) *',
+        lblLogoUpload: 'Logo / Görsel Yükle — Otomatik Retro Piksel Dönüştürücü *',
         logoFileNameDefault: 'Görsel seçmek için tıkla',
-        logoSubHint: 'Seçtiğin alanın en-boy oranına bozulmadan otomatik uyarlanır.',
-        lblLogoFit: 'Görsel Sığdırma Modu:',
+        logoSubHint: 'Yüklediğin görsel seçili alana göre otomatik piksel-art görünümüne çevrilir.',
+        lblPixelDensity: 'Piksel Yoğunluğu:',
+        densExact: '1:1 Tam Retro',
+        densChunky: '8-Bit Büyük',
+        densFine: 'İnce Piksel',
+        lblPixelPalette: 'Retro Renk Paleti:',
+        palOrig: 'Orijinal',
+        pal16: '16-Bit',
+        palGb: 'GameBoy',
+        palCyber: 'Neon',
+        lblLogoFit: 'Sığdırma Modu:',
         fitContain: 'Logoyu Tam Sığdır',
         fitCover: 'Alanı Doldur',
         orderCancelBtn: 'Vazgeç',
@@ -1917,7 +2008,7 @@
             This is not a donation page; it is a permanent digital showcase and community memory wall.
           </div>
           <p>
-            The board measures <strong>1,000 × 1,000 pixels</strong>, divided into <strong>10,000 selectable 10×10 pixel blocks</strong>. You can leave a 1-block personal/memory mark or place your brand logo on a 4+ block showcase spot with a direct link to your website or social profile.
+            The board measures <strong>1,000 × 1,000 pixels</strong>, divided into <strong>10,000 selectable 10×10 pixel blocks</strong>. You can leave a 1-block personal/memory mark or upload your brand logo onto a 4+ block showcase spot where it is automatically rendered in nostalgic pixel-art style.
           </p>
           <p>
             Every contribution goes straight toward the <strong>180,000 TL university fund goal</strong>, and an instant <strong>Digital Pixel Deed</strong> with your exact X–Y coordinates is generated the moment you reserve your spot. Thank you for supporting or exploring the board!
@@ -1940,7 +2031,7 @@
         pkgIndDesc: 'Pick a color, add a short label or handle, and link your profile.',
         pkgIndReq: '1+ Block (10×10 px & up)',
         pkgBrandTitle: '🏪 Brand / Business Showcase',
-        pkgBrandDesc: 'Upload your logo, add a web/Instagram link, and stand out on the grid.',
+        pkgBrandDesc: 'Upload your logo—auto-converted to crisp retro pixel art on the grid.',
         pkgBrandReq: '4+ Blocks (20×20 px & up)',
         brandMinWarnHtml: (b) => `Brand / Business Showcase requires at least <strong>4 blocks (20×20 px)</strong>. Currently selected: <strong>${b}</strong> block(s).`,
         autoExpandBtn: 'Auto-Expand to 2×2',
@@ -1953,9 +2044,18 @@
         lblAdLabel: 'Short In-Block Label (Optional)',
         phAdLabel: 'e.g. ALEX, 2026',
         lblAdColor: 'Block Background Color',
-        lblLogoUpload: 'Upload Logo / Image (PNG, JPG, WEBP — Max 2 MB) *',
+        lblLogoUpload: 'Upload Logo / Image — Auto Retro Pixel Converter *',
         logoFileNameDefault: 'Click to choose an image',
-        logoSubHint: 'Automatically fitted to your selected aspect ratio without distortion.',
+        logoSubHint: 'Uploaded images are automatically converted into crisp pixel art.',
+        lblPixelDensity: 'Pixel Grid Density:',
+        densExact: '1:1 True Retro',
+        densChunky: '8-Bit Chunky',
+        densFine: 'Fine Pixel',
+        lblPixelPalette: 'Retro Palette:',
+        palOrig: 'Original',
+        pal16: '16-Bit',
+        palGb: 'GameBoy',
+        palCyber: 'Neon',
         lblLogoFit: 'Image Fit Mode:',
         fitContain: 'Fit Full Logo',
         fitCover: 'Fill Area',
@@ -2065,7 +2165,7 @@
     const state = {
       lang: initialLang,
       ads: [],
-      imageCache: new Map(), // url -> { img, loaded, error }
+      imageCache: new Map(), // url -> { img, loaded, error, sprites: Map }
       mode: 'select',        // 'select' | 'pan'
       view: {
         scale: 1,
@@ -2086,9 +2186,13 @@
       lockedMobileTooltipAd: null,
       hoverBlock: { col: 0, row: 0 },
       selectedPackage: 'individual', // 'individual' | 'brand'
-      selectedLogoFile: null,
+      rawLogoFile: null,
+      rawLogoImg: null,
+      selectedLogoBlob: null,
       selectedLogoDataUrl: null,
       selectedLogoFit: 'contain',
+      selectedPixelDensity: 'exact',   // 'exact' | 'chunky' | 'fine'
+      selectedPixelPalette: 'original', // 'original' | 'retro16' | 'gameboy' | 'cyber'
       lastCreatedOrder: null,
       lastCreatedOrderLocalLogo: null,
       lastDeedDataUrl: null,
@@ -2260,6 +2364,18 @@
       logoPreviewBox: document.getElementById('logoPreviewBox'),
       logoFileName: document.getElementById('logoFileName'),
       logoSubHint: document.getElementById('logoSubHint'),
+      pixelGridSpecBadge: document.getElementById('pixelGridSpecBadge'),
+      lblPixelDensity: document.getElementById('lblPixelDensity'),
+      pixelDensityToggle: document.getElementById('pixelDensityToggle'),
+      densExactBtn: document.getElementById('densExactBtn'),
+      densChunkyBtn: document.getElementById('densChunkyBtn'),
+      densFineBtn: document.getElementById('densFineBtn'),
+      lblPixelPalette: document.getElementById('lblPixelPalette'),
+      pixelPaletteToggle: document.getElementById('pixelPaletteToggle'),
+      palOrigBtn: document.getElementById('palOrigBtn'),
+      pal16Btn: document.getElementById('pal16Btn'),
+      palGbBtn: document.getElementById('palGbBtn'),
+      palCyberBtn: document.getElementById('palCyberBtn'),
       lblLogoFit: document.getElementById('lblLogoFit'),
       logoFitToggle: document.getElementById('logoFitToggle'),
       fitContainBtn: document.getElementById('fitContainBtn'),
@@ -2322,7 +2438,192 @@
     const ctx = dom.canvas.getContext('2d');
 
     /* =========================================================================
-       5. YARDIMCI FONKSİYONLAR & DİL UYGULAMA
+       5. RETRO PİKSEL-ART DÖNÜŞTÜRME MOTORU (PIXELATION & PALETTE QUANTIZER)
+       ========================================================================= */
+    const CYBER_PALETTE = [
+      [5, 7, 13],
+      [0, 240, 255],
+      [168, 85, 247],
+      [16, 185, 129],
+      [245, 158, 11],
+      [239, 68, 68],
+      [59, 130, 246],
+      [248, 250, 252]
+    ];
+
+    const GAMEBOY_PALETTE = [
+      [15, 56, 15],
+      [48, 98, 48],
+      [139, 172, 15],
+      [155, 188, 15]
+    ];
+
+    function nearestPaletteColor(r, g, b, palette) {
+      let best = palette[0];
+      let minDist = Infinity;
+      for (let i = 0; i < palette.length; i++) {
+        const pr = palette[i][0];
+        const pg = palette[i][1];
+        const pb = palette[i][2];
+        const dr = r - pr;
+        const dg = g - pg;
+        const db = b - pb;
+        const dist = dr * dr * 0.3 + dg * dg * 0.59 + db * db * 0.11;
+        if (dist < minDist) {
+          minDist = dist;
+          best = palette[i];
+        }
+      }
+      return best;
+    }
+
+    function computePixelGridDimensions(areaW, areaH, density) {
+      if (density === 'chunky') {
+        return {
+          gridW: Math.max(8, Math.round(areaW / 2)),
+          gridH: Math.max(8, Math.round(areaH / 2))
+        };
+      }
+      if (density === 'fine') {
+        return {
+          gridW: Math.min(200, areaW * 2),
+          gridH: Math.min(200, areaH * 2)
+        };
+      }
+      // 'exact': 1 board pixel = 1 pixel-art cell
+      return {
+        gridW: Math.max(10, areaW),
+        gridH: Math.max(10, areaH)
+      };
+    }
+
+    function renderPixelArtCanvas(sourceImg, gridW, gridH, fitMode, paletteMode) {
+      // Adım 1: İki kademeli örnekleme ile ince çizgileri kaybetmeden küçük piksel ızgarasına oturt
+      const midCanvas = document.createElement('canvas');
+      midCanvas.width = gridW * 2;
+      midCanvas.height = gridH * 2;
+      const midCtx = midCanvas.getContext('2d');
+      midCtx.imageSmoothingEnabled = true;
+      midCtx.imageSmoothingQuality = 'medium';
+
+      const srcW = sourceImg.naturalWidth || sourceImg.width;
+      const srcH = sourceImg.naturalHeight || sourceImg.height;
+      const imgRatio = srcW / Math.max(1, srcH);
+      const boxRatio = midCanvas.width / Math.max(1, midCanvas.height);
+
+      if (fitMode === 'cover') {
+        let sx = 0, sy = 0, sw = srcW, sh = srcH;
+        if (imgRatio > boxRatio) {
+          sw = srcH * boxRatio;
+          sx = (srcW - sw) / 2;
+        } else {
+          sh = srcW / boxRatio;
+          sy = (srcH - sh) / 2;
+        }
+        midCtx.drawImage(sourceImg, sx, sy, sw, sh, 0, 0, midCanvas.width, midCanvas.height);
+      } else {
+        const pad = Math.max(1, Math.round(Math.min(midCanvas.width, midCanvas.height) * 0.06));
+        const availW = Math.max(2, midCanvas.width - pad * 2);
+        const availH = Math.max(2, midCanvas.height - pad * 2);
+        let dw = availW;
+        let dh = availH;
+        if (imgRatio > availW / availH) {
+          dh = availW / imgRatio;
+        } else {
+          dw = availH * imgRatio;
+        }
+        const dx = (midCanvas.width - dw) / 2;
+        const dy = (midCanvas.height - dh) / 2;
+        midCtx.drawImage(sourceImg, dx, dy, dw, dh);
+      }
+
+      // Adım 2: Tam hedef piksel ızgarasına (gridW x gridH) indirge
+      const tinyCanvas = document.createElement('canvas');
+      tinyCanvas.width = gridW;
+      tinyCanvas.height = gridH;
+      const tinyCtx = tinyCanvas.getContext('2d');
+      tinyCtx.imageSmoothingEnabled = true;
+      tinyCtx.drawImage(midCanvas, 0, 0, gridW, gridH);
+
+      // Adım 3: Piksel-art kenar sertleştirme (Alpha Threshold) ve Retro Renk Paleti
+      const imgData = tinyCtx.getImageData(0, 0, gridW, gridH);
+      const data = imgData.data;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const alpha = data[i + 3];
+        // Bulanık kenarları (anti-aliasing) kaldır: piksel ya vardır ya yoktur
+        if (alpha < 110) {
+          data[i + 3] = 0;
+          continue;
+        }
+        data[i + 3] = 255;
+
+        let r = data[i];
+        let g = data[i + 1];
+        let b = data[i + 2];
+
+        if (paletteMode === 'gameboy') {
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const idx = lum < 64 ? 0 : lum < 128 ? 1 : lum < 192 ? 2 : 3;
+          [r, g, b] = GAMEBOY_PALETTE[idx];
+        } else if (paletteMode === 'cyber') {
+          [r, g, b] = nearestPaletteColor(r, g, b, CYBER_PALETTE);
+        } else if (paletteMode === 'retro16') {
+          // 16-bit konsol tarzı 6 seviyeli kanal kuantizasyonu
+          r = Math.min(255, Math.round(r / 51) * 51);
+          g = Math.min(255, Math.round(g / 51) * 51);
+          b = Math.min(255, Math.round(b / 51) * 51);
+        } else {
+          // Orijinal renkleri keskin piksel hissi için 16 adımlı VGA tonlarına hizala
+          r = Math.min(255, Math.round(r / 16) * 16);
+          g = Math.min(255, Math.round(g / 16) * 16);
+          b = Math.min(255, Math.round(b / 16) * 16);
+        }
+
+        data[i] = r;
+        data[i + 1] = g;
+        data[i + 2] = b;
+      }
+
+      tinyCtx.putImageData(imgData, 0, 0);
+      return tinyCanvas;
+    }
+
+    async function refreshPixelatedPreview() {
+      const sel = state.selection;
+      const areaW = sel ? sel.width : 20;
+      const areaH = sel ? sel.height : 20;
+      const { gridW, gridH } = computePixelGridDimensions(areaW, areaH, state.selectedPixelDensity);
+
+      dom.pixelGridSpecBadge.textContent = `PIXEL GRID: ${gridW}×${gridH} PX`;
+
+      if (!state.rawLogoImg) return;
+
+      const tinyCanvas = renderPixelArtCanvas(
+        state.rawLogoImg,
+        gridW,
+        gridH,
+        state.selectedLogoFit,
+        state.selectedPixelPalette
+      );
+
+      // Keskin piksel görünümünü koruyarak yüksek çözünürlüklü PNG olarak dışa aktar
+      const scaleUp = Math.max(1, Math.ceil(320 / Math.max(gridW, gridH)));
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = gridW * scaleUp;
+      exportCanvas.height = gridH * scaleUp;
+      const exportCtx = exportCanvas.getContext('2d');
+      exportCtx.imageSmoothingEnabled = false;
+      exportCtx.drawImage(tinyCanvas, 0, 0, exportCanvas.width, exportCanvas.height);
+
+      state.selectedLogoDataUrl = exportCanvas.toDataURL('image/png');
+      state.selectedLogoBlob = await new Promise(resolve => exportCanvas.toBlob(resolve, 'image/png'));
+
+      dom.logoPreviewBox.innerHTML = `<img src="${state.selectedLogoDataUrl}" class="pixelated-img" alt="Retro Pixel Sprite" />`;
+    }
+
+    /* =========================================================================
+       6. YARDIMCI FONKSİYONLAR & DİL UYGULAMA
        ========================================================================= */
     function formatTL(amount) {
       const locale = state.lang === 'en' ? 'en-US' : 'tr-TR';
@@ -2489,10 +2790,19 @@
       dom.adLabel.placeholder = dict.phAdLabel;
       dom.lblAdColor.textContent = dict.lblAdColor;
       dom.lblLogoUpload.textContent = dict.lblLogoUpload;
-      if (!state.selectedLogoFile) {
+      if (!state.rawLogoFile) {
         dom.logoFileName.textContent = dict.logoFileNameDefault;
       }
       dom.logoSubHint.textContent = dict.logoSubHint;
+      dom.lblPixelDensity.textContent = dict.lblPixelDensity;
+      dom.densExactBtn.textContent = dict.densExact;
+      dom.densChunkyBtn.textContent = dict.densChunky;
+      dom.densFineBtn.textContent = dict.densFine;
+      dom.lblPixelPalette.textContent = dict.lblPixelPalette;
+      dom.palOrigBtn.textContent = dict.palOrig;
+      dom.pal16Btn.textContent = dict.pal16;
+      dom.palGbBtn.textContent = dict.palGb;
+      dom.palCyberBtn.textContent = dict.palCyber;
       dom.lblLogoFit.textContent = dict.lblLogoFit;
       dom.fitContainBtn.textContent = dict.fitContain;
       dom.fitCoverBtn.textContent = dict.fitCover;
@@ -2550,7 +2860,7 @@
     }
 
     /* =========================================================================
-       6. KADEMELİ FİYATLANDIRMA VE ÇAKIŞMA HESAPLAMALARI
+       7. KADEMELİ FİYATLANDIRMA VE ÇAKIŞMA HESAPLAMALARI
        ========================================================================= */
     function getReservedBlocksCount() {
       return state.ads.reduce((acc, ad) => acc + (ad.blocks_count || ((ad.width / 10) * (ad.height / 10))), 0);
@@ -2638,7 +2948,7 @@
     }
 
     /* =========================================================================
-       7. VERİTABANI İŞLEMLERİ (SUPABASE + DEMO DESTEĞİ)
+       8. VERİTABANI İŞLEMLERİ (SUPABASE + DEMO DESTEĞİ)
        ========================================================================= */
     async function loadAds() {
       if (IS_DEMO_MODE) {
@@ -2683,7 +2993,7 @@
         if (!ad.image_url) continue;
         if (state.imageCache.has(ad.image_url)) continue;
 
-        const entry = { img: new Image(), loaded: false, error: false };
+        const entry = { img: new Image(), loaded: false, error: false, sprites: new Map() };
         entry.img.crossOrigin = 'anonymous';
         entry.img.onload = () => {
           entry.loaded = true;
@@ -2697,20 +3007,19 @@
       }
     }
 
-    async function uploadLogoToStorage(file, orderCode) {
+    async function uploadLogoToStorage(blob, orderCode) {
       if (IS_DEMO_MODE) {
         return state.selectedLogoDataUrl;
       }
 
-      const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const filePath = `${orderCode.toLowerCase()}-${Date.now()}.${ext}`;
+      const filePath = `${orderCode.toLowerCase()}-${Date.now()}-pixel.png`;
 
       const { error: uploadError } = await supabaseClient.storage
         .from(SITE_CONFIG.STORAGE_BUCKET)
-        .upload(filePath, file, {
+        .upload(filePath, blob, {
           cacheControl: '3600',
           upsert: false,
-          contentType: file.type
+          contentType: 'image/png'
         });
 
       if (uploadError) {
@@ -2827,7 +3136,7 @@
     }
 
     /* =========================================================================
-       8. ÜST İSTATİSTİKLER & FİYAT TABLOSU GÜNCELLEME
+       9. ÜST İSTATİSTİKLER & FİYAT TABLOSU GÜNCELLEME
        ========================================================================= */
     function updateStatsUI() {
       const dict = t();
@@ -2874,7 +3183,7 @@
     }
 
     /* =========================================================================
-       9. HTML5 CANVAS PİKSEL PANOSU ÇİZİM MOTORU
+       10. HTML5 CANVAS RETRO PİKSEL PANOSU ÇİZİM MOTORU
        ========================================================================= */
     let drawScheduled = false;
     function requestDraw() {
@@ -2945,6 +3254,23 @@
       };
     }
 
+    function getCachedBoardPixelSprite(entry, ad) {
+      const key = `${ad.width}x${ad.height}_${ad.image_fit || 'contain'}`;
+      if (entry.sprites.has(key)) {
+        return entry.sprites.get(key);
+      }
+      // Her görseli pano üzerindeki gerçek blok piksel boyutuna (1:1) keskin piksel sprite olarak önbelleğe al
+      const sprite = renderPixelArtCanvas(
+        entry.img,
+        ad.width,
+        ad.height,
+        ad.image_fit || 'contain',
+        'original'
+      );
+      entry.sprites.set(key, sprite);
+      return sprite;
+    }
+
     function drawAd(ad) {
       const { x, y, width, height } = ad;
       ctx.save();
@@ -2982,43 +3308,15 @@
         return;
       }
 
-      ctx.fillStyle = ad.color || '#111827';
+      ctx.fillStyle = ad.color || '#0b101d';
       ctx.fillRect(x, y, width, height);
 
       if (ad.image_url) {
         const entry = state.imageCache.get(ad.image_url);
         if (entry && entry.loaded && !entry.error) {
-          const img = entry.img;
-          const imgRatio = img.naturalWidth / img.naturalHeight;
-          const boxRatio = width / height;
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = 'high';
-
-          if (ad.image_fit === 'cover') {
-            let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
-            if (imgRatio > boxRatio) {
-              sw = img.naturalHeight * boxRatio;
-              sx = (img.naturalWidth - sw) / 2;
-            } else {
-              sh = img.naturalWidth / boxRatio;
-              sy = (img.naturalHeight - sh) / 2;
-            }
-            ctx.drawImage(img, sx, sy, sw, sh, x, y, width, height);
-          } else {
-            const pad = Math.min(width, height) * 0.05;
-            const availW = width - pad * 2;
-            const availH = height - pad * 2;
-            let dw = availW;
-            let dh = availH;
-            if (imgRatio > availW / availH) {
-              dh = availW / imgRatio;
-            } else {
-              dw = availH * imgRatio;
-            }
-            const dx = x + (width - dw) / 2;
-            const dy = y + (height - dh) / 2;
-            ctx.drawImage(img, dx, dy, dw, dh);
-          }
+          const sprite = getCachedBoardPixelSprite(entry, ad);
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(sprite, x, y, width, height);
         }
       } else {
         const text = (ad.label || ad.title || '').trim();
@@ -3033,7 +3331,8 @@
         }
       }
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      // Piksel blokları ayıran ince retro çerçeve
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
       ctx.lineWidth = Math.max(0.4, 0.7 / state.view.scale);
       ctx.strokeRect(x + 0.25, y + 0.25, width - 0.5, height - 0.5);
 
@@ -3045,11 +3344,13 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = false;
       ctx.clearRect(0, 0, rect.width, rect.height);
 
       ctx.save();
       ctx.translate(state.view.panX, state.view.panY);
       ctx.scale(state.view.scale, state.view.scale);
+      ctx.imageSmoothingEnabled = false;
 
       const S = SITE_CONFIG.BOARD_SIZE;
 
@@ -3143,7 +3444,7 @@
     }
 
     /* =========================================================================
-       10. SEÇİM YÖNETİMİ VE TOOLTIP
+       11. SEÇİM YÖNETİMİ VE TOOLTIP
        ========================================================================= */
     function updateSelectionFromBlocks(colA, rowA, colB, rowB) {
       const minCol = Math.max(0, Math.min(colA, colB));
@@ -3212,7 +3513,7 @@
           : dict.ttIndBadge;
 
       const thumbHtml = !isPending && ad.image_url
-        ? `<div class="tt-thumb"><img src="${escapeHtml(ad.image_url)}" alt="" /></div>`
+        ? `<div class="tt-thumb"><img src="${escapeHtml(ad.image_url)}" class="pixelated-img" alt="" /></div>`
         : `<div class="tt-thumb" style="background:${escapeHtml(isPending ? '#29200b' : (ad.color || '#111827'))}; color:${getContrastColor(isPending ? '#29200b' : (ad.color || '#111827'))};">${escapeHtml(isPending ? '🔒' : (ad.label || ad.title || 'PX').slice(0, 3).toUpperCase())}</div>`;
 
       const safeUrl = sanitizeUrl(ad.url);
@@ -3279,7 +3580,7 @@
     }
 
     /* =========================================================================
-       11. FARE & DOKUNMATİK (MOBİL PINCH-ZOOM / PAN / SEÇİM) ETKİLEŞİMLERİ
+       12. FARE & DOKUNMATİK (MOBİL PINCH-ZOOM / PAN / SEÇİM) ETKİLEŞİMLERİ
        ========================================================================= */
     function setMode(newMode) {
       state.mode = newMode;
@@ -3558,7 +3859,7 @@
     });
 
     /* =========================================================================
-       12. SİPARİŞ MODALI & PAKET MANTIĞI
+       13. SİPARİŞ MODALI & PAKET MANTIĞI
        ========================================================================= */
     function openOrderModal() {
       if (!state.selection || !state.selection.valid) {
@@ -3567,6 +3868,7 @@
       }
 
       setSelectedPackage(state.selection.blocks >= 4 ? 'brand' : 'individual');
+      refreshPixelatedPreview();
       renderOrderPriceSummary();
       openModal('orderModal');
     }
@@ -3587,6 +3889,7 @@
         dom.brandMinWarnText.innerHTML = t().brandMinWarnHtml(sel.blocks);
       }
       dom.submitOrderBtn.disabled = Boolean(tooSmallForBrand);
+      refreshPixelatedPreview();
       renderOrderPriceSummary();
     }
 
@@ -3662,13 +3965,17 @@
         return;
       }
 
-      state.selectedLogoFile = file;
+      state.rawLogoFile = file;
       dom.logoFileName.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
 
       const reader = new FileReader();
       reader.onload = (ev) => {
-        state.selectedLogoDataUrl = ev.target.result;
-        dom.logoPreviewBox.innerHTML = `<img src="${ev.target.result}" alt="Logo Preview" />`;
+        const img = new Image();
+        img.onload = () => {
+          state.rawLogoImg = img;
+          refreshPixelatedPreview();
+        };
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
@@ -3708,7 +4015,7 @@
         return;
       }
 
-      if (isBrand && !state.selectedLogoFile) {
+      if (isBrand && (!state.rawLogoImg || !state.selectedLogoBlob)) {
         showToast(dict.toastNeedLogo, 'error');
         return;
       }
@@ -3728,14 +4035,19 @@
           }
         }
 
+        // Son gönderim öncesi piksel sprite'ın güncel olduğundan emin ol
+        if (isBrand) {
+          await refreshPixelatedPreview();
+        }
+
         const orderCode = generateOrderCode();
         const pricing = calculateProgressivePrice(getReservedBlocksCount(), sel.blocks);
         const localLogoCopy = state.selectedLogoDataUrl;
 
         let imageUrl = null;
-        if (isBrand && state.selectedLogoFile) {
-          dom.submitOrderBtn.textContent = state.lang === 'en' ? 'Uploading Logo...' : 'Logo Yükleniyor...';
-          imageUrl = await uploadLogoToStorage(state.selectedLogoFile, orderCode);
+        if (isBrand && state.selectedLogoBlob) {
+          dom.submitOrderBtn.textContent = state.lang === 'en' ? 'Uploading Pixel Sprite...' : 'Piksel Sprite Yükleniyor...';
+          imageUrl = await uploadLogoToStorage(state.selectedLogoBlob, orderCode);
         }
 
         dom.submitOrderBtn.textContent = state.lang === 'en' ? 'Saving...' : 'Kaydediliyor...';
@@ -3745,7 +4057,7 @@
           title,
           message,
           url: safeUrl,
-          color,
+          color: isBrand ? '#0b101d' : color,
           label: isBrand ? '' : (label || title.slice(0, 12)),
           image_url: imageUrl,
           image_fit: state.selectedLogoFit,
@@ -3768,9 +4080,11 @@
         populatePaymentModal(savedOrder, deedDataUrl);
 
         dom.orderForm.reset();
-        state.selectedLogoFile = null;
+        state.rawLogoFile = null;
+        state.rawLogoImg = null;
+        state.selectedLogoBlob = null;
         state.selectedLogoDataUrl = null;
-        dom.logoPreviewBox.innerHTML = '🖼️';
+        dom.logoPreviewBox.innerHTML = '👾';
         dom.logoFileName.textContent = dict.logoFileNameDefault;
         clearSelection();
 
@@ -3803,7 +4117,7 @@
     }
 
     /* =========================================================================
-       13. DİJİTAL "PİKSEL TAPUSU" ÜRETİCİSİ (1080×1920 INSTAGRAM HİKÂYE PNG)
+       14. DİJİTAL "PİKSEL TAPUSU" ÜRETİCİSİ (1080×1920 INSTAGRAM HİKÂYE PNG)
        ========================================================================= */
     function drawRoundedRect(c, x, y, w, h, r) {
       c.beginPath();
@@ -3902,7 +4216,7 @@
       const boxY = 432;
 
       drawRoundedRect(c, boxX, boxY, boxW, boxH, 16);
-      c.fillStyle = order.color || '#111827';
+      c.fillStyle = order.color || '#0b101d';
       c.fill();
       c.strokeStyle = 'rgba(0, 240, 255, 0.65)';
       c.lineWidth = 3;
@@ -3913,6 +4227,7 @@
         c.save();
         drawRoundedRect(c, boxX + 6, boxY + 6, boxW - 12, boxH - 12, 12);
         c.clip();
+        c.imageSmoothingEnabled = false;
         const r = logoImg.naturalWidth / logoImg.naturalHeight;
         let dw = boxW - 24;
         let dh = boxH - 24;
@@ -4050,7 +4365,7 @@
     }
 
     /* =========================================================================
-       14. DAHİLİ YÖNETİM (ADMIN) PANELİ
+       15. DAHİLİ YÖNETİM (ADMIN) PANELİ
        ========================================================================= */
     function checkAdminHash() {
       if (window.location.hash === '#admin') {
@@ -4136,7 +4451,7 @@
       dom.adminOrderList.innerHTML = sorted.map(ad => {
         const safeUrl = sanitizeUrl(ad.url) || '#';
         const thumbHtml = ad.image_url
-          ? `<img src="${escapeHtml(ad.image_url)}" alt="Logo" />`
+          ? `<img src="${escapeHtml(ad.image_url)}" class="pixelated-img" alt="Logo" />`
           : `<span style="color:${getContrastColor(ad.color || '#111827')}">${escapeHtml((ad.label || ad.title).slice(0, 6))}</span>`;
         const thumbBg = ad.image_url ? '#05070d' : (ad.color || '#111827');
         const dateStr = ad.created_at ? new Date(ad.created_at).toLocaleString(dateLocale) : '-';
@@ -4225,7 +4540,7 @@
     });
 
     /* =========================================================================
-       15. OLAY DİNLEYİCİLERİ VE BAŞLATMA
+       16. OLAY DİNLEYİCİLERİ VE BAŞLATMA
        ========================================================================= */
     dom.langTrBtn.addEventListener('click', () => setLanguage('tr'));
     dom.langEnBtn.addEventListener('click', () => setLanguage('en'));
@@ -4286,12 +4601,34 @@
       dom.colorSwatches.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
     });
 
+    // Piksel Yoğunluğu Seçici
+    dom.pixelDensityToggle.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-density]');
+      if (!btn) return;
+      state.selectedPixelDensity = btn.getAttribute('data-density');
+      dom.pixelDensityToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      refreshPixelatedPreview();
+    });
+
+    // Retro Renk Paleti Seçici
+    dom.pixelPaletteToggle.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-palette]');
+      if (!btn) return;
+      state.selectedPixelPalette = btn.getAttribute('data-palette');
+      dom.pixelPaletteToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      refreshPixelatedPreview();
+    });
+
+    // Logo Sığdırma Modu Seçici
     dom.logoFitToggle.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-fit]');
       if (!btn) return;
       state.selectedLogoFit = btn.getAttribute('data-fit');
       dom.logoFitToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      refreshPixelatedPreview();
     });
 
     dom.copyOrderCodeBtn.addEventListener('click', () => {
