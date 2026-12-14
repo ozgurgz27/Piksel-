@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PİKSEL FONU — 1.000 × 1.000 Dijital Reklam Panosu</title>
-  <meta name="description" content="Okul Öncesi Öğretmenliği öğrencisinin üniversite masraflarını kendi emeğiyle karşılamak için kurduğu 1.000 x 1.000 piksellik dijital reklam ve anı panosu." />
+  <title>PİKSEL FONU — 1.000 × 1.000 Retro Dijital Reklam Panosu</title>
+  <meta name="description" content="Okul Öncesi Öğretmenliği öğrencisinin ulaşım, kitap ve eğitim masraflarını kendi emeğiyle karşılamak için kurduğu 1.000 x 1.000 piksellik nostaljik dijital reklam panosu." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 
   <!-- Supabase JS v2 SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
-      --bg-0: #05070d;
-      --bg-1: #0b101d;
-      --bg-2: #11182b;
-      --bg-3: #18223a;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(0, 240, 255, 0.35);
+      --bg-0: #06080f;
+      --bg-1: #0d1220;
+      --bg-2: #141c30;
+      --bg-3: #1c2742;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-light: rgba(255, 255, 255, 0.14);
+      --border-dark: rgba(0, 0, 0, 0.75);
+      --border-strong: rgba(0, 240, 255, 0.45);
       --text-0: #f8fafc;
       --text-1: #cbd5e1;
       --text-2: #8a9bb5;
@@ -29,10 +31,13 @@
       --neon-green: #10b981;
       --neon-amber: #f59e0b;
       --neon-red: #ef4444;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --shadow-glow: 0 0 24px rgba(0, 240, 255, 0.15);
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --bevel-out: inset 1px 1px 0 var(--border-light), inset -1px -1px 0 var(--border-dark);
+      --bevel-in: inset 1px 1px 0 var(--border-dark), inset -1px -1px 0 rgba(255, 255, 255, 0.08);
+      --shadow-glow: 0 0 24px rgba(0, 240, 255, 0.14);
     }
 
     * {
@@ -57,13 +62,31 @@
       background-image:
         radial-gradient(circle at 12% 0%, rgba(0, 240, 255, 0.08), transparent 36%),
         radial-gradient(circle at 88% 4%, rgba(168, 85, 247, 0.08), transparent 36%);
+      position: relative;
+    }
+
+    /* Hafif Nostaljik CRT Scanline Dokusu (Logoları etkilemez) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 0, 0, 0.16) 3px,
+        rgba(0, 0, 0, 0.16) 4px
+      );
+      opacity: 0.28;
     }
 
     /* Demo Uyarı Şeridi */
     .demo-banner {
       display: none;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(168, 85, 247, 0.16));
-      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(168, 85, 247, 0.18));
+      border-bottom: 1px solid rgba(245, 158, 11, 0.4);
       color: #fde68a;
       font-size: 12px;
       padding: 7px 14px;
@@ -75,9 +98,10 @@
 
     /* Üst Header & Fon İlerleme Çubuğu */
     .topbar {
-      background: rgba(11, 16, 29, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(13, 18, 32, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(0, 240, 255, 0.25);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
       position: sticky;
       top: 0;
       z-index: 30;
@@ -86,7 +110,7 @@
     .topbar-inner {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 11px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -103,45 +127,71 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-decoration: none;
       color: var(--text-0);
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(168, 85, 247, 0.28));
-      border: 1px solid rgba(0, 240, 255, 0.45);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: #090d18;
+      border: 1px solid rgba(0, 240, 255, 0.5);
+      box-shadow: var(--bevel-out), 0 0 14px rgba(0, 240, 255, 0.22);
       display: grid;
-      grid-template-columns: repeat(2, 8px);
+      grid-template-columns: repeat(3, 6px);
       gap: 3px;
       place-content: center;
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
       flex-shrink: 0;
     }
     .brand-icon span {
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
+      width: 6px;
+      height: 6px;
       background: var(--neon-cyan);
     }
     .brand-icon span:nth-child(2) { background: var(--neon-purple); }
-    .brand-icon span:nth-child(3) { background: rgba(255,255,255,0.85); }
-    .brand-icon span:nth-child(4) { background: var(--neon-green); }
+    .brand-icon span:nth-child(3) { background: #ffffff; }
+    .brand-icon span:nth-child(4) { background: var(--neon-amber); }
+    .brand-icon span:nth-child(5) { background: var(--neon-green); }
+    .brand-icon span:nth-child(6) { background: var(--neon-cyan); }
+    .brand-icon span:nth-child(7) { background: #ec4899; }
+    .brand-icon span:nth-child(8) { background: var(--neon-purple); }
+    .brand-icon span:nth-child(9) { background: #ffffff; }
+
+    .brand-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     .brand-text h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
-      letter-spacing: 0.04em;
-      line-height: 1.1;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      text-transform: uppercase;
     }
     .brand-text h1 span { color: var(--neon-cyan); }
+
+    .retro-era-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-xs);
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      letter-spacing: 0.05em;
+    }
+
     .brand-text p {
       font-size: 11.5px;
       color: var(--text-2);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .nav-actions {
@@ -151,29 +201,61 @@
       flex-wrap: wrap;
     }
 
+    /* Dil Değiştirici (TR | EN) */
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      box-shadow: var(--bevel-in);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .lang-switch button.active {
+      background: var(--bg-3);
+      color: var(--neon-cyan);
+      box-shadow: var(--bevel-out);
+    }
+
     .btn {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--bg-2);
+      box-shadow: var(--bevel-out);
       color: var(--text-0);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: all 0.18s ease;
+      transition: all 0.14s ease;
       text-decoration: none;
       white-space: nowrap;
     }
     .btn:hover:not(:disabled) {
-      border-color: rgba(0, 240, 255, 0.45);
+      border-color: rgba(0, 240, 255, 0.55);
       background: var(--bg-3);
       transform: translateY(-1px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: var(--bevel-in);
     }
     .btn:disabled {
       opacity: 0.45;
@@ -182,34 +264,35 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #00d4e8, #7c3aed);
-      border-color: rgba(0, 240, 255, 0.6);
+      background: linear-gradient(180deg, #00cce0 0%, #0284c7 48%, #6d28d9 100%);
+      border-color: rgba(0, 240, 255, 0.7);
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--bevel-out), 0 0 16px rgba(0, 240, 255, 0.25);
     }
     .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, #00f0ff, #9333ea);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.4);
+      background: linear-gradient(180deg, #00f0ff 0%, #0ea5e9 48%, #7c3aed 100%);
+      box-shadow: var(--bevel-out), 0 0 22px rgba(0, 240, 255, 0.42);
     }
 
     .btn-success {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.55);
       color: #6ee7b7;
     }
     .btn-success:hover:not(:disabled) {
-      background: rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.34);
       border-color: #10b981;
       color: #fff;
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.5);
       color: #fca5a5;
     }
     .btn-danger:hover:not(:disabled) {
-      background: rgba(239, 68, 68, 0.28);
+      background: rgba(239, 68, 68, 0.3);
       border-color: #ef4444;
       color: #fff;
     }
@@ -217,10 +300,11 @@
     .btn-ghost {
       background: transparent;
       border-color: transparent;
+      box-shadow: none;
       color: var(--text-1);
     }
     .btn-ghost:hover:not(:disabled) {
-      background: rgba(255,255,255,0.06);
+      background: rgba(255, 255, 255, 0.06);
       border-color: var(--border);
     }
 
@@ -229,13 +313,14 @@
       font-size: 12px;
     }
 
-    /* Fon İlerleme Paneli */
+    /* Fon İlerleme Paneli (Nostaljik LCD Sayaç Görünümü) */
     .fund-panel {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
       gap: 12px;
-      background: rgba(17, 24, 43, 0.72);
-      border: 1px solid var(--border);
+      background: #090e1a;
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      box-shadow: var(--bevel-in);
       border-radius: var(--radius-md);
       padding: 10px 14px;
     }
@@ -261,20 +346,19 @@
       color: var(--text-1);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .pulse-dot {
       width: 8px;
       height: 8px;
-      border-radius: 50%;
       background: var(--neon-green);
       box-shadow: 0 0 8px var(--neon-green);
       display: inline-block;
-      animation: pulseDot 2s infinite;
+      animation: pulseDot 1.8s steps(2, end) infinite;
     }
     @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
     }
 
     .fund-numbers {
@@ -289,19 +373,22 @@
     .fund-numbers .pct-badge {
       background: rgba(0, 240, 255, 0.14);
       color: var(--neon-cyan);
-      border: 1px solid rgba(0, 240, 255, 0.3);
+      border: 1px solid rgba(0, 240, 255, 0.38);
       padding: 1px 7px;
-      border-radius: 999px;
+      border-radius: var(--radius-xs);
       font-size: 11px;
       margin-left: 6px;
     }
 
+    /* Segmentli Retro LCD İlerleme Çubuğu */
     .progress-track {
       width: 100%;
-      height: 10px;
-      background: rgba(2, 6, 23, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 999px;
+      height: 13px;
+      background: #03050a;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      box-shadow: var(--bevel-in);
+      border-radius: var(--radius-xs);
+      padding: 2px;
       overflow: hidden;
       position: relative;
     }
@@ -309,9 +396,17 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-green));
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+      border-radius: 2px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 8px,
+          rgba(3, 5, 10, 0.75) 8px,
+          rgba(3, 5, 10, 0.75) 10px
+        ),
+        linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-green));
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
       transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -329,7 +424,8 @@
       justify-content: center;
     }
     .stat-mini-label {
-      font-size: 10.5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
       color: var(--text-2);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -369,6 +465,7 @@
       flex-wrap: wrap;
       background: var(--bg-1);
       border: 1px solid var(--border);
+      box-shadow: var(--bevel-out);
       border-radius: var(--radius-md);
       padding: 8px 12px;
     }
@@ -384,6 +481,7 @@
       display: inline-flex;
       background: var(--bg-0);
       border: 1px solid var(--border);
+      box-shadow: var(--bevel-in);
       border-radius: var(--radius-sm);
       padding: 2px;
     }
@@ -394,15 +492,15 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-xs);
       cursor: pointer;
       transition: all 0.15s;
     }
     .segmented button.active {
       background: rgba(0, 240, 255, 0.16);
       color: var(--neon-cyan);
-      box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.35);
+      box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.4);
     }
 
     .zoom-readout {
@@ -424,7 +522,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       background: rgba(0, 240, 255, 0.1);
-      border: 1px solid rgba(0, 240, 255, 0.32);
+      border: 1px solid rgba(0, 240, 255, 0.35);
       color: var(--neon-cyan);
       padding: 6px 10px;
       border-radius: var(--radius-sm);
@@ -432,7 +530,7 @@
     }
     .selection-pill.visible { display: inline-flex; align-items: center; gap: 6px; }
     .selection-pill.invalid {
-      background: rgba(239, 68, 68, 0.15);
+      background: rgba(239, 68, 68, 0.16);
       border-color: rgba(239, 68, 68, 0.55);
       color: #fca5a5;
     }
@@ -442,17 +540,17 @@
       color: var(--text-2);
     }
 
-    /* Canvas Alanı */
+    /* Canvas Alanı (Nostaljik Monitör Çerçevesi) */
     .board-stage {
       position: relative;
       flex: 1;
       min-height: 500px;
       height: calc(100dvh - 255px);
       background: #04060b;
-      border: 1px solid rgba(0, 240, 255, 0.22);
+      border: 2px solid rgba(0, 240, 255, 0.28);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.85), var(--shadow-glow);
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.9), var(--shadow-glow);
     }
 
     #boardCanvas {
@@ -470,14 +568,15 @@
       position: absolute;
       left: 12px;
       bottom: 12px;
-      background: rgba(5, 7, 13, 0.86);
+      background: rgba(6, 8, 15, 0.9);
       backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      box-shadow: var(--bevel-out);
+      border-radius: var(--radius-sm);
       padding: 5px 10px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      color: var(--text-1);
+      color: var(--neon-cyan);
       pointer-events: none;
       display: flex;
       gap: 10px;
@@ -487,12 +586,14 @@
       position: absolute;
       right: 12px;
       bottom: 12px;
-      background: rgba(5, 7, 13, 0.86);
+      background: rgba(6, 8, 15, 0.9);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      box-shadow: var(--bevel-out);
+      border-radius: var(--radius-sm);
       padding: 5px 10px;
-      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
       color: var(--text-2);
       display: flex;
       align-items: center;
@@ -501,9 +602,8 @@
     }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .legend-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
+      width: 8px;
+      height: 8px;
       display: inline-block;
     }
 
@@ -513,12 +613,12 @@
       z-index: 60;
       width: 280px;
       max-width: calc(100vw - 24px);
-      background: rgba(11, 16, 29, 0.96);
+      background: rgba(13, 18, 32, 0.97);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(0, 240, 255, 0.42);
+      border: 1px solid rgba(0, 240, 255, 0.48);
+      box-shadow: var(--bevel-out), 0 14px 38px rgba(0, 0, 0, 0.72);
       border-radius: var(--radius-md);
       padding: 12px;
-      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.65), 0 0 22px rgba(0, 240, 255, 0.14);
       pointer-events: none;
       opacity: 0;
       transform: translateY(4px);
@@ -543,7 +643,7 @@
     .tt-thumb {
       width: 40px;
       height: 40px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg-0);
       object-fit: contain;
@@ -551,7 +651,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
       font-size: 13px;
       overflow: hidden;
@@ -570,19 +670,20 @@
     }
     .tt-badge {
       display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
       font-weight: 600;
       padding: 2px 6px;
-      border-radius: 999px;
+      border-radius: var(--radius-xs);
       margin-top: 3px;
       background: rgba(168, 85, 247, 0.18);
       color: #d8b4fe;
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      border: 1px solid rgba(168, 85, 247, 0.38);
     }
     .tt-badge.pending {
       background: rgba(245, 158, 11, 0.18);
       color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.4);
+      border-color: rgba(245, 158, 11, 0.45);
     }
     .tt-msg {
       font-size: 12.5px;
@@ -621,26 +722,28 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
       color: var(--text-2);
     }
     .admin-trigger {
       background: transparent;
       border: none;
-      color: rgba(138, 155, 181, 0.45);
-      font-size: 11.5px;
+      color: rgba(138, 155, 181, 0.48);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
       cursor: pointer;
       padding: 4px 6px;
-      border-radius: 6px;
+      border-radius: var(--radius-xs);
       transition: color 0.15s;
     }
     .admin-trigger:hover { color: var(--neon-cyan); }
 
-    /* Modallar */
+    /* Modallar (Nostaljik Retro Pencere Çerçevesi) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 16, 0.8);
+      background: rgba(2, 6, 16, 0.82);
       backdrop-filter: blur(8px);
       z-index: 100;
       display: none;
@@ -656,33 +759,53 @@
       max-width: 580px;
       max-height: calc(100dvh - 32px);
       background: var(--bg-1);
-      border: 1px solid rgba(0, 240, 255, 0.28);
+      border: 2px solid rgba(0, 240, 255, 0.35);
       border-radius: var(--radius-lg);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 32px rgba(0, 240, 255, 0.12);
+      box-shadow: var(--bevel-out), 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 32px rgba(0, 240, 255, 0.14);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      animation: modalIn 0.2s ease;
+      animation: modalIn 0.18s ease;
     }
     .modal-card.wide { max-width: 920px; }
 
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* Nostaljik Pencere Başlık Çubuğu */
     .modal-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.25);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(17, 24, 43, 0.75);
+      background: linear-gradient(90deg, #101933 0%, #1d1538 100%);
     }
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .win-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .win-dots span {
+      width: 8px;
+      height: 8px;
+      display: inline-block;
+      background: var(--neon-cyan);
+    }
+    .win-dots span:nth-child(2) { background: var(--neon-purple); }
+    .win-dots span:nth-child(3) { background: var(--neon-amber); }
+
     .modal-header h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 17px;
+      letter-spacing: 0.03em;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -690,11 +813,14 @@
     .modal-close {
       background: var(--bg-2);
       border: 1px solid var(--border);
+      box-shadow: var(--bevel-out);
       color: var(--text-1);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 18px;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-xs);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -705,11 +831,11 @@
     }
 
     .modal-body {
-      padding: 20px;
+      padding: 18px 20px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
 
     /* Paket Kartları */
@@ -721,23 +847,25 @@
     .package-card {
       background: var(--bg-2);
       border: 1.5px solid var(--border);
+      box-shadow: var(--bevel-out);
       border-radius: var(--radius-md);
       padding: 12px;
       cursor: pointer;
-      transition: all 0.18s;
+      transition: all 0.16s;
       text-align: left;
       color: var(--text-0);
       font-family: inherit;
       position: relative;
     }
-    .package-card:hover { border-color: rgba(0, 240, 255, 0.4); }
+    .package-card:hover { border-color: rgba(0, 240, 255, 0.45); }
     .package-card.selected {
       border-color: var(--neon-cyan);
-      background: linear-gradient(145deg, rgba(0, 240, 255, 0.1), rgba(168, 85, 247, 0.1));
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+      background: linear-gradient(145deg, rgba(0, 240, 255, 0.12), rgba(168, 85, 247, 0.12));
+      box-shadow: var(--bevel-out), 0 0 18px rgba(0, 240, 255, 0.16);
     }
     .package-card h3 {
-      font-size: 14px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14.5px;
       font-weight: 700;
       margin-bottom: 4px;
     }
@@ -748,13 +876,14 @@
     }
     .pkg-req {
       display: inline-block;
-      margin-top: 6px;
+      margin-top: 7px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
       padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(255,255,255,0.06);
-      color: var(--text-1);
+      border-radius: var(--radius-xs);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      color: var(--neon-cyan);
     }
 
     .warn-box {
@@ -792,6 +921,7 @@
       width: 100%;
       background: var(--bg-0);
       border: 1px solid var(--border);
+      box-shadow: var(--bevel-in);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
       color: var(--text-0);
@@ -811,25 +941,26 @@
     .swatch-btn {
       width: 28px;
       height: 28px;
-      border-radius: 7px;
+      border-radius: var(--radius-xs);
       border: 2px solid transparent;
+      box-shadow: var(--bevel-out);
       cursor: pointer;
       transition: transform 0.12s;
     }
     .swatch-btn:hover { transform: scale(1.1); }
-    .swatch-btn.active { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.45); }
+    .swatch-btn.active { border-color: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
     input[type="color"].color-picker-native {
       width: 34px;
       height: 30px;
       border: 1px solid var(--border);
       background: var(--bg-0);
-      border-radius: 6px;
+      border-radius: var(--radius-xs);
       cursor: pointer;
       padding: 2px;
     }
 
     .upload-zone {
-      border: 1.5px dashed rgba(0, 240, 255, 0.38);
+      border: 1.5px dashed rgba(0, 240, 255, 0.42);
       background: rgba(0, 240, 255, 0.04);
       border-radius: var(--radius-md);
       padding: 14px;
@@ -843,7 +974,7 @@
     .upload-preview {
       width: 64px;
       height: 64px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg-0);
       display: grid;
@@ -863,6 +994,7 @@
     .price-summary-box {
       background: var(--bg-0);
       border: 1px solid var(--border);
+      box-shadow: var(--bevel-in);
       border-radius: var(--radius-md);
       padding: 12px 14px;
       display: flex;
@@ -898,7 +1030,7 @@
 
     .order-code-box {
       background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(16, 185, 129, 0.1));
-      border: 1px solid rgba(0, 240, 255, 0.38);
+      border: 1px solid rgba(0, 240, 255, 0.42);
       border-radius: var(--radius-md);
       padding: 12px 14px;
       display: flex;
@@ -917,6 +1049,7 @@
     .iban-card {
       background: var(--bg-0);
       border: 1px solid var(--border);
+      box-shadow: var(--bevel-in);
       border-radius: var(--radius-md);
       padding: 12px 14px;
       display: flex;
@@ -935,7 +1068,8 @@
 
     .deed-preview-card {
       background: var(--bg-0);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      box-shadow: var(--bevel-in);
       border-radius: var(--radius-md);
       padding: 12px;
       display: flex;
@@ -947,7 +1081,7 @@
       width: 100%;
       max-width: 240px;
       aspect-ratio: 9 / 16;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       object-fit: cover;
       background: #04060b;
@@ -965,7 +1099,7 @@
     .story-prose strong { color: var(--text-0); }
     .story-quote {
       border-left: 3px solid var(--neon-cyan);
-      background: rgba(0, 240, 255, 0.06);
+      background: rgba(0, 240, 255, 0.07);
       padding: 12px 14px;
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       color: var(--text-0);
@@ -983,13 +1117,14 @@
       border-bottom: 1px solid var(--border);
     }
     .tier-table th {
+      font-family: 'JetBrains Mono', monospace;
       color: var(--text-2);
-      font-size: 11.5px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
     .tier-table tr.active-tier {
-      background: rgba(0, 240, 255, 0.09);
+      background: rgba(0, 240, 255, 0.1);
     }
     .tier-table tr.active-tier td:first-child {
       color: var(--neon-cyan);
@@ -1005,6 +1140,7 @@
     .admin-stat-card {
       background: var(--bg-0);
       border: 1px solid var(--border);
+      box-shadow: var(--bevel-in);
       border-radius: var(--radius-md);
       padding: 10px 12px;
     }
@@ -1019,6 +1155,7 @@
     .admin-item {
       background: var(--bg-2);
       border: 1px solid var(--border);
+      box-shadow: var(--bevel-out);
       border-radius: var(--radius-md);
       padding: 12px;
       display: grid;
@@ -1029,13 +1166,13 @@
     .admin-thumb {
       width: 64px;
       height: 64px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg-0);
       display: grid;
       place-items: center;
       overflow: hidden;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
       font-size: 12px;
       text-align: center;
@@ -1055,10 +1192,11 @@
       flex-wrap: wrap;
     }
     .status-pill {
-      font-size: 10.5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
       font-weight: 700;
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: var(--radius-xs);
       text-transform: uppercase;
     }
     .status-pill.pending { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
@@ -1081,18 +1219,18 @@
       max-width: 340px;
     }
     .toast {
-      background: rgba(11, 16, 29, 0.96);
+      background: rgba(13, 18, 32, 0.97);
       border: 1px solid var(--border-strong);
       border-left: 4px solid var(--neon-cyan);
+      box-shadow: var(--bevel-out), 0 12px 30px rgba(0, 0, 0, 0.65);
       color: var(--text-0);
       padding: 11px 14px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       font-size: 13px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
       animation: toastIn 0.2s ease;
     }
-    .toast.error { border-left-color: var(--neon-red); border-color: rgba(239,68,68,0.45); }
-    .toast.success { border-left-color: var(--neon-green); border-color: rgba(16,185,129,0.45); }
+    .toast.error { border-left-color: var(--neon-red); border-color: rgba(239, 68, 68, 0.45); }
+    .toast.success { border-left-color: var(--neon-green); border-color: rgba(16, 185, 129, 0.45); }
     @keyframes toastIn {
       from { opacity: 0; transform: translateX(20px); }
       to { opacity: 1; transform: translateX(0); }
@@ -1114,7 +1252,7 @@
     @media (max-width: 640px) {
       .topbar-inner { padding: 10px 12px; }
       .workspace { padding: 8px 10px 12px; }
-      .board-stage { height: calc(100dvh - 300px); min-height: 410px; }
+      .board-stage { height: calc(100dvh - 305px); min-height: 410px; }
       .package-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .admin-item { grid-template-columns: 1fr; }
@@ -1127,9 +1265,7 @@
 <body>
 
   <!-- Demo Modu Bilgi Şeridi (Supabase bilgileri girilince otomatik gizlenir) -->
-  <div id="demoBanner" class="demo-banner">
-    <strong>Önizleme Modu Aktif:</strong> <code>SUPABASE_URL</code> ve <code>SUPABASE_ANON_KEY</code> sabitlerini doldurduğunda veriler gerçek Supabase veritabanına bağlanacak. Şu an tüm özellikleri (seçim, sipariş, Piksel Tapusu, #admin paneli) yerelde test edebilirsin.
-  </div>
+  <div id="demoBanner" class="demo-banner"></div>
 
   <!-- Üst Menü ve Canlı Üniversite Fonu Çubuğu -->
   <header class="topbar">
@@ -1137,15 +1273,24 @@
       <div class="topbar-row">
         <a href="#" class="brand" id="brandResetBtn">
           <div class="brand-icon" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
           </div>
           <div class="brand-text">
-            <h1>PİKSEL<span>FONU</span></h1>
-            <p>1.000 × 1.000 Piksel • Üniversite Emeği Dijital Reklam Panosu</p>
+            <div class="brand-title-line">
+              <h1 id="brandTitleHeading">PİKSEL<span>FONU</span></h1>
+              <span class="retro-era-tag">1000×1000 • RETRO GRID</span>
+            </div>
+            <p id="brandSubtitle">1.000 × 1.000 Piksel • Üniversite Emeği Dijital Reklam Panosu</p>
           </div>
         </a>
 
         <nav class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language Switcher">
+            <button type="button" id="langTrBtn" class="active" data-lang="tr">TR</button>
+            <button type="button" id="langEnBtn" data-lang="en">EN</button>
+          </div>
           <button type="button" class="btn btn-sm" id="openStoryBtn">Neden Yapıyorum?</button>
           <button type="button" class="btn btn-sm" id="openPricingBtn">Fiyat Dilimleri</button>
           <button type="button" class="btn btn-primary btn-sm" id="quickBuyBtn">Alan Seç &amp; Yerini Al</button>
@@ -1158,7 +1303,7 @@
           <div class="fund-header">
             <span class="fund-title">
               <span class="pulse-dot"></span>
-              Üniversite Fonu Hedefi (Kira, Kitap &amp; Yaşam)
+              <span id="fundTitleText">Üniversite Fonu Hedefi (Ulaşım, Kitap &amp; Eğitim Giderleri)</span>
             </span>
             <span class="fund-numbers">
               <strong id="fundCollected">0 TL</strong> / <span id="fundGoalText">180.000 TL</span>
@@ -1172,17 +1317,17 @@
 
         <div class="fund-stats-col">
           <div class="stat-mini">
-            <span class="stat-mini-label">Satılan Blok</span>
+            <span class="stat-mini-label" id="lblSoldBlocks">Satılan Blok</span>
             <span class="stat-mini-val" id="statSoldBlocks">0 / 10.000</span>
             <span class="stat-mini-sub" id="statSoldPixels">0 piksel dolu</span>
           </div>
           <div class="stat-mini">
-            <span class="stat-mini-label">Kalan Alan</span>
+            <span class="stat-mini-label" id="lblRemainBlocks">Kalan Alan</span>
             <span class="stat-mini-val" id="statRemainBlocks">10.000 blok</span>
             <span class="stat-mini-sub" id="statRemainPixels">1.000.000 px boş</span>
           </div>
           <div class="stat-mini">
-            <span class="stat-mini-label">Aktif Dilim</span>
+            <span class="stat-mini-label" id="lblActiveTier">Aktif Dilim</span>
             <span class="stat-mini-val tier-highlight" id="statCurrentPrice">40 TL/blok</span>
             <span class="stat-mini-sub" id="statCurrentTier">Kurucu Dilim</span>
           </div>
@@ -1221,20 +1366,20 @@
       <div class="coords-hud" id="coordsHud">
         <span>X: 0</span>
         <span>Y: 0</span>
-        <span>Blok: (0, 0)</span>
+        <span>BLK: (0, 0)</span>
       </div>
 
       <div class="legend-hud">
-        <span class="legend-item"><span class="legend-dot" style="background:#00f0ff;"></span> Seçim</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> Onay Bekliyor</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> Çakışma</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#00f0ff;"></span> <span id="legSelect">Seçim</span></span>
+        <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> <span id="legPending">Onay Bekliyor</span></span>
+        <span class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> <span id="legConflict">Çakışma</span></span>
       </div>
     </div>
   </main>
 
   <!-- Alt Bilgi -->
   <footer class="site-footer">
-    <span>© 2026 PİKSEL FONU • 10.000 Blokluk Bağımsız Öğrenci Projesi</span>
+    <span id="footerCopy">© 2026 PİKSEL FONU • 10.000 Blokluk Bağımsız Öğrenci Projesi</span>
     <div>
       <button type="button" class="admin-trigger" id="hiddenAdminBtn" title="Yönetici Girişi">⚙ Yönetim</button>
     </div>
@@ -1247,26 +1392,16 @@
   <div class="modal-backdrop" id="storyModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>Neden Yapıyorum?</h2>
+        <div class="modal-title-wrap">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h2 id="storyModalTitle">Neden Yapıyorum?</h2>
+        </div>
         <button type="button" class="modal-close" data-close="storyModal">×</button>
       </div>
       <div class="modal-body">
-        <div class="story-prose">
-          <p>
-            Merhaba. <strong>Okul Öncesi Öğretmenliği</strong> okuyan bir üniversite öğrencisiyim. Kira, kitap, ulaşım ve temel yaşam giderlerimi kimseye yük olmadan, kendi emeğim ve ürettiğim bir dijital proje üzerinden karşılamak için bu panoyu kurdum.
-          </p>
-          <div class="story-quote">
-            Burada bağış toplamıyorum; ortaya kalıcı bir dijital reklam vitrini ve anı duvarı koyuyorum.
-          </div>
-          <p>
-            Pano tam <strong>1.000 × 1.000 piksel</strong> boyutunda ve <strong>10×10 piksellik 10.000 bloktan</strong> oluşuyor. İster 1 blokluk bir öğrenci/anı izi bırakabilir, ister işletmenin logosunu 4+ blokluk vitrine yerleştirerek markanı kalıcı olarak sergileyebilirsin.
-          </p>
-          <p>
-            Her katkı doğrudan <strong>180.000 TL'lik yıllık üniversite fonu hedefine</strong> eklenir ve alım yaptığın anda sana özel koordinatlı <strong>Dijital Piksel Tapusu</strong> otomatik üretilir. Destek olan, paylaşan veya sadece meraktan gelip inceleyen herkese teşekkürler.
-          </p>
-        </div>
+        <div class="story-prose" id="storyProseBody"></div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button type="button" class="btn btn-primary" data-close="storyModal">Panoya Dön</button>
+          <button type="button" class="btn btn-primary" data-close="storyModal" id="storyBackBtn">Panoya Dön</button>
         </div>
       </div>
     </div>
@@ -1276,21 +1411,22 @@
   <div class="modal-backdrop" id="pricingModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>Kademeli Fiyat Dilimleri</h2>
+        <div class="modal-title-wrap">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h2 id="pricingModalTitle">Kademeli Fiyat Dilimleri</h2>
+        </div>
         <button type="button" class="modal-close" data-close="pricingModal">×</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:13.5px; color:var(--text-1); line-height:1.55;">
-          Pano doldukça ve proje daha fazla görünürlük kazandıkça birim blok fiyatı otomatik olarak bir üst dilime geçer. Erken gelenler en avantajlı fiyattan kalıcı yerini alır.
-        </p>
+        <p id="pricingIntroText" style="font-size:13.5px; color:var(--text-1); line-height:1.55;"></p>
 
         <table class="tier-table" id="tierTable">
           <thead>
             <tr>
-              <th>Dilim</th>
-              <th>Blok Aralığı</th>
-              <th>Birim Fiyat</th>
-              <th>Durum</th>
+              <th id="thTier">Dilim</th>
+              <th id="thRange">Blok Aralığı</th>
+              <th id="thPrice">Birim Fiyat</th>
+              <th id="thStatus">Durum</th>
             </tr>
           </thead>
           <tbody id="tierTableBody"></tbody>
@@ -1303,54 +1439,57 @@
   <div class="modal-backdrop" id="orderModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>Alanını Özelleştir</h2>
+        <div class="modal-title-wrap">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h2 id="orderModalTitle">Alanını Özelleştir</h2>
+        </div>
         <button type="button" class="modal-close" data-close="orderModal">×</button>
       </div>
       <div class="modal-body">
         <!-- Paket Seçimi -->
         <div class="package-grid">
           <button type="button" class="package-card selected" id="pkgIndividualBtn" data-pkg="individual">
-            <h3>✨ Bireysel / Anı Bloğu</h3>
-            <p>Renk seç, kısa yazı veya kullanıcı adını bırak, profiline yönlendir.</p>
-            <span class="pkg-req">1+ Blok (10×10 px ve üzeri)</span>
+            <h3 id="pkgIndTitle">✨ Bireysel / Anı Bloğu</h3>
+            <p id="pkgIndDesc">Renk seç, kısa yazı veya kullanıcı adını bırak, profiline yönlendir.</p>
+            <span class="pkg-req" id="pkgIndReq">1+ Blok (10×10 px ve üzeri)</span>
           </button>
           <button type="button" class="package-card" id="pkgBrandBtn" data-pkg="brand">
-            <h3>🏪 Marka / Esnaf Vitrini</h3>
-            <p>Logo yükle, web/Instagram linki ekle, vitrinde öne çık.</p>
-            <span class="pkg-req">4+ Blok (20×20 px ve üzeri)</span>
+            <h3 id="pkgBrandTitle">🏪 Marka / Esnaf Vitrini</h3>
+            <p id="pkgBrandDesc">Logo yükle, web/Instagram linki ekle, vitrinde öne çık.</p>
+            <span class="pkg-req" id="pkgBrandReq">4+ Blok (20×20 px ve üzeri)</span>
           </button>
         </div>
 
         <!-- 4 Bloktan Küçük Seçim Uyarısı -->
         <div class="warn-box" id="brandMinBlocksWarn" style="display:none;">
-          <span>Marka / Esnaf Vitrini için en az <strong>4 blok (20×20 px)</strong> seçmelisin. Şu an seçili: <strong id="warnCurrentBlocks">1</strong> blok.</span>
+          <span id="brandMinWarnText"></span>
           <button type="button" class="btn btn-sm btn-primary" id="autoExpandBrandBtn">Otomatik 2×2 Yap</button>
         </div>
 
         <form id="orderForm" class="form-grid" novalidate>
           <div class="form-group full">
-            <label for="adTitle">Adın / Kullanıcı Adın veya Marka Adı *</label>
+            <label for="adTitle" id="lblAdTitle">Adın / Kullanıcı Adın veya Marka Adı *</label>
             <input type="text" id="adTitle" class="form-control" maxlength="50" placeholder="Örn: @kullaniciadi veya Kahraman Kafe" required />
           </div>
 
           <div class="form-group full">
-            <label for="adUrl">Yönlendirme Linki (Web Sitesi / Instagram / X) *</label>
+            <label for="adUrl" id="lblAdUrl">Yönlendirme Linki (Web Sitesi / Instagram / X) *</label>
             <input type="url" id="adUrl" class="form-control" maxlength="200" placeholder="https://instagram.com/hesabin" required />
           </div>
 
           <div class="form-group full">
-            <label for="adMessage">Kısa Mesaj / Slogan (Üzerine gelince görünür)</label>
+            <label for="adMessage" id="lblAdMessage">Kısa Mesaj / Slogan (Üzerine gelince görünür)</label>
             <input type="text" id="adMessage" class="form-control" maxlength="110" placeholder="Örn: Yolun açık olsun! veya Gaziantep'in en taze kahvesi" />
           </div>
 
           <!-- Bireysel Alanlar -->
           <div class="form-group" id="fieldLabelGroup">
-            <label for="adLabel">Blok İçi Kısa Etiket (Opsiyonel)</label>
+            <label for="adLabel" id="lblAdLabel">Blok İçi Kısa Etiket (Opsiyonel)</label>
             <input type="text" id="adLabel" class="form-control" maxlength="16" placeholder="Örn: AYŞE, GS, 2026" />
           </div>
 
           <div class="form-group" id="fieldColorGroup">
-            <label>Blok Arka Plan Rengi</label>
+            <label id="lblAdColor">Blok Arka Plan Rengi</label>
             <div class="color-row" id="colorSwatches">
               <button type="button" class="swatch-btn active" data-color="#00f0ff" style="background:#00f0ff;"></button>
               <button type="button" class="swatch-btn" data-color="#a855f7" style="background:#a855f7;"></button>
@@ -1366,21 +1505,21 @@
 
           <!-- Marka Logo Yükleme Alanı -->
           <div class="form-group full" id="fieldLogoGroup" style="display:none;">
-            <label>Logo / Görsel Yükle (PNG, JPG, WEBP — Maks. 2 MB) *</label>
+            <label id="lblLogoUpload">Logo / Görsel Yükle (PNG, JPG, WEBP — Maks. 2 MB) *</label>
             <label class="upload-zone" for="adLogoInput">
               <div class="upload-preview" id="logoPreviewBox">🖼️</div>
               <div style="flex:1;">
                 <div style="font-size:13px; font-weight:600; color:var(--text-0);" id="logoFileName">Görsel seçmek için tıkla</div>
-                <div style="font-size:11.5px; color:var(--text-2); margin-top:3px;">Seçtiğin alanın en-boy oranına bozulmadan otomatik uyarlanır.</div>
+                <div style="font-size:11.5px; color:var(--text-2); margin-top:3px;" id="logoSubHint">Seçtiğin alanın en-boy oranına bozulmadan otomatik uyarlanır.</div>
               </div>
               <input type="file" id="adLogoInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
             </label>
 
             <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:12px; color:var(--text-2);">Görsel Sığdırma Modu:</span>
+              <span style="font-size:12px; color:var(--text-2);" id="lblLogoFit">Görsel Sığdırma Modu:</span>
               <div class="segmented" id="logoFitToggle">
-                <button type="button" class="active" data-fit="contain">Logoyu Tam Sığdır</button>
-                <button type="button" data-fit="cover">Alanı Doldur</button>
+                <button type="button" class="active" data-fit="contain" id="fitContainBtn">Logoyu Tam Sığdır</button>
+                <button type="button" data-fit="cover" id="fitCoverBtn">Alanı Doldur</button>
               </div>
             </div>
           </div>
@@ -1391,7 +1530,7 @@
           </div>
 
           <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px;">
-            <button type="button" class="btn" data-close="orderModal">Vazgeç</button>
+            <button type="button" class="btn" data-close="orderModal" id="orderCancelBtn">Vazgeç</button>
             <button type="submit" class="btn btn-primary" id="submitOrderBtn">Siparişi Oluştur &amp; Tapunu Al →</button>
           </div>
         </form>
@@ -1403,20 +1542,21 @@
   <div class="modal-backdrop" id="paymentModal" aria-hidden="true">
     <div class="modal-card wide">
       <div class="modal-header">
-        <h2>🎉 Alanın Kilitlendi — Ödeme &amp; Piksel Tapun Hazır</h2>
+        <div class="modal-title-wrap">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h2 id="paymentModalTitle">🎉 Alanın Kilitlendi — Ödeme &amp; Piksel Tapun Hazır</h2>
+        </div>
         <button type="button" class="modal-close" data-close="paymentModal">×</button>
       </div>
       <div class="modal-body">
         <div class="payment-layout">
           <!-- Sol: Ödeme Bilgileri -->
           <div style="display:flex; flex-direction:column; gap:12px;">
-            <p style="font-size:13.5px; color:var(--text-1); line-height:1.5;">
-              Seçtiğin koordinatlar şu an senin adına <strong>kilitlendi</strong> (başkası seçemez). Aşağıdaki yöntemlerden biriyle ödemeni tamamladıktan sonra kaydın onaylanıp panoda canlıya alınacaktır.
-            </p>
+            <p id="payIntroText" style="font-size:13.5px; color:var(--text-1); line-height:1.5;"></p>
 
             <div class="order-code-box">
               <div>
-                <div style="font-size:11px; color:var(--text-2); text-transform:uppercase;">Benzersiz Sipariş Kodun</div>
+                <div style="font-size:11px; color:var(--text-2); text-transform:uppercase;" id="lblUniqueOrderCode">Benzersiz Sipariş Kodun</div>
                 <div class="order-code-val" id="payOrderCode">PX-000000</div>
               </div>
               <button type="button" class="btn btn-sm" id="copyOrderCodeBtn">Kodu Kopyala</button>
@@ -1424,25 +1564,23 @@
 
             <div class="price-summary-box">
               <div class="price-row">
-                <span>Seçilen Koordinat</span>
+                <span id="lblPayCoords">Seçilen Koordinat</span>
                 <span class="mono" id="payCoords">-</span>
               </div>
               <div class="price-row">
-                <span>Alan / Paket</span>
+                <span id="lblPayPackage">Alan / Paket</span>
                 <span id="payPackage">-</span>
               </div>
               <div class="price-row total">
-                <span>Ödenecek Tutar</span>
+                <span id="lblPayTotal">Ödenecek Tutar</span>
                 <strong id="payAmount">0 TL</strong>
               </div>
             </div>
 
             <!-- Shopier Ödeme -->
             <div class="iban-card">
-              <div style="font-weight:700; color:var(--text-0);">1. Seçenek: Kredi / Banka Kartı (Shopier)</div>
-              <p style="font-size:12px; color:var(--text-2); line-height:1.45;">
-                Ödeme ekranındaki <strong>Sipariş Notu</strong> kısmına <strong class="mono" style="color:var(--neon-cyan);" id="payShopierNoteCode">PX-000000</strong> kodunu yazmayı unutma.
-              </p>
+              <div style="font-weight:700; color:var(--text-0);" id="lblShopierOption">1. Seçenek: Kredi / Banka Kartı (Shopier)</div>
+              <p id="lblShopierNote" style="font-size:12px; color:var(--text-2); line-height:1.45;"></p>
               <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="shopierPayLink">
                 Shopier ile Güvenli Öde ↗
               </a>
@@ -1450,9 +1588,9 @@
 
             <!-- IBAN Havale / EFT -->
             <div class="iban-card">
-              <div style="font-weight:700; color:var(--text-0);">2. Seçenek: FAST / Havale / EFT</div>
+              <div style="font-weight:700; color:var(--text-0);" id="lblIbanOption">2. Seçenek: FAST / Havale / EFT</div>
               <div class="iban-line">
-                <span style="color:var(--text-2);">Banka / Alıcı:</span>
+                <span style="color:var(--text-2);" id="lblBankRec">Banka / Alıcı:</span>
                 <strong id="payBankRecipient">-</strong>
               </div>
               <div class="iban-line">
@@ -1460,7 +1598,7 @@
                 <button type="button" class="btn btn-sm" id="copyIbanBtn">IBAN Kopyala</button>
               </div>
               <div class="iban-line">
-                <span style="color:var(--text-2);">Açıklama Kısmına Yaz:</span>
+                <span style="color:var(--text-2);" id="lblTransferDesc">Açıklama Kısmına Yaz:</span>
                 <strong class="mono" style="color:var(--neon-cyan);" id="payDescCode">PX-000000</strong>
               </div>
             </div>
@@ -1468,9 +1606,9 @@
 
           <!-- Sağ: Dijital Piksel Tapusu -->
           <div class="deed-preview-card">
-            <div style="font-size:13px; font-weight:700; color:#e9d5ff;">📜 Dijital Piksel Tapun (Instagram Hikâye)</div>
-            <img id="deedPreviewImg" class="deed-preview-img" alt="Dijital Piksel Tapusu Önizlemesi" />
-            <div style="font-size:11.5px; color:var(--text-2); text-align:center;">
+            <div style="font-size:13px; font-weight:700; color:#e9d5ff;" id="lblDeedCardTitle">📜 Dijital Piksel Tapun (Instagram Hikâye)</div>
+            <img id="deedPreviewImg" class="deed-preview-img" alt="Digital Pixel Deed Preview" />
+            <div style="font-size:11.5px; color:var(--text-2); text-align:center;" id="lblDeedSubHint">
               1080 × 1920 px yüksek çözünürlüklü PNG. Hikâyende paylaşıp projeye destek olabilirsin!
             </div>
             <button type="button" class="btn btn-primary" style="width:100%;" id="downloadDeedBtn">
@@ -1486,14 +1624,17 @@
   <div class="modal-backdrop" id="adminModal" aria-hidden="true">
     <div class="modal-card wide">
       <div class="modal-header">
-        <h2>🔐 Yönetim Paneli</h2>
+        <div class="modal-title-wrap">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h2 id="adminModalTitle">🔐 Yönetim Paneli</h2>
+        </div>
         <button type="button" class="modal-close" data-close="adminModal">×</button>
       </div>
       <div class="modal-body">
         <!-- Giriş Ekranı -->
         <form id="adminLoginForm" style="max-width:380px; margin:18px auto; width:100%; display:flex; flex-direction:column; gap:12px;">
           <div class="form-group">
-            <label for="adminPasswordInput">Yönetici Şifresi</label>
+            <label for="adminPasswordInput" id="lblAdminPass">Yönetici Şifresi</label>
             <input type="password" id="adminPasswordInput" class="form-control" placeholder="Şifreni gir..." autocomplete="current-password" required />
           </div>
           <button type="submit" class="btn btn-primary" id="adminLoginBtn">Panele Giriş Yap</button>
@@ -1503,28 +1644,28 @@
         <div id="adminDashboard" style="display:none; flex-direction:column; gap:14px;">
           <div class="admin-stats">
             <div class="admin-stat-card">
-              <span>Onay Bekleyen</span>
+              <span id="lblAdmPending">Onay Bekleyen</span>
               <strong id="admPendingCount" style="color:var(--neon-amber);">0</strong>
             </div>
             <div class="admin-stat-card">
-              <span>Yayında (Onaylı)</span>
+              <span id="lblAdmApproved">Yayında (Onaylı)</span>
               <strong id="admApprovedCount" style="color:var(--neon-green);">0</strong>
             </div>
             <div class="admin-stat-card">
-              <span>Onaylı Gelir</span>
+              <span id="lblAdmAppRev">Onaylı Gelir</span>
               <strong id="admApprovedRevenue" style="color:var(--neon-cyan);">0 TL</strong>
             </div>
             <div class="admin-stat-card">
-              <span>Bekleyen Tutar</span>
+              <span id="lblAdmPendRev">Bekleyen Tutar</span>
               <strong id="admPendingRevenue">0 TL</strong>
             </div>
           </div>
 
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <div class="segmented" id="adminFilterTabs">
-              <button type="button" class="active" data-filter="pending">Onay Bekleyenler</button>
-              <button type="button" class="approved" data-filter="approved">Yayındakiler</button>
-              <button type="button" data-filter="all">Tümü</button>
+              <button type="button" class="active" data-filter="pending" id="tabAdmPending">Onay Bekleyenler</button>
+              <button type="button" data-filter="approved" id="tabAdmApproved">Yayındakiler</button>
+              <button type="button" data-filter="all" id="tabAdmAll">Tümü</button>
             </div>
             <div style="display:flex; gap:8px;">
               <button type="button" class="btn btn-sm" id="adminRefreshBtn">↻ Yenile</button>
@@ -1538,7 +1679,7 @@
     </div>
   </div>
 
-  <!-- Toast Bildirimleri -->
+  <!-- Toast Bildirim Alanı -->
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Tapu Çizimi İçin Gizli Canvas (1080x1920) -->
@@ -1554,7 +1695,8 @@
     const SHOPIER_PAYMENT_URL = 'https://www.shopier.com/BURAYA_DUKKAN_LINKIN';
 
     const SITE_CONFIG = {
-      SITE_NAME: 'PİKSEL FONU',
+      SITE_NAME_TR: 'PİKSEL FONU',
+      SITE_NAME_EN: 'PIXEL FUND',
       SITE_DOMAIN: 'pikselfonu.com',
       FUND_GOAL_TL: 180000,
       IBAN_NUMBER: 'TR00 0000 0000 0000 0000 0000 00',
@@ -1569,14 +1711,336 @@
     };
 
     const PRICING_TIERS = [
-      { id: 1, name: 'Kurucu Dilim',      from: 1,    to: 500,   price: 40  },
-      { id: 2, name: 'Büyüme Dilimi',     from: 501,  to: 2500,  price: 100 },
-      { id: 3, name: 'Vitrin Dilimi',     from: 2501, to: 7500,  price: 200 },
-      { id: 4, name: 'Koleksiyon Dilimi', from: 7501, to: 10000, price: 400 }
+      { id: 1, name_tr: 'Kurucu Dilim',      name_en: 'Founder Tier',   from: 1,    to: 500,   price: 40  },
+      { id: 2, name_tr: 'Büyüme Dilimi',     name_en: 'Growth Tier',    from: 501,  to: 2500,  price: 100 },
+      { id: 3, name_tr: 'Vitrin Dilimi',     name_en: 'Showcase Tier',  from: 2501, to: 7500,  price: 200 },
+      { id: 4, name_tr: 'Koleksiyon Dilimi', name_en: 'Collector Tier', from: 7501, to: 10000, price: 400 }
     ];
 
     /* =========================================================================
-       2. SUPABASE İSTEMCİSİ & UYGULAMA DURUMU (STATE)
+       2. ÇİFT DİLLİ (TR / EN) METİN SÖZLÜĞÜ
+       ========================================================================= */
+    const I18N = {
+      tr: {
+        pageTitle: 'PİKSEL FONU — 1.000 × 1.000 Retro Dijital Reklam Panosu',
+        brandTitleHtml: 'PİKSEL<span>FONU</span>',
+        brandSubtitle: '1.000 × 1.000 Piksel • Üniversite Emeği Dijital Reklam Panosu',
+        demoBannerHtml: '<strong>Önizleme Modu Aktif:</strong> <code>SUPABASE_URL</code> ve <code>SUPABASE_ANON_KEY</code> sabitlerini doldurduğunda veriler gerçek Supabase veritabanına bağlanacak. Şu an tüm özellikleri yerelde test edebilirsin.',
+        btnStory: 'Neden Yapıyorum?',
+        btnPricing: 'Fiyat Dilimleri',
+        btnQuickBuy: 'Alan Seç & Yerini Al',
+        fundTitle: 'Üniversite Fonu Hedefi (Ulaşım, Kitap & Eğitim Giderleri)',
+        lblSoldBlocks: 'Satılan Blok',
+        lblRemainBlocks: 'Kalan Alan',
+        lblActiveTier: 'Aktif Dilim',
+        soldPixelsSub: (px) => `${px} piksel dolu`,
+        remainBlocksVal: (b) => `${b} blok`,
+        remainPixelsSub: (px) => `${px} px boş`,
+        pricePerBlock: (p) => `${p} TL/blok`,
+        modeSelect: '⬚ Blok Seç',
+        modePan: '✋ Gezin',
+        zoomFit: 'Sığdır',
+        toolbarHint: 'Boş bir alana tıkla veya sürükleyerek dikdörtgen seç.',
+        btnClear: 'Temizle',
+        btnReserve: 'Bu Alanı Rezerve Et →',
+        selConflict: (w, h) => `⚠ Çakışma var! (${w}×${h} px) — Boş bir alan seç`,
+        selSummary: (x, y, b, w, h, total) => `X:${x} Y:${y} • ${b} Blok (${w}×${h}px) • ${total}`,
+        legSelect: 'Seçim',
+        legPending: 'Onay Bekliyor',
+        legConflict: 'Çakışma',
+        footerCopy: '© 2026 PİKSEL FONU • 10.000 Blokluk Bağımsız Öğrenci Projesi',
+        adminTrigger: '⚙ Yönetim',
+        storyModalTitle: 'Neden Yapıyorum?',
+        storyProseHtml: `
+          <p>
+            Merhaba. <strong>Okul Öncesi Öğretmenliği</strong> okuyan bir üniversite öğrencisiyim. Ulaşım, kitap, ders materyalleri ve günlük eğitim giderlerimi kimseye yük olmadan, kendi emeğim ve ürettiğim bir dijital proje üzerinden karşılamak için bu panoyu kurdum.
+          </p>
+          <div class="story-quote">
+            Burada bağış toplamıyorum; ortaya kalıcı bir dijital reklam vitrini ve anı duvarı koyuyorum.
+          </div>
+          <p>
+            Pano tam <strong>1.000 × 1.000 piksel</strong> boyutunda ve <strong>10×10 piksellik 10.000 bloktan</strong> oluşuyor. İster 1 blokluk bir öğrenci/anı izi bırakabilir, ister işletmenin logosunu 4+ blokluk vitrine yerleştirerek markanı kalıcı olarak sergileyebilirsin.
+          </p>
+          <p>
+            Her katkı doğrudan <strong>180.000 TL'lik üniversite fonu hedefine</strong> eklenir ve alım yaptığın anda sana özel koordinatlı <strong>Dijital Piksel Tapusu</strong> otomatik üretilir. Destek olan, paylaşan veya inceleyen herkese teşekkürler.
+          </p>
+        `,
+        storyBackBtn: 'Panoya Dön',
+        pricingModalTitle: 'Kademeli Fiyat Dilimleri',
+        pricingIntro: 'Pano doldukça ve proje daha fazla görünürlük kazandıkça birim blok fiyatı otomatik olarak bir üst dilime geçer. Erken gelenler en avantajlı fiyattan kalıcı yerini alır.',
+        thTier: 'Dilim',
+        thRange: 'Blok Aralığı',
+        thPrice: 'Birim Fiyat',
+        thStatus: 'Durum',
+        tierRangeFmt: (from, to) => `${from} – ${to}. blok`,
+        tierPriceFmt: (p) => `<strong>${p} TL</strong> / blok`,
+        tierDone: 'Doldu',
+        tierCurrent: '● Aktif Dilim',
+        tierNext: 'Sırada',
+        orderModalTitle: 'Alanını Özelleştir',
+        pkgIndTitle: '✨ Bireysel / Anı Bloğu',
+        pkgIndDesc: 'Renk seç, kısa yazı veya kullanıcı adını bırak, profiline yönlendir.',
+        pkgIndReq: '1+ Blok (10×10 px ve üzeri)',
+        pkgBrandTitle: '🏪 Marka / Esnaf Vitrini',
+        pkgBrandDesc: 'Logo yükle, web/Instagram linki ekle, vitrinde öne çık.',
+        pkgBrandReq: '4+ Blok (20×20 px ve üzeri)',
+        brandMinWarnHtml: (b) => `Marka / Esnaf Vitrini için en az <strong>4 blok (20×20 px)</strong> seçmelisin. Şu an seçili: <strong>${b}</strong> blok.`,
+        autoExpandBtn: 'Otomatik 2×2 Yap',
+        lblAdTitle: 'Adın / Kullanıcı Adın veya Marka Adı *',
+        phAdTitle: 'Örn: @kullaniciadi veya Kahraman Kafe',
+        lblAdUrl: 'Yönlendirme Linki (Web Sitesi / Instagram / X) *',
+        phAdUrl: 'https://instagram.com/hesabin',
+        lblAdMessage: 'Kısa Mesaj / Slogan (Üzerine gelince görünür)',
+        phAdMessage: 'Örn: Yolun açık olsun! veya Gaziantep’in en taze kahvesi',
+        lblAdLabel: 'Blok İçi Kısa Etiket (Opsiyonel)',
+        phAdLabel: 'Örn: AYŞE, GS, 2026',
+        lblAdColor: 'Blok Arka Plan Rengi',
+        lblLogoUpload: 'Logo / Görsel Yükle (PNG, JPG, WEBP — Maks. 2 MB) *',
+        logoFileNameDefault: 'Görsel seçmek için tıkla',
+        logoSubHint: 'Seçtiğin alanın en-boy oranına bozulmadan otomatik uyarlanır.',
+        lblLogoFit: 'Görsel Sığdırma Modu:',
+        fitContain: 'Logoyu Tam Sığdır',
+        fitCover: 'Alanı Doldur',
+        orderCancelBtn: 'Vazgeç',
+        submitOrderBtn: 'Siparişi Oluştur & Tapunu Al →',
+        sumCoords: 'Koordinatlar',
+        sumArea: 'Seçilen Alan',
+        sumAreaVal: (b, w, h) => `${b} Blok (${w}×${h} px)`,
+        sumTierLine: (name, count, price) => `${name} (${count} blok × ${price} TL)`,
+        sumTotal: 'Toplam Ödenecek Tutar',
+        paymentModalTitle: '🎉 Alanın Kilitlendi — Ödeme & Piksel Tapun Hazır',
+        payIntroHtml: 'Seçtiğin koordinatlar şu an senin adına <strong>kilitlendi</strong> (başkası seçemez). Aşağıdaki yöntemlerden biriyle ödemeni tamamladıktan sonra kaydın onaylanıp panoda canlıya alınacaktır.',
+        lblUniqueOrderCode: 'Benzersiz Sipariş Kodun',
+        copyCodeBtn: 'Kodu Kopyala',
+        lblPayCoords: 'Seçilen Koordinat',
+        lblPayPackage: 'Alan / Paket',
+        payPkgFmt: (b, isBrand) => `${b} Blok • ${isBrand ? 'Marka Vitrini' : 'Bireysel Anı'}`,
+        lblPayTotal: 'Ödenecek Tutar',
+        lblShopierOption: '1. Seçenek: Kredi / Banka Kartı (Shopier)',
+        lblShopierNoteHtml: (code) => `Ödeme ekranındaki <strong>Sipariş Notu</strong> kısmına <strong class="mono" style="color:var(--neon-cyan);">${code}</strong> kodunu yazmayı unutma.`,
+        shopierPayLink: 'Shopier ile Güvenli Öde ↗',
+        lblIbanOption: '2. Seçenek: FAST / Havale / EFT',
+        lblBankRec: 'Banka / Alıcı:',
+        copyIbanBtn: 'IBAN Kopyala',
+        lblTransferDesc: 'Açıklama Kısmına Yaz:',
+        lblDeedCardTitle: '📜 Dijital Piksel Tapun (Instagram Hikâye)',
+        lblDeedSubHint: '1080 × 1920 px yüksek çözünürlüklü PNG. Hikâyende paylaşıp projeye destek olabilirsin!',
+        downloadDeedBtn: '⬇ Piksel Tapusunu İndir (PNG)',
+        adminModalTitle: '🔐 Yönetim Paneli',
+        lblAdminPass: 'Yönetici Şifresi',
+        phAdminPass: 'Şifreni gir...',
+        adminLoginBtn: 'Panele Giriş Yap',
+        lblAdmPending: 'Onay Bekleyen',
+        lblAdmApproved: 'Yayında (Onaylı)',
+        lblAdmAppRev: 'Onaylı Gelir',
+        lblAdmPendRev: 'Bekleyen Tutar',
+        tabAdmPending: 'Onay Bekleyenler',
+        tabAdmApproved: 'Yayındakiler',
+        tabAdmAll: 'Tümü',
+        adminRefreshBtn: '↻ Yenile',
+        adminLogoutBtn: 'Çıkış',
+        adminEmpty: 'Bu sekmede gösterilecek sipariş bulunmuyor.',
+        adminApproveBtn: '✓ Onayla (Canlıya Al)',
+        adminDeleteBtn: '✕ Reddet / Sil',
+        adminStatusApproved: 'Yayında',
+        adminStatusPending: 'Onay Bekliyor',
+        ttPendingBadge: 'Onay Bekliyor (Kilitli)',
+        ttBrandBadge: 'Marka / Esnaf Vitrini',
+        ttIndBadge: 'Bireysel Anı Bloğu',
+        ttPendingTitle: 'Rezerve Edilmiş Alan',
+        ttPendingMsg: 'Bu alan için sipariş oluşturuldu, ödeme onayı bekleniyor.',
+        ttVisitBtn: 'Siteye Git ↗',
+        ttClickHint: 'Açmak için tıkla ↗',
+        canvasLockedText: 'KİLİTLİ',
+        deedTopBadge: 'RESMİ DİJİTAL SERTİFİKA',
+        deedMainTitle: 'PİKSEL TAPUSU',
+        deedNoPrefix: 'TAPU NO:',
+        deedBrandOwner: '★ MARKA / ESNAF VİTRİNİ SAHİBİ',
+        deedIndOwner: '✦ BİREYSEL ANI BLOĞU SAHİBİ',
+        deedMapLabel: '1.000 × 1.000 PİKSEL HARİTASINDAKİ KONUMUN',
+        deedCardCoords: 'KOORDİNATLAR',
+        deedCardSize: 'ALAN BÜYÜKLÜĞÜ',
+        deedCardDate: 'TARİH',
+        deedCardFund: 'ÜNİVERSİTE FONU KATKISI',
+        deedFooterTag: '🎓 Okul Öncesi Öğretmenliği Üniversite Fonuna Destek Oldu',
+        toastBoardUpdated: 'Pano güncellendi.',
+        toastSelectFirst: 'Panoda boş bir bloğa tıkla veya sürükleyerek alanını seç.',
+        toastOverlap: 'Seçtiğin alan dolu veya onay bekleyen bloklarla çakışıyor.',
+        toastExpanded2x2: 'Seçimin çakışmasız 2×2 (4 Blok) olarak genişletildi.',
+        toastNo2x2Room: 'Bu noktanın etrafı dolu. Lütfen panoda en az 2×2 boş bir alan seç.',
+        toastInvalidImg: 'Lütfen geçerli bir görsel dosyası (PNG, JPG, WEBP) seç.',
+        toastMaxImg: 'Logo dosyası en fazla 2 MB olabilir.',
+        toastEnterTitle: 'Lütfen adını veya marka adını yaz.',
+        toastEnterUrl: 'Lütfen geçerli bir web sitesi veya sosyal medya linki gir.',
+        toastNeedLogo: 'Marka / Esnaf Vitrini için lütfen bir logo/görsel yükle.',
+        toastOrderCreated: (code) => `Siparişin (${code}) oluşturuldu ve alanın kilitlendi!`,
+        toastDeedDownloaded: 'Dijital Piksel Tapun indirildi!',
+        toastCopied: (lbl, val) => `${lbl} kopyalandı: ${val}`,
+        copyLabelCode: 'Sipariş kodu',
+        copyLabelIban: 'IBAN'
+      },
+      en: {
+        pageTitle: 'PIXEL FUND — 1,000 × 1,000 Retro Digital Ad Billboard',
+        brandTitleHtml: 'PIXEL<span>FUND</span>',
+        brandSubtitle: '1,000 × 1,000 Pixels • Student-Built Digital Ad Billboard',
+        demoBannerHtml: '<strong>Preview Mode Active:</strong> Fill in <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> to connect live database storage. All features can be tested locally right now.',
+        btnStory: 'Why Am I Doing This?',
+        btnPricing: 'Pricing Tiers',
+        btnQuickBuy: 'Select Area & Claim Spot',
+        fundTitle: 'University Fund Goal (Transportation, Books & Study Expenses)',
+        lblSoldBlocks: 'Sold Blocks',
+        lblRemainBlocks: 'Remaining',
+        lblActiveTier: 'Current Tier',
+        soldPixelsSub: (px) => `${px} pixels filled`,
+        remainBlocksVal: (b) => `${b} blocks`,
+        remainPixelsSub: (px) => `${px} px free`,
+        pricePerBlock: (p) => `${p} TL/block`,
+        modeSelect: '⬚ Select Block',
+        modePan: '✋ Pan',
+        zoomFit: 'Fit',
+        toolbarHint: 'Click or drag on any empty area to select a rectangle.',
+        btnClear: 'Clear',
+        btnReserve: 'Reserve This Area →',
+        selConflict: (w, h) => `⚠ Overlap detected! (${w}×${h} px) — Pick an empty area`,
+        selSummary: (x, y, b, w, h, total) => `X:${x} Y:${y} • ${b} Blocks (${w}×${h}px) • ${total}`,
+        legSelect: 'Selection',
+        legPending: 'Pending',
+        legConflict: 'Overlap',
+        footerCopy: '© 2026 PIXEL FUND • 10,000-Block Independent Student Project',
+        adminTrigger: '⚙ Admin',
+        storyModalTitle: 'Why Am I Doing This?',
+        storyProseHtml: `
+          <p>
+            Hi there. I am an undergraduate <strong>Early Childhood Education</strong> student. I built this digital pixel billboard to cover my transportation, books, study materials, and daily student expenses through my own work—without relying on anyone else.
+          </p>
+          <div class="story-quote">
+            This is not a donation page; it is a permanent digital showcase and community memory wall.
+          </div>
+          <p>
+            The board measures <strong>1,000 × 1,000 pixels</strong>, divided into <strong>10,000 selectable 10×10 pixel blocks</strong>. You can leave a 1-block personal/memory mark or place your brand logo on a 4+ block showcase spot with a direct link to your website or social profile.
+          </p>
+          <p>
+            Every contribution goes straight toward the <strong>180,000 TL university fund goal</strong>, and an instant <strong>Digital Pixel Deed</strong> with your exact X–Y coordinates is generated the moment you reserve your spot. Thank you for supporting or exploring the board!
+          </p>
+        `,
+        storyBackBtn: 'Back to Board',
+        pricingModalTitle: 'Tiered Pricing Schedule',
+        pricingIntro: 'As the billboard fills up and gains visibility, the price per block automatically steps up to the next tier. Early supporters lock in the lowest rate permanently.',
+        thTier: 'Tier',
+        thRange: 'Block Range',
+        thPrice: 'Unit Price',
+        thStatus: 'Status',
+        tierRangeFmt: (from, to) => `Block ${from} – ${to}`,
+        tierPriceFmt: (p) => `<strong>${p} TL</strong> / block`,
+        tierDone: 'Sold Out',
+        tierCurrent: '● Active Tier',
+        tierNext: 'Upcoming',
+        orderModalTitle: 'Customize Your Spot',
+        pkgIndTitle: '✨ Personal / Memory Block',
+        pkgIndDesc: 'Pick a color, add a short label or handle, and link your profile.',
+        pkgIndReq: '1+ Block (10×10 px & up)',
+        pkgBrandTitle: '🏪 Brand / Business Showcase',
+        pkgBrandDesc: 'Upload your logo, add a web/Instagram link, and stand out on the grid.',
+        pkgBrandReq: '4+ Blocks (20×20 px & up)',
+        brandMinWarnHtml: (b) => `Brand / Business Showcase requires at least <strong>4 blocks (20×20 px)</strong>. Currently selected: <strong>${b}</strong> block(s).`,
+        autoExpandBtn: 'Auto-Expand to 2×2',
+        lblAdTitle: 'Your Name / Handle or Brand Name *',
+        phAdTitle: 'e.g. @yourhandle or Studio Craft',
+        lblAdUrl: 'Destination Link (Website / Instagram / X) *',
+        phAdUrl: 'https://instagram.com/yourprofile',
+        lblAdMessage: 'Short Message / Tagline (Shown on hover)',
+        phAdMessage: 'e.g. Wishing you the best on your studies!',
+        lblAdLabel: 'Short In-Block Label (Optional)',
+        phAdLabel: 'e.g. ALEX, 2026',
+        lblAdColor: 'Block Background Color',
+        lblLogoUpload: 'Upload Logo / Image (PNG, JPG, WEBP — Max 2 MB) *',
+        logoFileNameDefault: 'Click to choose an image',
+        logoSubHint: 'Automatically fitted to your selected aspect ratio without distortion.',
+        lblLogoFit: 'Image Fit Mode:',
+        fitContain: 'Fit Full Logo',
+        fitCover: 'Fill Area',
+        orderCancelBtn: 'Cancel',
+        submitOrderBtn: 'Create Order & Get Deed →',
+        sumCoords: 'Coordinates',
+        sumArea: 'Selected Area',
+        sumAreaVal: (b, w, h) => `${b} Blocks (${w}×${h} px)`,
+        sumTierLine: (name, count, price) => `${name} (${count} blocks × ${price} TL)`,
+        sumTotal: 'Total Amount Due',
+        paymentModalTitle: '🎉 Spot Locked — Payment & Pixel Deed Ready',
+        payIntroHtml: 'Your chosen coordinates are now <strong>locked</strong> under your order so no one else can claim them. Complete your payment using one of the options below and your spot will go live upon approval.',
+        lblUniqueOrderCode: 'Your Unique Order Code',
+        copyCodeBtn: 'Copy Code',
+        lblPayCoords: 'Coordinates',
+        lblPayPackage: 'Area / Package',
+        payPkgFmt: (b, isBrand) => `${b} Blocks • ${isBrand ? 'Brand Showcase' : 'Personal Memory'}`,
+        lblPayTotal: 'Amount Due',
+        lblShopierOption: 'Option 1: Credit / Debit Card (Shopier)',
+        lblShopierNoteHtml: (code) => `Please include <strong class="mono" style="color:var(--neon-cyan);">${code}</strong> in the <strong>Order Note</strong> field during checkout.`,
+        shopierPayLink: 'Pay Securely via Shopier ↗',
+        lblIbanOption: 'Option 2: Bank Transfer / FAST / EFT',
+        lblBankRec: 'Bank / Recipient:',
+        copyIbanBtn: 'Copy IBAN',
+        lblTransferDesc: 'Transfer Reference Note:',
+        lblDeedCardTitle: '📜 Digital Pixel Deed (Instagram Story)',
+        lblDeedSubHint: '1080 × 1920 px high-res PNG. Share it on your story to support the project!',
+        downloadDeedBtn: '⬇ Download Pixel Deed (PNG)',
+        adminModalTitle: '🔐 Admin Panel',
+        lblAdminPass: 'Admin Password',
+        phAdminPass: 'Enter password...',
+        adminLoginBtn: 'Sign In to Panel',
+        lblAdmPending: 'Pending',
+        lblAdmApproved: 'Live (Approved)',
+        lblAdmAppRev: 'Approved Revenue',
+        lblAdmPendRev: 'Pending Amount',
+        tabAdmPending: 'Pending Orders',
+        tabAdmApproved: 'Live Orders',
+        tabAdmAll: 'All',
+        adminRefreshBtn: '↻ Refresh',
+        adminLogoutBtn: 'Log Out',
+        adminEmpty: 'No orders to display in this tab.',
+        adminApproveBtn: '✓ Approve (Go Live)',
+        adminDeleteBtn: '✕ Reject / Delete',
+        adminStatusApproved: 'Live',
+        adminStatusPending: 'Pending',
+        ttPendingBadge: 'Pending Approval (Locked)',
+        ttBrandBadge: 'Brand / Business Showcase',
+        ttIndBadge: 'Personal Memory Block',
+        ttPendingTitle: 'Reserved Area',
+        ttPendingMsg: 'An order has been placed for this area and is awaiting payment confirmation.',
+        ttVisitBtn: 'Visit Link ↗',
+        ttClickHint: 'Click to open ↗',
+        canvasLockedText: 'LOCKED',
+        deedTopBadge: 'OFFICIAL DIGITAL CERTIFICATE',
+        deedMainTitle: 'PIXEL DEED',
+        deedNoPrefix: 'DEED NO:',
+        deedBrandOwner: '★ BRAND / BUSINESS SHOWCASE OWNER',
+        deedIndOwner: '✦ PERSONAL MEMORY BLOCK OWNER',
+        deedMapLabel: 'YOUR POSITION ON THE 1,000 × 1,000 PIXEL MAP',
+        deedCardCoords: 'COORDINATES',
+        deedCardSize: 'AREA SIZE',
+        deedCardDate: 'DATE',
+        deedCardFund: 'UNIVERSITY FUND CONTRIBUTION',
+        deedFooterTag: '🎓 Supported Early Childhood Education University Fund',
+        toastBoardUpdated: 'Board refreshed.',
+        toastSelectFirst: 'Click or drag on any empty block on the board to select your area.',
+        toastOverlap: 'Your selection overlaps with occupied or pending blocks.',
+        toastExpanded2x2: 'Selection expanded to a clear 2×2 (4 Blocks) area.',
+        toastNo2x2Room: 'Surrounding blocks are occupied. Please select a free 2×2 area on the board.',
+        toastInvalidImg: 'Please select a valid image file (PNG, JPG, WEBP).',
+        toastMaxImg: 'Logo file size must not exceed 2 MB.',
+        toastEnterTitle: 'Please enter your name or brand name.',
+        toastEnterUrl: 'Please enter a valid website or social media URL.',
+        toastNeedLogo: 'Please upload a logo/image for the Brand Showcase package.',
+        toastOrderCreated: (code) => `Order (${code}) created and your spot is now locked!`,
+        toastDeedDownloaded: 'Digital Pixel Deed downloaded!',
+        toastCopied: (lbl, val) => `${lbl} copied: ${val}`,
+        copyLabelCode: 'Order code',
+        copyLabelIban: 'IBAN'
+      }
+    };
+
+    /* =========================================================================
+       3. SUPABASE İSTEMCİSİ & UYGULAMA DURUMU (STATE)
        ========================================================================= */
     const CLEAN_SUPABASE_URL = (SUPABASE_URL || '')
       .trim()
@@ -1595,7 +2059,11 @@
       supabaseClient = window.supabase.createClient(CLEAN_SUPABASE_URL, CLEAN_SUPABASE_KEY);
     }
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialLang = urlParams.get('lang') === 'en' ? 'en' : 'tr';
+
     const state = {
+      lang: initialLang,
       ads: [],
       imageCache: new Map(), // url -> { img, loaded, error }
       mode: 'select',        // 'select' | 'pan'
@@ -1622,11 +2090,20 @@
       selectedLogoDataUrl: null,
       selectedLogoFit: 'contain',
       lastCreatedOrder: null,
+      lastCreatedOrderLocalLogo: null,
       lastDeedDataUrl: null,
       adminAuthed: false,
       adminSecretSession: '',
       adminFilter: 'pending'
     };
+
+    function t() {
+      return I18N[state.lang] || I18N.tr;
+    }
+
+    function getTierName(tier) {
+      return state.lang === 'en' ? tier.name_en : tier.name_tr;
+    }
 
     // Demo modunda kullanıcıyı karşılayacak 3 örnek blok (gerçek Supabase'de yüklenmez)
     const DEMO_SEED_ADS = [
@@ -1693,18 +2170,26 @@
     ];
 
     /* =========================================================================
-       3. DOM REFERANSLARI
+       4. DOM REFERANSLARI
        ========================================================================= */
     const dom = {
       demoBanner: document.getElementById('demoBanner'),
+      brandTitleHeading: document.getElementById('brandTitleHeading'),
+      brandSubtitle: document.getElementById('brandSubtitle'),
+      langTrBtn: document.getElementById('langTrBtn'),
+      langEnBtn: document.getElementById('langEnBtn'),
       boardStage: document.getElementById('boardStage'),
       canvas: document.getElementById('boardCanvas'),
       coordsHud: document.getElementById('coordsHud'),
       tooltip: document.getElementById('boardTooltip'),
+      fundTitleText: document.getElementById('fundTitleText'),
       fundCollected: document.getElementById('fundCollected'),
       fundGoalText: document.getElementById('fundGoalText'),
       fundPercent: document.getElementById('fundPercent'),
       fundProgressBar: document.getElementById('fundProgressBar'),
+      lblSoldBlocks: document.getElementById('lblSoldBlocks'),
+      lblRemainBlocks: document.getElementById('lblRemainBlocks'),
+      lblActiveTier: document.getElementById('lblActiveTier'),
       statSoldBlocks: document.getElementById('statSoldBlocks'),
       statSoldPixels: document.getElementById('statSoldPixels'),
       statRemainBlocks: document.getElementById('statRemainBlocks'),
@@ -1727,53 +2212,107 @@
       openPricingBtn: document.getElementById('openPricingBtn'),
       hiddenAdminBtn: document.getElementById('hiddenAdminBtn'),
       brandResetBtn: document.getElementById('brandResetBtn'),
+      legSelect: document.getElementById('legSelect'),
+      legPending: document.getElementById('legPending'),
+      legConflict: document.getElementById('legConflict'),
+      footerCopy: document.getElementById('footerCopy'),
+      // Story Modal
+      storyModalTitle: document.getElementById('storyModalTitle'),
+      storyProseBody: document.getElementById('storyProseBody'),
+      storyBackBtn: document.getElementById('storyBackBtn'),
+      // Pricing Modal
+      pricingModalTitle: document.getElementById('pricingModalTitle'),
+      pricingIntroText: document.getElementById('pricingIntroText'),
+      thTier: document.getElementById('thTier'),
+      thRange: document.getElementById('thRange'),
+      thPrice: document.getElementById('thPrice'),
+      thStatus: document.getElementById('thStatus'),
       tierTableBody: document.getElementById('tierTableBody'),
       // Order Modal
+      orderModalTitle: document.getElementById('orderModalTitle'),
       pkgIndividualBtn: document.getElementById('pkgIndividualBtn'),
       pkgBrandBtn: document.getElementById('pkgBrandBtn'),
+      pkgIndTitle: document.getElementById('pkgIndTitle'),
+      pkgIndDesc: document.getElementById('pkgIndDesc'),
+      pkgIndReq: document.getElementById('pkgIndReq'),
+      pkgBrandTitle: document.getElementById('pkgBrandTitle'),
+      pkgBrandDesc: document.getElementById('pkgBrandDesc'),
+      pkgBrandReq: document.getElementById('pkgBrandReq'),
       brandMinBlocksWarn: document.getElementById('brandMinBlocksWarn'),
-      warnCurrentBlocks: document.getElementById('warnCurrentBlocks'),
+      brandMinWarnText: document.getElementById('brandMinWarnText'),
       autoExpandBrandBtn: document.getElementById('autoExpandBrandBtn'),
       orderForm: document.getElementById('orderForm'),
+      lblAdTitle: document.getElementById('lblAdTitle'),
       adTitle: document.getElementById('adTitle'),
+      lblAdUrl: document.getElementById('lblAdUrl'),
       adUrl: document.getElementById('adUrl'),
+      lblAdMessage: document.getElementById('lblAdMessage'),
       adMessage: document.getElementById('adMessage'),
+      lblAdLabel: document.getElementById('lblAdLabel'),
       adLabel: document.getElementById('adLabel'),
+      lblAdColor: document.getElementById('lblAdColor'),
       adColor: document.getElementById('adColor'),
       colorSwatches: document.getElementById('colorSwatches'),
       fieldLabelGroup: document.getElementById('fieldLabelGroup'),
       fieldLogoGroup: document.getElementById('fieldLogoGroup'),
+      lblLogoUpload: document.getElementById('lblLogoUpload'),
       adLogoInput: document.getElementById('adLogoInput'),
       logoPreviewBox: document.getElementById('logoPreviewBox'),
       logoFileName: document.getElementById('logoFileName'),
+      logoSubHint: document.getElementById('logoSubHint'),
+      lblLogoFit: document.getElementById('lblLogoFit'),
       logoFitToggle: document.getElementById('logoFitToggle'),
+      fitContainBtn: document.getElementById('fitContainBtn'),
+      fitCoverBtn: document.getElementById('fitCoverBtn'),
       orderPriceSummary: document.getElementById('orderPriceSummary'),
+      orderCancelBtn: document.getElementById('orderCancelBtn'),
       submitOrderBtn: document.getElementById('submitOrderBtn'),
       // Payment Modal
+      paymentModalTitle: document.getElementById('paymentModalTitle'),
+      payIntroText: document.getElementById('payIntroText'),
+      lblUniqueOrderCode: document.getElementById('lblUniqueOrderCode'),
       payOrderCode: document.getElementById('payOrderCode'),
       copyOrderCodeBtn: document.getElementById('copyOrderCodeBtn'),
+      lblPayCoords: document.getElementById('lblPayCoords'),
       payCoords: document.getElementById('payCoords'),
+      lblPayPackage: document.getElementById('lblPayPackage'),
       payPackage: document.getElementById('payPackage'),
+      lblPayTotal: document.getElementById('lblPayTotal'),
       payAmount: document.getElementById('payAmount'),
-      payShopierNoteCode: document.getElementById('payShopierNoteCode'),
+      lblShopierOption: document.getElementById('lblShopierOption'),
+      lblShopierNote: document.getElementById('lblShopierNote'),
       shopierPayLink: document.getElementById('shopierPayLink'),
+      lblIbanOption: document.getElementById('lblIbanOption'),
+      lblBankRec: document.getElementById('lblBankRec'),
       payBankRecipient: document.getElementById('payBankRecipient'),
       payIbanText: document.getElementById('payIbanText'),
       copyIbanBtn: document.getElementById('copyIbanBtn'),
+      lblTransferDesc: document.getElementById('lblTransferDesc'),
       payDescCode: document.getElementById('payDescCode'),
+      lblDeedCardTitle: document.getElementById('lblDeedCardTitle'),
       deedCanvas: document.getElementById('deedCanvas'),
       deedPreviewImg: document.getElementById('deedPreviewImg'),
+      lblDeedSubHint: document.getElementById('lblDeedSubHint'),
       downloadDeedBtn: document.getElementById('downloadDeedBtn'),
       // Admin Modal
+      adminModalTitle: document.getElementById('adminModalTitle'),
       adminLoginForm: document.getElementById('adminLoginForm'),
+      lblAdminPass: document.getElementById('lblAdminPass'),
       adminPasswordInput: document.getElementById('adminPasswordInput'),
       adminLoginBtn: document.getElementById('adminLoginBtn'),
       adminDashboard: document.getElementById('adminDashboard'),
+      lblAdmPending: document.getElementById('lblAdmPending'),
       admPendingCount: document.getElementById('admPendingCount'),
+      lblAdmApproved: document.getElementById('lblAdmApproved'),
       admApprovedCount: document.getElementById('admApprovedCount'),
+      lblAdmAppRev: document.getElementById('lblAdmAppRev'),
       admApprovedRevenue: document.getElementById('admApprovedRevenue'),
+      lblAdmPendRev: document.getElementById('lblAdmPendRev'),
       admPendingRevenue: document.getElementById('admPendingRevenue'),
       adminFilterTabs: document.getElementById('adminFilterTabs'),
+      tabAdmPending: document.getElementById('tabAdmPending'),
+      tabAdmApproved: document.getElementById('tabAdmApproved'),
+      tabAdmAll: document.getElementById('tabAdmAll'),
       adminRefreshBtn: document.getElementById('adminRefreshBtn'),
       adminLogoutBtn: document.getElementById('adminLogoutBtn'),
       adminOrderList: document.getElementById('adminOrderList'),
@@ -1783,14 +2322,16 @@
     const ctx = dom.canvas.getContext('2d');
 
     /* =========================================================================
-       4. YARDIMCI FONKSİYONLAR
+       5. YARDIMCI FONKSİYONLAR & DİL UYGULAMA
        ========================================================================= */
     function formatTL(amount) {
-      return new Intl.NumberFormat('tr-TR').format(Math.round(amount)) + ' TL';
+      const locale = state.lang === 'en' ? 'en-US' : 'tr-TR';
+      return new Intl.NumberFormat(locale).format(Math.round(amount)) + ' TL';
     }
 
     function formatNumber(num) {
-      return new Intl.NumberFormat('tr-TR').format(num);
+      const locale = state.lang === 'en' ? 'en-US' : 'tr-TR';
+      return new Intl.NumberFormat(locale).format(num);
     }
 
     function escapeHtml(str) {
@@ -1841,7 +2382,7 @@
     async function copyToClipboard(text, label) {
       try {
         await navigator.clipboard.writeText(text);
-        showToast(`${label} kopyalandı: ${text}`, 'success');
+        showToast(t().toastCopied(label, text), 'success');
       } catch {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -1849,7 +2390,7 @@
         ta.select();
         document.execCommand('copy');
         ta.remove();
-        showToast(`${label} kopyalandı.`, 'success');
+        showToast(t().toastCopied(label, text), 'success');
       }
     }
 
@@ -1881,8 +2422,135 @@
       }
     }
 
+    async function setLanguage(newLang) {
+      state.lang = newLang === 'en' ? 'en' : 'tr';
+      document.documentElement.lang = state.lang;
+      dom.langTrBtn.classList.toggle('active', state.lang === 'tr');
+      dom.langEnBtn.classList.toggle('active', state.lang === 'en');
+
+      const dict = t();
+      document.title = dict.pageTitle;
+      dom.brandTitleHeading.innerHTML = dict.brandTitleHtml;
+      dom.brandSubtitle.textContent = dict.brandSubtitle;
+      dom.demoBanner.innerHTML = dict.demoBannerHtml;
+
+      dom.openStoryBtn.textContent = dict.btnStory;
+      dom.openPricingBtn.textContent = dict.btnPricing;
+      dom.quickBuyBtn.textContent = dict.btnQuickBuy;
+
+      dom.fundTitleText.textContent = dict.fundTitle;
+      dom.lblSoldBlocks.textContent = dict.lblSoldBlocks;
+      dom.lblRemainBlocks.textContent = dict.lblRemainBlocks;
+      dom.lblActiveTier.textContent = dict.lblActiveTier;
+
+      dom.modeSelectBtn.textContent = dict.modeSelect;
+      dom.modePanBtn.textContent = dict.modePan;
+      dom.zoomFitBtn.textContent = dict.zoomFit;
+      dom.toolbarHint.textContent = dict.toolbarHint;
+      dom.clearSelectionBtn.textContent = dict.btnClear;
+      dom.openOrderModalBtn.textContent = dict.btnReserve;
+
+      dom.legSelect.textContent = dict.legSelect;
+      dom.legPending.textContent = dict.legPending;
+      dom.legConflict.textContent = dict.legConflict;
+      dom.footerCopy.textContent = dict.footerCopy;
+      dom.hiddenAdminBtn.textContent = dict.adminTrigger;
+
+      // Story Modal
+      dom.storyModalTitle.textContent = dict.storyModalTitle;
+      dom.storyProseBody.innerHTML = dict.storyProseHtml;
+      dom.storyBackBtn.textContent = dict.storyBackBtn;
+
+      // Pricing Modal
+      dom.pricingModalTitle.textContent = dict.pricingModalTitle;
+      dom.pricingIntroText.textContent = dict.pricingIntro;
+      dom.thTier.textContent = dict.thTier;
+      dom.thRange.textContent = dict.thRange;
+      dom.thPrice.textContent = dict.thPrice;
+      dom.thStatus.textContent = dict.thStatus;
+
+      // Order Modal
+      dom.orderModalTitle.textContent = dict.orderModalTitle;
+      dom.pkgIndTitle.textContent = dict.pkgIndTitle;
+      dom.pkgIndDesc.textContent = dict.pkgIndDesc;
+      dom.pkgIndReq.textContent = dict.pkgIndReq;
+      dom.pkgBrandTitle.textContent = dict.pkgBrandTitle;
+      dom.pkgBrandDesc.textContent = dict.pkgBrandDesc;
+      dom.pkgBrandReq.textContent = dict.pkgBrandReq;
+      dom.autoExpandBrandBtn.textContent = dict.autoExpandBtn;
+
+      dom.lblAdTitle.textContent = dict.lblAdTitle;
+      dom.adTitle.placeholder = dict.phAdTitle;
+      dom.lblAdUrl.textContent = dict.lblAdUrl;
+      dom.adUrl.placeholder = dict.phAdUrl;
+      dom.lblAdMessage.textContent = dict.lblAdMessage;
+      dom.adMessage.placeholder = dict.phAdMessage;
+      dom.lblAdLabel.textContent = dict.lblAdLabel;
+      dom.adLabel.placeholder = dict.phAdLabel;
+      dom.lblAdColor.textContent = dict.lblAdColor;
+      dom.lblLogoUpload.textContent = dict.lblLogoUpload;
+      if (!state.selectedLogoFile) {
+        dom.logoFileName.textContent = dict.logoFileNameDefault;
+      }
+      dom.logoSubHint.textContent = dict.logoSubHint;
+      dom.lblLogoFit.textContent = dict.lblLogoFit;
+      dom.fitContainBtn.textContent = dict.fitContain;
+      dom.fitCoverBtn.textContent = dict.fitCover;
+      dom.orderCancelBtn.textContent = dict.orderCancelBtn;
+      dom.submitOrderBtn.textContent = dict.submitOrderBtn;
+
+      // Payment Modal
+      dom.paymentModalTitle.textContent = dict.paymentModalTitle;
+      dom.payIntroText.innerHTML = dict.payIntroHtml;
+      dom.lblUniqueOrderCode.textContent = dict.lblUniqueOrderCode;
+      dom.copyOrderCodeBtn.textContent = dict.copyCodeBtn;
+      dom.lblPayCoords.textContent = dict.lblPayCoords;
+      dom.lblPayPackage.textContent = dict.lblPayPackage;
+      dom.lblPayTotal.textContent = dict.lblPayTotal;
+      dom.lblShopierOption.textContent = dict.lblShopierOption;
+      dom.shopierPayLink.textContent = dict.shopierPayLink;
+      dom.lblIbanOption.textContent = dict.lblIbanOption;
+      dom.lblBankRec.textContent = dict.lblBankRec;
+      dom.copyIbanBtn.textContent = dict.copyIbanBtn;
+      dom.lblTransferDesc.textContent = dict.lblTransferDesc;
+      dom.lblDeedCardTitle.textContent = dict.lblDeedCardTitle;
+      dom.lblDeedSubHint.textContent = dict.lblDeedSubHint;
+      dom.downloadDeedBtn.textContent = dict.downloadDeedBtn;
+
+      // Admin Modal
+      dom.adminModalTitle.textContent = dict.adminModalTitle;
+      dom.lblAdminPass.textContent = dict.lblAdminPass;
+      dom.adminPasswordInput.placeholder = dict.phAdminPass;
+      dom.adminLoginBtn.textContent = dict.adminLoginBtn;
+      dom.lblAdmPending.textContent = dict.lblAdmPending;
+      dom.lblAdmApproved.textContent = dict.lblAdmApproved;
+      dom.lblAdmAppRev.textContent = dict.lblAdmAppRev;
+      dom.lblAdmPendRev.textContent = dict.lblAdmPendRev;
+      dom.tabAdmPending.textContent = dict.tabAdmPending;
+      dom.tabAdmApproved.textContent = dict.tabAdmApproved;
+      dom.tabAdmAll.textContent = dict.tabAdmAll;
+      dom.adminRefreshBtn.textContent = dict.adminRefreshBtn;
+      dom.adminLogoutBtn.textContent = dict.adminLogoutBtn;
+
+      updateStatsUI();
+      renderPricingTable();
+      updateSelectionToolbar();
+      if (state.selection) {
+        setSelectedPackage(state.selectedPackage);
+      }
+      if (state.lastCreatedOrder) {
+        const freshDeed = await generateDigitalDeed(state.lastCreatedOrder, state.lastCreatedOrderLocalLogo);
+        state.lastDeedDataUrl = freshDeed;
+        populatePaymentModal(state.lastCreatedOrder, freshDeed);
+      }
+      if (state.adminAuthed) {
+        renderAdminList();
+      }
+      requestDraw();
+    }
+
     /* =========================================================================
-       5. KADEMELİ FİYATLANDIRMA VE ÇAKIŞMA HESAPLAMALARI
+       6. KADEMELİ FİYATLANDIRMA VE ÇAKIŞMA HESAPLAMALARI
        ========================================================================= */
     function getReservedBlocksCount() {
       return state.ads.reduce((acc, ad) => acc + (ad.blocks_count || ((ad.width / 10) * (ad.height / 10))), 0);
@@ -1910,7 +2578,6 @@
       return PRICING_TIERS[PRICING_TIERS.length - 1];
     }
 
-    // Birden fazla dilim sınırına denk gelen alımları bile blok bazlı kuruşu kuruşuna doğru hesaplar
     function calculateProgressivePrice(currentReservedBlocks, requestedBlocks) {
       let total = 0;
       const breakdownMap = new Map();
@@ -1971,7 +2638,7 @@
     }
 
     /* =========================================================================
-       6. VERİTABANI İŞLEMLERİ (SUPABASE + DEMO DESTEĞİ)
+       7. VERİTABANI İŞLEMLERİ (SUPABASE + DEMO DESTEĞİ)
        ========================================================================= */
     async function loadAds() {
       if (IS_DEMO_MODE) {
@@ -1993,8 +2660,13 @@
         .order('created_at', { ascending: true });
 
       if (error) {
-        console.error('Supabase veri çekme hatası:', error);
-        showToast('Veriler yüklenemedi. Supabase bağlantı ve SQL kurulumunu kontrol et.', 'error');
+        console.error('Supabase error:', error);
+        showToast(
+          state.lang === 'en'
+            ? 'Could not load board data. Check Supabase setup.'
+            : 'Veriler yüklenemedi. Supabase bağlantı ve SQL kurulumunu kontrol et.',
+          'error'
+        );
         return;
       }
 
@@ -2042,7 +2714,11 @@
         });
 
       if (uploadError) {
-        throw new Error('Logo yüklenemedi: ' + uploadError.message);
+        throw new Error(
+          state.lang === 'en'
+            ? 'Logo upload failed: ' + uploadError.message
+            : 'Logo yüklenemedi: ' + uploadError.message
+        );
       }
 
       const { data: urlData } = supabaseClient.storage
@@ -2075,9 +2751,17 @@
 
       if (error) {
         if (error.message && error.message.toLowerCase().includes('overlap')) {
-          throw new Error('Seçtiğin alan az önce başkası tarafından rezerve edildi. Lütfen yeni bir boş alan seç.');
+          throw new Error(
+            state.lang === 'en'
+              ? 'This area was just reserved by someone else. Please pick a new empty spot.'
+              : 'Seçtiğin alan az önce başkası tarafından rezerve edildi. Lütfen yeni bir boş alan seç.'
+          );
         }
-        throw new Error('Sipariş kaydedilemedi: ' + error.message);
+        throw new Error(
+          state.lang === 'en'
+            ? 'Order could not be saved: ' + error.message
+            : 'Sipariş kaydedilemedi: ' + error.message
+        );
       }
 
       await loadAds();
@@ -2092,8 +2776,12 @@
         p_secret: secret
       });
       if (error) {
-        console.error('Admin doğrulama RPC hatası:', error);
-        throw new Error('Doğrulama servisi bulunamadı. Verilen SQL kodunu Supabase SQL Editor’de çalıştırdığından emin ol.');
+        console.error('Admin RPC error:', error);
+        throw new Error(
+          state.lang === 'en'
+            ? 'Verification RPC not found. Run the setup SQL in Supabase SQL Editor.'
+            : 'Doğrulama servisi bulunamadı. Verilen SQL kodunu Supabase SQL Editor’de çalıştırdığından emin ol.'
+        );
       }
       return data === true;
     }
@@ -2113,7 +2801,7 @@
         p_secret: state.adminSecretSession
       });
       if (error || !data || data.ok !== true) {
-        throw new Error((data && data.message) || (error && error.message) || 'Onaylama başarısız.');
+        throw new Error((data && data.message) || (error && error.message) || 'Approval failed.');
       }
       await loadAds();
     }
@@ -2133,15 +2821,16 @@
         p_secret: state.adminSecretSession
       });
       if (error || !data || data.ok !== true) {
-        throw new Error((data && data.message) || (error && error.message) || 'Silme işlemi başarısız.');
+        throw new Error((data && data.message) || (error && error.message) || 'Delete failed.');
       }
       await loadAds();
     }
 
     /* =========================================================================
-       7. ÜST İSTATİSTİKLER & FİYAT TABLOSU GÜNCELLEME
+       8. ÜST İSTATİSTİKLER & FİYAT TABLOSU GÜNCELLEME
        ========================================================================= */
     function updateStatsUI() {
+      const dict = t();
       const reservedBlocks = getReservedBlocksCount();
       const remainingBlocks = Math.max(0, 10000 - reservedBlocks);
       const approved = getApprovedStats();
@@ -2151,30 +2840,33 @@
 
       dom.fundCollected.textContent = formatTL(approved.revenue);
       dom.fundGoalText.textContent = formatTL(goal);
-      dom.fundPercent.textContent = '%' + pct.toFixed(1).replace('.', ',');
+      dom.fundPercent.textContent = state.lang === 'en'
+        ? `${pct.toFixed(1)}%`
+        : '%' + pct.toFixed(1).replace('.', ',');
       dom.fundProgressBar.style.width = `${pct}%`;
 
-      dom.statSoldBlocks.textContent = `${formatNumber(reservedBlocks)} / 10.000`;
-      dom.statSoldPixels.textContent = `${formatNumber(reservedBlocks * 100)} px dolu`;
-      dom.statRemainBlocks.textContent = `${formatNumber(remainingBlocks)} blok`;
-      dom.statRemainPixels.textContent = `${formatNumber(remainingBlocks * 100)} px boş`;
-      dom.statCurrentPrice.textContent = `${tier.price} TL/blok`;
-      dom.statCurrentTier.textContent = tier.name;
+      dom.statSoldBlocks.textContent = `${formatNumber(reservedBlocks)} / ${formatNumber(10000)}`;
+      dom.statSoldPixels.textContent = dict.soldPixelsSub(formatNumber(reservedBlocks * 100));
+      dom.statRemainBlocks.textContent = dict.remainBlocksVal(formatNumber(remainingBlocks));
+      dom.statRemainPixels.textContent = dict.remainPixelsSub(formatNumber(remainingBlocks * 100));
+      dom.statCurrentPrice.textContent = dict.pricePerBlock(tier.price);
+      dom.statCurrentTier.textContent = getTierName(tier);
     }
 
     function renderPricingTable() {
+      const dict = t();
       const reserved = getReservedBlocksCount();
       const activeTier = getCurrentTierInfo(reserved);
 
-      dom.tierTableBody.innerHTML = PRICING_TIERS.map(t => {
-        const isCurrent = t.id === activeTier.id && reserved < 10000;
-        const isDone = reserved >= t.to;
-        const statusText = isDone ? 'Doldu' : isCurrent ? '● Aktif Dilim' : 'Sırada';
+      dom.tierTableBody.innerHTML = PRICING_TIERS.map(tier => {
+        const isCurrent = tier.id === activeTier.id && reserved < 10000;
+        const isDone = reserved >= tier.to;
+        const statusText = isDone ? dict.tierDone : isCurrent ? dict.tierCurrent : dict.tierNext;
         return `
           <tr class="${isCurrent ? 'active-tier' : ''}">
-            <td>${escapeHtml(t.name)}</td>
-            <td class="mono">${formatNumber(t.from)} – ${formatNumber(t.to)}. blok</td>
-            <td class="mono"><strong>${t.price} TL</strong> / blok</td>
+            <td>${escapeHtml(getTierName(tier))}</td>
+            <td class="mono">${dict.tierRangeFmt(formatNumber(tier.from), formatNumber(tier.to))}</td>
+            <td class="mono">${dict.tierPriceFmt(tier.price)}</td>
             <td>${statusText}</td>
           </tr>
         `;
@@ -2182,7 +2874,7 @@
     }
 
     /* =========================================================================
-       8. HTML5 CANVAS PİKSEL PANOSU ÇİZİM MOTORU
+       9. HTML5 CANVAS PİKSEL PANOSU ÇİZİM MOTORU
        ========================================================================= */
     let drawScheduled = false;
     function requestDraw() {
@@ -2261,7 +2953,6 @@
       ctx.clip();
 
       if (ad.status === 'pending') {
-        // Onay bekleyen blok: kilitli koyu amber taralı görünüm
         ctx.fillStyle = '#1b1609';
         ctx.fillRect(x, y, width, height);
 
@@ -2285,13 +2976,12 @@
           ctx.font = `700 ${fs}px "JetBrains Mono", monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText('KİLİTLİ', x + width / 2, y + height / 2);
+          ctx.fillText(t().canvasLockedText, x + width / 2, y + height / 2);
         }
         ctx.restore();
         return;
       }
 
-      // Onaylı (approved) blok çizimi
       ctx.fillStyle = ad.color || '#111827';
       ctx.fillRect(x, y, width, height);
 
@@ -2331,20 +3021,18 @@
           }
         }
       } else {
-        // Bireysel renkli blok & kısa etiket
         const text = (ad.label || ad.title || '').trim();
         if (text) {
           ctx.fillStyle = getContrastColor(ad.color || '#00f0ff');
           let fontSize = Math.min(height * 0.56, (width * 1.45) / Math.max(2, text.length));
           fontSize = Math.max(3, Math.min(fontSize, 26));
-          ctx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
+          ctx.font = `700 ${fontSize}px "Chakra Petch", sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(text, x + width / 2, y + height / 2, width - 2);
         }
       }
 
-      // Logoyu boğmayan çok ince çerçeve
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
       ctx.lineWidth = Math.max(0.4, 0.7 / state.view.scale);
       ctx.strokeRect(x + 0.25, y + 0.25, width - 0.5, height - 0.5);
@@ -2365,17 +3053,14 @@
 
       const S = SITE_CONFIG.BOARD_SIZE;
 
-      // 1. Pano Ana Koyu Zemin
       ctx.fillStyle = '#070b14';
       ctx.fillRect(0, 0, S, S);
 
-      // 2. İnce Neon Izgara Çizgileri (Logoların arkasında kalır, gözü yormaz)
       const invScale = 1 / state.view.scale;
 
-      // 10px'lik blok çizgileri (yakınlaştırma yeterliyse çiz)
       if (state.view.scale >= 0.45) {
         ctx.beginPath();
-        ctx.strokeStyle = 'rgba(0, 240, 255, 0.075)';
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.08)';
         ctx.lineWidth = Math.max(0.5, 0.75 * invScale);
         for (let i = 10; i < S; i += 10) {
           if (i % 100 === 0) continue;
@@ -2387,9 +3072,8 @@
         ctx.stroke();
       }
 
-      // 100px'lik ana sektör çizgileri
       ctx.beginPath();
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.17)';
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.18)';
       ctx.lineWidth = Math.max(0.7, 1 * invScale);
       for (let i = 100; i < S; i += 100) {
         ctx.moveTo(i, 0);
@@ -2399,13 +3083,11 @@
       }
       ctx.stroke();
 
-      // Dış Neon Çerçeve
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.52)';
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.55)';
       ctx.lineWidth = Math.max(1.2, 1.8 * invScale);
       ctx.strokeRect(0, 0, S, S);
 
-      // Koordinat Cetveli (Pano dışında sade rakamlar)
-      ctx.fillStyle = 'rgba(138, 155, 181, 0.65)';
+      ctx.fillStyle = 'rgba(138, 155, 181, 0.68)';
       const rulerFont = Math.max(8, 10 * invScale);
       ctx.font = `500 ${rulerFont}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'center';
@@ -2419,12 +3101,10 @@
         ctx.fillText(String(i), -6 * invScale, i);
       }
 
-      // 3. Tüm Reklam Blokları (Onaylı ve Onay Bekleyen)
       for (const ad of state.ads) {
         drawAd(ad);
       }
 
-      // 4. Üzerine Gelinen Onaylı Reklam Vurgusu
       if (state.hoverAd && state.hoverAd.status === 'approved' && !state.isDraggingSelect) {
         ctx.save();
         ctx.strokeStyle = '#00f0ff';
@@ -2440,7 +3120,6 @@
         ctx.restore();
       }
 
-      // 5. Aktif Kullanıcı Seçim Dikdörtgeni
       if (state.selection) {
         const sel = state.selection;
         ctx.save();
@@ -2464,7 +3143,7 @@
     }
 
     /* =========================================================================
-       9. SEÇİM YÖNETİMİ VE TOOLTIP
+       10. SEÇİM YÖNETİMİ VE TOOLTIP
        ========================================================================= */
     function updateSelectionFromBlocks(colA, rowA, colB, rowB) {
       const minCol = Math.max(0, Math.min(colA, colB));
@@ -2491,6 +3170,7 @@
     }
 
     function updateSelectionToolbar() {
+      const dict = t();
       const sel = state.selection;
       if (!sel) {
         dom.selectionPill.className = 'selection-pill';
@@ -2506,12 +3186,12 @@
 
       if (!sel.valid) {
         dom.selectionPill.className = 'selection-pill visible invalid';
-        dom.selectionPill.textContent = `⚠ Çakışma var! (${sel.width}×${sel.height} px) — Boş bir alan seç`;
+        dom.selectionPill.textContent = dict.selConflict(sel.width, sel.height);
         dom.openOrderModalBtn.style.display = 'none';
       } else {
         const pricing = calculateProgressivePrice(getReservedBlocksCount(), sel.blocks);
         dom.selectionPill.className = 'selection-pill visible';
-        dom.selectionPill.textContent = `X:${sel.x} Y:${sel.y} • ${sel.blocks} Blok (${sel.width}×${sel.height}px) • ${formatTL(pricing.total)}`;
+        dom.selectionPill.textContent = dict.selSummary(sel.x, sel.y, sel.blocks, sel.width, sel.height, formatTL(pricing.total));
         dom.openOrderModalBtn.style.display = 'inline-flex';
       }
     }
@@ -2522,13 +3202,14 @@
         return;
       }
 
+      const dict = t();
       const isPending = ad.status === 'pending';
       const blocks = ad.blocks_count || ((ad.width / 10) * (ad.height / 10));
       const pkgLabel = isPending
-        ? 'Onay Bekliyor (Kilitli)'
+        ? dict.ttPendingBadge
         : ad.package_type === 'brand'
-          ? 'Marka / Esnaf Vitrini'
-          : 'Bireysel Anı Bloğu';
+          ? dict.ttBrandBadge
+          : dict.ttIndBadge;
 
       const thumbHtml = !isPending && ad.image_url
         ? `<div class="tt-thumb"><img src="${escapeHtml(ad.image_url)}" alt="" /></div>`
@@ -2540,29 +3221,31 @@
         try { domainDisplay = new URL(safeUrl).hostname.replace(/^www\./, ''); } catch {}
       }
 
+      const blockUnit = state.lang === 'en' ? 'Blocks' : 'Blok';
+
       dom.tooltip.innerHTML = `
         <div class="tt-head">
           ${thumbHtml}
           <div style="min-width:0; flex:1;">
-            <div class="tt-title">${isPending ? 'Rezerve Edilmiş Alan' : escapeHtml(ad.title)}</div>
+            <div class="tt-title">${isPending ? dict.ttPendingTitle : escapeHtml(ad.title)}</div>
             <span class="tt-badge ${isPending ? 'pending' : ''}">${pkgLabel}</span>
           </div>
           ${interactive ? '<button type="button" id="ttCloseBtn" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;padding:0 4px;">×</button>' : ''}
         </div>
         ${isPending
-          ? '<div class="tt-msg">Bu alan için sipariş oluşturuldu, ödeme onayı bekleniyor.</div>'
+          ? `<div class="tt-msg">${dict.ttPendingMsg}</div>`
           : (ad.message ? `<div class="tt-msg">${escapeHtml(ad.message)}</div>` : '')
         }
         <div class="tt-meta">
           <span>X:${ad.x}–${ad.x + ad.width}, Y:${ad.y}–${ad.y + ad.height}</span>
-          <span>${blocks} Blok (${blocks * 100} px²)</span>
+          <span>${blocks} ${blockUnit} (${blocks * 100} px²)</span>
         </div>
         ${!isPending && safeUrl ? `
           <div class="tt-link-hint">
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(domainDisplay)}</span>
             ${interactive
-              ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" style="padding:4px 9px;font-size:11.5px;">Siteye Git ↗</a>`
-              : '<span>Açmak için tıkla ↗</span>'
+              ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" style="padding:4px 9px;font-size:11.5px;">${dict.ttVisitBtn}</a>`
+              : `<span>${dict.ttClickHint}</span>`
             }
           </div>
         ` : ''}
@@ -2596,7 +3279,7 @@
     }
 
     /* =========================================================================
-       10. FARE & DOKUNMATİK (MOBİL PINCH-ZOOM / PAN / SEÇİM) ETKİLEŞİMLERİ
+       11. FARE & DOKUNMATİK (MOBİL PINCH-ZOOM / PAN / SEÇİM) ETKİLEŞİMLERİ
        ========================================================================= */
     function setMode(newMode) {
       state.mode = newMode;
@@ -2608,7 +3291,6 @@
       }
     }
 
-    // Fare Tekerleği ile Yakınlaştırma
     dom.canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
       const rect = dom.canvas.getBoundingClientRect();
@@ -2618,7 +3300,6 @@
       zoomAt(factor, sx, sy);
     }, { passive: false });
 
-    // Sağ tık menüsünü panoda kapat (sağ tıkla sürükleyerek kaydırma için)
     dom.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
     dom.canvas.addEventListener('mousedown', (e) => {
@@ -2643,7 +3324,6 @@
       const { bx, by } = screenToBoard(e.clientX, e.clientY);
       if (bx < 0 || by < 0 || bx >= SITE_CONFIG.BOARD_SIZE || by >= SITE_CONFIG.BOARD_SIZE) return;
 
-      // Dolu onaylı reklama tıklandıysa sürükleme başlatma (mouseup'ta link açılacak)
       const clickedAd = findAdAtBoardPoint(bx, by);
       if (clickedAd && clickedAd.status === 'approved') {
         return;
@@ -2671,7 +3351,7 @@
         const col = Math.floor(bx / SITE_CONFIG.BLOCK_SIZE);
         const row = Math.floor(by / SITE_CONFIG.BLOCK_SIZE);
         state.hoverBlock = { col, row };
-        dom.coordsHud.innerHTML = `<span>X: ${col * 10}</span><span>Y: ${row * 10}</span><span>Blok: (${col}, ${row})</span>`;
+        dom.coordsHud.innerHTML = `<span>X: ${col * 10}</span><span>Y: ${row * 10}</span><span>BLK: (${col}, ${row})</span>`;
       }
 
       if (state.isDraggingSelect && state.dragStartBlock) {
@@ -2682,7 +3362,6 @@
         return;
       }
 
-      // Hover Tooltip Kontrolü
       const targetRect = dom.canvas.getBoundingClientRect();
       const overCanvas =
         e.clientX >= targetRect.left &&
@@ -2724,11 +3403,10 @@
         state.isDraggingSelect = false;
         state.dragStartBlock = null;
         if (state.selection && !state.selection.valid) {
-          showToast('Seçtiğin alan dolu veya onay bekleyen bloklarla çakışıyor.', 'error');
+          showToast(t().toastOverlap, 'error');
         }
       }
 
-      // Kısa tıklamada onaylı reklam linkini yeni sekmede aç
       if (state.pointerDownPos && state.pointerDownPos.button === 0) {
         const dist = Math.hypot(e.clientX - state.pointerDownPos.x, e.clientY - state.pointerDownPos.y);
         if (dist < 6) {
@@ -2751,7 +3429,6 @@
       state.pointerDownPos = null;
     });
 
-    // Dokunmatik (Mobil) Etkileşimler: 2 parmakla pinch-zoom/pan, 1 parmakla moda göre seçim veya pan
     dom.canvas.addEventListener('touchstart', (e) => {
       if (e.touches.length === 2) {
         e.preventDefault();
@@ -2774,24 +3451,23 @@
 
       if (e.touches.length === 1) {
         e.preventDefault();
-        const t = e.touches[0];
-        state.pointerDownPos = { x: t.clientX, y: t.clientY, time: Date.now() };
+        const touch = e.touches[0];
+        state.pointerDownPos = { x: touch.clientX, y: touch.clientY, time: Date.now() };
 
-        const { bx, by } = screenToBoard(t.clientX, t.clientY);
+        const { bx, by } = screenToBoard(touch.clientX, touch.clientY);
         const tappedAd = findAdAtBoardPoint(bx, by);
 
         if (state.mode === 'pan') {
           state.isPanning = true;
           state.panStart = {
-            x: t.clientX,
-            y: t.clientY,
+            x: touch.clientX,
+            y: touch.clientY,
             panX: state.view.panX,
             panY: state.view.panY
           };
           return;
         }
 
-        // Seçim modunda dolu bir bloğa dokunulduysa tooltip göstermek üzere işaretle
         if (tappedAd) {
           return;
         }
@@ -2833,15 +3509,15 @@
 
       if (e.touches.length === 1) {
         e.preventDefault();
-        const t = e.touches[0];
+        const touch = e.touches[0];
         if (state.isPanning) {
-          state.view.panX = state.panStart.panX + (t.clientX - state.panStart.x);
-          state.view.panY = state.panStart.panY + (t.clientY - state.panStart.y);
+          state.view.panX = state.panStart.panX + (touch.clientX - state.panStart.x);
+          state.view.panY = state.panStart.panY + (touch.clientY - state.panStart.y);
           requestDraw();
           return;
         }
         if (state.isDraggingSelect && state.dragStartBlock) {
-          const { bx, by } = screenToBoard(t.clientX, t.clientY);
+          const { bx, by } = screenToBoard(touch.clientX, touch.clientY);
           const col = Math.max(0, Math.min(99, Math.floor(bx / SITE_CONFIG.BLOCK_SIZE)));
           const row = Math.max(0, Math.min(99, Math.floor(by / SITE_CONFIG.BLOCK_SIZE)));
           updateSelectionFromBlocks(state.dragStartBlock.col, state.dragStartBlock.row, col, row);
@@ -2860,20 +3536,19 @@
         state.isDraggingSelect = false;
         state.dragStartBlock = null;
         if (state.selection && !state.selection.valid) {
-          showToast('Seçilen alan başka bloklarla çakışıyor.', 'error');
+          showToast(t().toastOverlap, 'error');
         }
       }
 
-      // Mobilde dolu bloğa kısa dokunuşta interaktif tooltip aç
       if (state.pointerDownPos && e.changedTouches.length === 1) {
-        const t = e.changedTouches[0];
-        const dist = Math.hypot(t.clientX - state.pointerDownPos.x, t.clientY - state.pointerDownPos.y);
+        const touch = e.changedTouches[0];
+        const dist = Math.hypot(touch.clientX - state.pointerDownPos.x, touch.clientY - state.pointerDownPos.y);
         if (dist < 10) {
-          const { bx, by } = screenToBoard(t.clientX, t.clientY);
+          const { bx, by } = screenToBoard(touch.clientX, touch.clientY);
           const ad = findAdAtBoardPoint(bx, by);
           if (ad) {
             state.lockedMobileTooltipAd = ad;
-            showTooltipForAd(ad, t.clientX, t.clientY, true);
+            showTooltipForAd(ad, touch.clientX, touch.clientY, true);
           } else {
             hideTooltip(true);
           }
@@ -2883,15 +3558,14 @@
     });
 
     /* =========================================================================
-       11. SİPARİŞ MODALI & PAKET MANTIĞI
+       12. SİPARİŞ MODALI & PAKET MANTIĞI
        ========================================================================= */
     function openOrderModal() {
       if (!state.selection || !state.selection.valid) {
-        showToast('Önce panodan boş bir blok veya dikdörtgen alan seç.', 'error');
+        showToast(t().toastSelectFirst, 'error');
         return;
       }
 
-      // 4 ve üzeri blok seçildiyse varsayılan olarak Marka Vitrini öner, yoksa Bireysel
       setSelectedPackage(state.selection.blocks >= 4 ? 'brand' : 'individual');
       renderOrderPriceSummary();
       openModal('orderModal');
@@ -2910,7 +3584,7 @@
       const tooSmallForBrand = isBrand && sel && sel.blocks < 4;
       dom.brandMinBlocksWarn.style.display = tooSmallForBrand ? 'flex' : 'none';
       if (tooSmallForBrand) {
-        dom.warnCurrentBlocks.textContent = String(sel.blocks);
+        dom.brandMinWarnText.innerHTML = t().brandMinWarnHtml(sel.blocks);
       }
       dom.submitOrderBtn.disabled = Boolean(tooSmallForBrand);
       renderOrderPriceSummary();
@@ -2921,7 +3595,6 @@
       const baseCol = state.selection.x / 10;
       const baseRow = state.selection.y / 10;
 
-      // Mevcut bloğun etrafında çakışmasız ilk 2x2 alanı dene
       const candidates = [
         [baseCol, baseRow],
         [baseCol - 1, baseRow],
@@ -2935,56 +3608,56 @@
         if (!hasCollision(rect)) {
           updateSelectionFromBlocks(c, r, c + 1, r + 1);
           setSelectedPackage('brand');
-          showToast('Seçimin çakışmasız 2×2 (4 Blok) olarak genişletildi.', 'success');
+          showToast(t().toastExpanded2x2, 'success');
           return;
         }
       }
 
-      showToast('Bu noktanın etrafı dolu. Lütfen panoda en az 2×2 boş bir alan seç.', 'error');
+      showToast(t().toastNo2x2Room, 'error');
     }
 
     function renderOrderPriceSummary() {
       const sel = state.selection;
       if (!sel) return;
 
+      const dict = t();
       const reserved = getReservedBlocksCount();
       const pricing = calculateProgressivePrice(reserved, sel.blocks);
       const breakdownHtml = pricing.breakdown.map(item => `
         <div class="price-row">
-          <span>${escapeHtml(item.tier.name)} (${item.count} blok × ${item.tier.price} TL)</span>
+          <span>${escapeHtml(dict.sumTierLine(getTierName(item.tier), item.count, item.tier.price))}</span>
           <span class="mono">${formatTL(item.subtotal)}</span>
         </div>
       `).join('');
 
       dom.orderPriceSummary.innerHTML = `
         <div class="price-row">
-          <span>Koordinatlar</span>
+          <span>${dict.sumCoords}</span>
           <span class="mono">X: ${sel.x}–${sel.x + sel.width}, Y: ${sel.y}–${sel.y + sel.height}</span>
         </div>
         <div class="price-row">
-          <span>Seçilen Alan</span>
-          <span class="mono">${sel.blocks} Blok (${sel.width}×${sel.height} px)</span>
+          <span>${dict.sumArea}</span>
+          <span class="mono">${dict.sumAreaVal(sel.blocks, sel.width, sel.height)}</span>
         </div>
         ${breakdownHtml}
         <div class="price-row total">
-          <span>Toplam Ödenecek Tutar</span>
+          <span>${dict.sumTotal}</span>
           <strong>${formatTL(pricing.total)}</strong>
         </div>
       `;
     }
 
-    // Logo Yükleme İşleyicisi
     dom.adLogoInput.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
 
       if (!file.type.startsWith('image/')) {
-        showToast('Lütfen geçerli bir görsel dosyası (PNG, JPG, WEBP) seç.', 'error');
+        showToast(t().toastInvalidImg, 'error');
         dom.adLogoInput.value = '';
         return;
       }
       if (file.size > SITE_CONFIG.MAX_FILE_BYTES) {
-        showToast('Logo dosyası en fazla 2 MB olabilir.', 'error');
+        showToast(t().toastMaxImg, 'error');
         dom.adLogoInput.value = '';
         return;
       }
@@ -2995,24 +3668,24 @@
       const reader = new FileReader();
       reader.onload = (ev) => {
         state.selectedLogoDataUrl = ev.target.result;
-        dom.logoPreviewBox.innerHTML = `<img src="${ev.target.result}" alt="Logo Önizleme" />`;
+        dom.logoPreviewBox.innerHTML = `<img src="${ev.target.result}" alt="Logo Preview" />`;
       };
       reader.readAsDataURL(file);
     });
 
-    // Sipariş Formu Gönderimi
     dom.orderForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const dict = t();
 
       const sel = state.selection;
       if (!sel || !sel.valid) {
-        showToast('Geçerli bir boş alan seçmelisin.', 'error');
+        showToast(dict.toastSelectFirst, 'error');
         return;
       }
 
       const isBrand = state.selectedPackage === 'brand';
       if (isBrand && sel.blocks < 4) {
-        showToast('Marka / Esnaf Vitrini için en az 4 blok seçmelisin.', 'error');
+        showToast(dict.toastNo2x2Room, 'error');
         return;
       }
 
@@ -3023,45 +3696,49 @@
       const color = dom.adColor.value || '#00f0ff';
 
       if (!title) {
-        showToast('Lütfen adını veya marka adını yaz.', 'error');
+        showToast(dict.toastEnterTitle, 'error');
         dom.adTitle.focus();
         return;
       }
 
       const safeUrl = sanitizeUrl(rawUrl);
       if (!safeUrl) {
-        showToast('Lütfen geçerli bir web sitesi veya sosyal medya linki gir.', 'error');
+        showToast(dict.toastEnterUrl, 'error');
         dom.adUrl.focus();
         return;
       }
 
       if (isBrand && !state.selectedLogoFile) {
-        showToast('Marka / Esnaf Vitrini için lütfen bir logo/görsel yükle.', 'error');
+        showToast(dict.toastNeedLogo, 'error');
         return;
       }
 
       dom.submitOrderBtn.disabled = true;
-      dom.submitOrderBtn.textContent = 'Alan Kilitleniyor...';
+      dom.submitOrderBtn.textContent = state.lang === 'en' ? 'Locking Spot...' : 'Alan Kilitleniyor...';
 
       try {
-        // Anlık çakışma kontrolü için veriyi tazele
         if (!IS_DEMO_MODE) {
           await loadAds();
           if (hasCollision(sel)) {
-            throw new Error('Seçtiğin alan az önce başkası tarafından alındı. Lütfen yeni bir boş alan seç.');
+            throw new Error(
+              state.lang === 'en'
+                ? 'This area was just claimed by someone else. Please select a new empty spot.'
+                : 'Seçtiğin alan az önce başkası tarafından alındı. Lütfen yeni bir boş alan seç.'
+            );
           }
         }
 
         const orderCode = generateOrderCode();
         const pricing = calculateProgressivePrice(getReservedBlocksCount(), sel.blocks);
+        const localLogoCopy = state.selectedLogoDataUrl;
 
         let imageUrl = null;
         if (isBrand && state.selectedLogoFile) {
-          dom.submitOrderBtn.textContent = 'Logo Yükleniyor...';
+          dom.submitOrderBtn.textContent = state.lang === 'en' ? 'Uploading Logo...' : 'Logo Yükleniyor...';
           imageUrl = await uploadLogoToStorage(state.selectedLogoFile, orderCode);
         }
 
-        dom.submitOrderBtn.textContent = 'Kaydediliyor...';
+        dom.submitOrderBtn.textContent = state.lang === 'en' ? 'Saving...' : 'Kaydediliyor...';
         const payload = {
           order_code: orderCode,
           package_type: state.selectedPackage,
@@ -3083,40 +3760,39 @@
 
         const savedOrder = await createOrderInDb(payload);
         state.lastCreatedOrder = savedOrder;
+        state.lastCreatedOrderLocalLogo = localLogoCopy;
 
-        // Dijital Piksel Tapusunu üret (local DataURL ile CORS hatasız)
-        const deedDataUrl = await generateDigitalDeed(savedOrder, state.selectedLogoDataUrl);
+        const deedDataUrl = await generateDigitalDeed(savedOrder, localLogoCopy);
         state.lastDeedDataUrl = deedDataUrl;
 
-        // Ödeme ekranını doldur ve aç
         populatePaymentModal(savedOrder, deedDataUrl);
 
-        // Formu ve seçimi sıfırla
         dom.orderForm.reset();
         state.selectedLogoFile = null;
         state.selectedLogoDataUrl = null;
         dom.logoPreviewBox.innerHTML = '🖼️';
-        dom.logoFileName.textContent = 'Görsel seçmek için tıkla';
+        dom.logoFileName.textContent = dict.logoFileNameDefault;
         clearSelection();
 
         closeModal('orderModal');
         openModal('paymentModal');
-        showToast(`Siparişin (${orderCode}) oluşturuldu ve alanın kilitlendi!`, 'success');
+        showToast(dict.toastOrderCreated(orderCode), 'success');
       } catch (err) {
         console.error(err);
-        showToast(err.message || 'Bir hata oluştu.', 'error');
+        showToast(err.message || 'Error', 'error');
       } finally {
         dom.submitOrderBtn.disabled = false;
-        dom.submitOrderBtn.textContent = 'Siparişi Oluştur & Tapunu Al →';
+        dom.submitOrderBtn.textContent = t().submitOrderBtn;
       }
     });
 
     function populatePaymentModal(order, deedDataUrl) {
+      const dict = t();
       dom.payOrderCode.textContent = order.order_code;
-      dom.payShopierNoteCode.textContent = order.order_code;
+      dom.lblShopierNote.innerHTML = dict.lblShopierNoteHtml(order.order_code);
       dom.payDescCode.textContent = order.order_code;
       dom.payCoords.textContent = `X:${order.x}–${order.x + order.width}, Y:${order.y}–${order.y + order.height}`;
-      dom.payPackage.textContent = `${order.blocks_count} Blok • ${order.package_type === 'brand' ? 'Marka Vitrini' : 'Bireysel Anı'}`;
+      dom.payPackage.textContent = dict.payPkgFmt(order.blocks_count, order.package_type === 'brand');
       dom.payAmount.textContent = formatTL(order.price_tl);
 
       dom.shopierPayLink.href = SHOPIER_PAYMENT_URL;
@@ -3127,7 +3803,7 @@
     }
 
     /* =========================================================================
-       12. DİJİTAL "PİKSEL TAPUSU" ÜRETİCİSİ (1080×1920 INSTAGRAM HİKÂYE PNG)
+       13. DİJİTAL "PİKSEL TAPUSU" ÜRETİCİSİ (1080×1920 INSTAGRAM HİKÂYE PNG)
        ========================================================================= */
     function drawRoundedRect(c, x, y, w, h, r) {
       c.beginPath();
@@ -3151,11 +3827,11 @@
     }
 
     async function generateDigitalDeed(order, localLogoDataUrl) {
+      const dict = t();
       const c = dom.deedCanvas.getContext('2d');
       const W = 1080;
       const H = 1920;
 
-      // 1. Arka Plan Gradyan + Neon Işıltı
       const bg = c.createLinearGradient(0, 0, W, H);
       bg.addColorStop(0, '#04060d');
       bg.addColorStop(0.5, '#091022');
@@ -3175,8 +3851,7 @@
       c.fillStyle = glow2;
       c.fillRect(0, 0, W, H);
 
-      // Arka Plan İnce Piksel Izgarası
-      c.strokeStyle = 'rgba(0, 240, 255, 0.045)';
+      c.strokeStyle = 'rgba(0, 240, 255, 0.05)';
       c.lineWidth = 1;
       for (let x = 0; x <= W; x += 45) {
         c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
@@ -3185,29 +3860,26 @@
         c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
       }
 
-      // 2. Dış Neon Sertifika Çerçevesi
-      drawRoundedRect(c, 52, 52, W - 104, H - 104, 38);
-      c.strokeStyle = 'rgba(0, 240, 255, 0.48)';
+      drawRoundedRect(c, 52, 52, W - 104, H - 104, 24);
+      c.strokeStyle = 'rgba(0, 240, 255, 0.5)';
       c.lineWidth = 3;
       c.stroke();
 
-      drawRoundedRect(c, 70, 70, W - 140, H - 140, 28);
-      c.strokeStyle = 'rgba(168, 85, 247, 0.28)';
+      drawRoundedRect(c, 70, 70, W - 140, H - 140, 18);
+      c.strokeStyle = 'rgba(168, 85, 247, 0.3)';
       c.lineWidth = 1.5;
       c.stroke();
 
-      // 3. Üst Başlık & Rozet
       c.textAlign = 'center';
       c.fillStyle = '#00f0ff';
       c.font = '700 28px "JetBrains Mono", monospace';
-      c.fillText('RESMİ DİJİTAL SERTİFİKA', W / 2, 168);
+      c.fillText(dict.deedTopBadge, W / 2, 168);
 
       c.fillStyle = '#ffffff';
-      c.font = '700 74px "Space Grotesk", sans-serif';
-      c.fillText('PİKSEL TAPUSU', W / 2, 252);
+      c.font = '700 72px "Chakra Petch", sans-serif';
+      c.fillText(dict.deedMainTitle, W / 2, 252);
 
-      // Sipariş Kodu Hapı
-      drawRoundedRect(c, W / 2 - 180, 288, 360, 56, 28);
+      drawRoundedRect(c, W / 2 - 190, 288, 380, 56, 12);
       c.fillStyle = 'rgba(0, 240, 255, 0.12)';
       c.fill();
       c.strokeStyle = 'rgba(0, 240, 255, 0.45)';
@@ -3215,23 +3887,21 @@
       c.stroke();
       c.fillStyle = '#00f0ff';
       c.font = '700 26px "JetBrains Mono", monospace';
-      c.fillText(`TAPU NO: ${order.order_code}`, W / 2, 326);
+      c.fillText(`${dict.deedNoPrefix} ${order.order_code}`, W / 2, 326);
 
-      // 4. Alıcı Vitrin Kartı (Logo veya Renk Bloğu)
-      drawRoundedRect(c, 110, 392, W - 220, 440, 28);
-      c.fillStyle = 'rgba(13, 19, 36, 0.9)';
+      drawRoundedRect(c, 110, 392, W - 220, 440, 18);
+      c.fillStyle = 'rgba(13, 19, 36, 0.92)';
       c.fill();
-      c.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      c.strokeStyle = 'rgba(148, 163, 184, 0.26)';
       c.lineWidth = 2;
       c.stroke();
 
-      // Görsel / Renk Kutusu
       const boxW = 240;
       const boxH = 240;
       const boxX = (W - boxW) / 2;
       const boxY = 432;
 
-      drawRoundedRect(c, boxX, boxY, boxW, boxH, 24);
+      drawRoundedRect(c, boxX, boxY, boxW, boxH, 16);
       c.fillStyle = order.color || '#111827';
       c.fill();
       c.strokeStyle = 'rgba(0, 240, 255, 0.65)';
@@ -3241,7 +3911,7 @@
       const logoImg = await loadImageSafe(localLogoDataUrl || order.image_url);
       if (logoImg) {
         c.save();
-        drawRoundedRect(c, boxX + 6, boxY + 6, boxW - 12, boxH - 12, 18);
+        drawRoundedRect(c, boxX + 6, boxY + 6, boxW - 12, boxH - 12, 12);
         c.clip();
         const r = logoImg.naturalWidth / logoImg.naturalHeight;
         let dw = boxW - 24;
@@ -3251,42 +3921,36 @@
         c.restore();
       } else {
         c.fillStyle = getContrastColor(order.color || '#00f0ff');
-        c.font = '700 44px "Space Grotesk", sans-serif';
+        c.font = '700 44px "Chakra Petch", sans-serif';
         c.textBaseline = 'middle';
         const lbl = (order.label || order.title || 'PX').slice(0, 10);
         c.fillText(lbl, W / 2, boxY + boxH / 2, boxW - 24);
         c.textBaseline = 'alphabetic';
       }
 
-      // Alıcı Adı
       c.fillStyle = '#ffffff';
-      c.font = '700 44px "Space Grotesk", sans-serif';
+      c.font = '700 44px "Chakra Petch", sans-serif';
       c.fillText(order.title, W / 2, 742, W - 280);
 
-      // Alt Paket Yazısı
       c.fillStyle = '#c084fc';
-      c.font = '600 24px "Inter", sans-serif';
+      c.font = '600 23px "JetBrains Mono", monospace';
       c.fillText(
-        order.package_type === 'brand'
-          ? '★ MARKA / ESNAF VİTRİNİ SAHİBİ'
-          : '✦ BİREYSEL ANI BLOĞU SAHİBİ',
+        order.package_type === 'brand' ? dict.deedBrandOwner : dict.deedIndOwner,
         W / 2,
         792
       );
 
-      // 5. Mini 1000×1000 Radar Konum Haritası
       const mapSize = 320;
       const mapX = (W - mapSize) / 2;
       const mapY = 876;
 
-      drawRoundedRect(c, mapX - 18, mapY - 18, mapSize + 36, mapSize + 36, 22);
+      drawRoundedRect(c, mapX - 18, mapY - 18, mapSize + 36, mapSize + 36, 16);
       c.fillStyle = 'rgba(7, 11, 20, 0.95)';
       c.fill();
       c.strokeStyle = 'rgba(0, 240, 255, 0.35)';
       c.lineWidth = 2;
       c.stroke();
 
-      // Harita içi 10x10 sektör ızgarası
       c.strokeStyle = 'rgba(0, 240, 255, 0.14)';
       c.lineWidth = 1;
       for (let i = 0; i <= 10; i++) {
@@ -3295,7 +3959,6 @@
         c.beginPath(); c.moveTo(mapX, mapY + p); c.lineTo(mapX + mapSize, mapY + p); c.stroke();
       }
 
-      // Alıcının bloğunun haritadaki konumu + hedef çizgileri
       const rx = mapX + (order.x / 1000) * mapSize;
       const ry = mapY + (order.y / 1000) * mapSize;
       const rw = Math.max(8, (order.width / 1000) * mapSize);
@@ -3317,19 +3980,20 @@
       c.restore();
 
       c.fillStyle = '#8a9bb5';
-      c.font = '600 20px "JetBrains Mono", monospace';
-      c.fillText('1.000 × 1.000 PİKSEL HARİTASINDAKİ KONUMUN', W / 2, mapY + mapSize + 52);
+      c.font = '600 19px "JetBrains Mono", monospace';
+      c.fillText(dict.deedMapLabel, W / 2, mapY + mapSize + 52);
 
-      // 6. Bilgi Kartları (2×2 Grid)
-      const dateStr = new Date(order.created_at || Date.now()).toLocaleDateString('tr-TR', {
+      const dateLocale = state.lang === 'en' ? 'en-US' : 'tr-TR';
+      const dateStr = new Date(order.created_at || Date.now()).toLocaleDateString(dateLocale, {
         day: '2-digit', month: '2-digit', year: 'numeric'
       });
 
+      const blockUnit = state.lang === 'en' ? 'Blocks' : 'Blok';
       const cards = [
-        { label: 'KOORDİNATLAR', value: `X:${order.x}–${order.x + order.width} | Y:${order.y}–${order.y + order.height}` },
-        { label: 'ALAN BÜYÜKLÜĞÜ', value: `${order.blocks_count} Blok (${formatNumber(order.blocks_count * 100)} px²)` },
-        { label: 'TARİH', value: dateStr },
-        { label: 'ÜNİVERSİTE FONU KATKISI', value: formatTL(order.price_tl) }
+        { label: dict.deedCardCoords, value: `X:${order.x}–${order.x + order.width} | Y:${order.y}–${order.y + order.height}` },
+        { label: dict.deedCardSize, value: `${order.blocks_count} ${blockUnit} (${formatNumber(order.blocks_count * 100)} px²)` },
+        { label: dict.deedCardDate, value: dateStr },
+        { label: dict.deedCardFund, value: formatTL(order.price_tl) }
       ];
 
       const cardW = 415;
@@ -3344,26 +4008,25 @@
         const cx = startX + col * (cardW + gap);
         const cy = startY + row * (cardH + gap);
 
-        drawRoundedRect(c, cx, cy, cardW, cardH, 20);
-        c.fillStyle = 'rgba(17, 24, 43, 0.85)';
+        drawRoundedRect(c, cx, cy, cardW, cardH, 14);
+        c.fillStyle = 'rgba(17, 24, 43, 0.88)';
         c.fill();
-        c.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+        c.strokeStyle = 'rgba(148, 163, 184, 0.22)';
         c.lineWidth = 1.5;
         c.stroke();
 
         c.textAlign = 'left';
         c.fillStyle = '#8a9bb5';
-        c.font = '600 20px "Inter", sans-serif';
-        c.fillText(item.label, cx + 26, cy + 46);
+        c.font = '600 19px "JetBrains Mono", monospace';
+        c.fillText(item.label, cx + 24, cy + 46);
 
         c.fillStyle = idx === 3 ? '#10b981' : '#f8fafc';
-        c.font = '700 27px "JetBrains Mono", monospace';
-        c.fillText(item.value, cx + 26, cy + 94, cardW - 52);
+        c.font = '700 26px "JetBrains Mono", monospace';
+        c.fillText(item.value, cx + 24, cy + 94, cardW - 48);
       });
 
-      // 7. Alt İmza & Site Adresi
       c.textAlign = 'center';
-      drawRoundedRect(c, 160, 1615, W - 320, 74, 37);
+      drawRoundedRect(c, 130, 1615, W - 260, 74, 16);
       c.fillStyle = 'rgba(16, 185, 129, 0.14)';
       c.fill();
       c.strokeStyle = 'rgba(16, 185, 129, 0.45)';
@@ -3371,12 +4034,13 @@
       c.stroke();
 
       c.fillStyle = '#6ee7b7';
-      c.font = '600 24px "Inter", sans-serif';
-      c.fillText('🎓 Okul Öncesi Öğretmenliği Üniversite Fonuna Destek Oldu', W / 2, 1661);
+      c.font = '600 23px "Inter", sans-serif';
+      c.fillText(dict.deedFooterTag, W / 2, 1661);
 
+      const siteBrand = state.lang === 'en' ? SITE_CONFIG.SITE_NAME_EN : SITE_CONFIG.SITE_NAME_TR;
       c.fillStyle = '#ffffff';
-      c.font = '700 36px "Space Grotesk", sans-serif';
-      c.fillText(SITE_CONFIG.SITE_NAME, W / 2, 1766);
+      c.font = '700 36px "Chakra Petch", sans-serif';
+      c.fillText(siteBrand, W / 2, 1766);
 
       c.fillStyle = '#00f0ff';
       c.font = '600 26px "JetBrains Mono", monospace';
@@ -3386,7 +4050,7 @@
     }
 
     /* =========================================================================
-       13. DAHİLİ YÖNETİM (ADMIN) PANELİ
+       14. DAHİLİ YÖNETİM (ADMIN) PANELİ
        ========================================================================= */
     function checkAdminHash() {
       if (window.location.hash === '#admin') {
@@ -3414,11 +4078,11 @@
       if (!entered) return;
 
       dom.adminLoginBtn.disabled = true;
-      dom.adminLoginBtn.textContent = 'Doğrulanıyor...';
+      dom.adminLoginBtn.textContent = state.lang === 'en' ? 'Verifying...' : 'Doğrulanıyor...';
       try {
         const ok = await verifyAdminPasswordServer(entered);
         if (!ok) {
-          showToast('Yönetici şifresi hatalı.', 'error');
+          showToast(state.lang === 'en' ? 'Incorrect admin password.' : 'Yönetici şifresi hatalı.', 'error');
           return;
         }
         state.adminAuthed = true;
@@ -3427,16 +4091,17 @@
         dom.adminDashboard.style.display = 'flex';
         await loadAds();
         renderAdminList();
-        showToast('Yönetim paneline giriş yapıldı.', 'success');
+        showToast(state.lang === 'en' ? 'Signed in to admin panel.' : 'Yönetim paneline giriş yapıldı.', 'success');
       } catch (err) {
-        showToast(err.message || 'Giriş sırasında hata oluştu.', 'error');
+        showToast(err.message || 'Login error.', 'error');
       } finally {
         dom.adminLoginBtn.disabled = false;
-        dom.adminLoginBtn.textContent = 'Panele Giriş Yap';
+        dom.adminLoginBtn.textContent = t().adminLoginBtn;
       }
     });
 
     function renderAdminList() {
+      const dict = t();
       const pendingAds = state.ads.filter(a => a.status === 'pending');
       const approvedAds = state.ads.filter(a => a.status === 'approved');
 
@@ -3454,17 +4119,19 @@
           ? approvedAds
           : state.ads;
 
-      // En yeni sipariş üstte görünsün
       const sorted = [...list].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
       if (sorted.length === 0) {
         dom.adminOrderList.innerHTML = `
-          <div style="text-align:center; padding:32px 16px; color:var(--text-2); border:1px dashed var(--border); border-radius:12px;">
-            Bu sekmede gösterilecek sipariş bulunmuyor.
+          <div style="text-align:center; padding:32px 16px; color:var(--text-2); border:1px dashed var(--border); border-radius:8px;">
+            ${dict.adminEmpty}
           </div>
         `;
         return;
       }
+
+      const dateLocale = state.lang === 'en' ? 'en-US' : 'tr-TR';
+      const blockUnit = state.lang === 'en' ? 'blocks' : 'blok';
 
       dom.adminOrderList.innerHTML = sorted.map(ad => {
         const safeUrl = sanitizeUrl(ad.url) || '#';
@@ -3472,7 +4139,10 @@
           ? `<img src="${escapeHtml(ad.image_url)}" alt="Logo" />`
           : `<span style="color:${getContrastColor(ad.color || '#111827')}">${escapeHtml((ad.label || ad.title).slice(0, 6))}</span>`;
         const thumbBg = ad.image_url ? '#05070d' : (ad.color || '#111827');
-        const dateStr = ad.created_at ? new Date(ad.created_at).toLocaleString('tr-TR') : '-';
+        const dateStr = ad.created_at ? new Date(ad.created_at).toLocaleString(dateLocale) : '-';
+        const pkgText = ad.package_type === 'brand'
+          ? (state.lang === 'en' ? 'Brand Showcase' : 'Marka Vitrini')
+          : (state.lang === 'en' ? 'Personal' : 'Bireysel');
 
         return `
           <div class="admin-item">
@@ -3482,7 +4152,7 @@
                 <strong style="font-size:14px;">${escapeHtml(ad.title)}</strong>
                 <span class="mono" style="font-size:12px; color:var(--neon-cyan);">${escapeHtml(ad.order_code)}</span>
                 <span class="status-pill ${ad.status === 'approved' ? 'approved' : 'pending'}">
-                  ${ad.status === 'approved' ? 'Yayında' : 'Onay Bekliyor'}
+                  ${ad.status === 'approved' ? dict.adminStatusApproved : dict.adminStatusPending}
                 </span>
                 <span class="mono" style="font-size:12px; font-weight:700; color:#fff;">${formatTL(ad.price_tl)}</span>
               </div>
@@ -3491,16 +4161,16 @@
                 <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--neon-cyan);">${escapeHtml(ad.url)}</a>
               </div>
               <div class="mono" style="font-size:11.5px; color:var(--text-2);">
-                Koordinat: X:${ad.x}–${ad.x + ad.width}, Y:${ad.y}–${ad.y + ad.height} (${ad.blocks_count} blok) •
-                ${ad.package_type === 'brand' ? 'Marka Vitrini' : 'Bireysel'} • ${escapeHtml(dateStr)}
+                X:${ad.x}–${ad.x + ad.width}, Y:${ad.y}–${ad.y + ad.height} (${ad.blocks_count} ${blockUnit}) •
+                ${pkgText} • ${escapeHtml(dateStr)}
               </div>
             </div>
             <div class="admin-actions">
               ${ad.status === 'pending'
-                ? `<button type="button" class="btn btn-sm btn-success" data-approve-id="${escapeHtml(ad.id)}">✓ Onayla (Canlıya Al)</button>`
+                ? `<button type="button" class="btn btn-sm btn-success" data-approve-id="${escapeHtml(ad.id)}">${dict.adminApproveBtn}</button>`
                 : ''
               }
-              <button type="button" class="btn btn-sm btn-danger" data-delete-id="${escapeHtml(ad.id)}">✕ Reddet / Sil</button>
+              <button type="button" class="btn btn-sm btn-danger" data-delete-id="${escapeHtml(ad.id)}">${dict.adminDeleteBtn}</button>
             </div>
           </div>
         `;
@@ -3514,36 +4184,52 @@
       if (approveBtn) {
         const id = approveBtn.getAttribute('data-approve-id');
         approveBtn.disabled = true;
-        approveBtn.textContent = 'Onaylanıyor...';
+        approveBtn.textContent = state.lang === 'en' ? 'Approving...' : 'Onaylanıyor...';
         try {
           await approveAdById(id);
-          showToast('Sipariş onaylandı ve panoda canlıya alındı!', 'success');
+          showToast(
+            state.lang === 'en'
+              ? 'Order approved and now live on the billboard!'
+              : 'Sipariş onaylandı ve panoda canlıya alındı!',
+            'success'
+          );
         } catch (err) {
           showToast(err.message, 'error');
           approveBtn.disabled = false;
-          approveBtn.textContent = '✓ Onayla (Canlıya Al)';
+          approveBtn.textContent = t().adminApproveBtn;
         }
       }
 
       if (deleteBtn) {
         const id = deleteBtn.getAttribute('data-delete-id');
-        if (!confirm('Bu siparişi silmek ve blokları tekrar boşa çıkarmak istediğine emin misin?')) return;
+        const confirmMsg = state.lang === 'en'
+          ? 'Delete this order and release the blocks back to the board?'
+          : 'Bu siparişi silmek ve blokları tekrar boşa çıkarmak istediğine emin misin?';
+        if (!confirm(confirmMsg)) return;
         deleteBtn.disabled = true;
-        deleteBtn.textContent = 'Siliniyor...';
+        deleteBtn.textContent = state.lang === 'en' ? 'Deleting...' : 'Siliniyor...';
         try {
           await deleteAdById(id);
-          showToast('Sipariş silindi, bloklar tekrar boşa çıktı.', 'success');
+          showToast(
+            state.lang === 'en'
+              ? 'Order deleted and blocks released.'
+              : 'Sipariş silindi, bloklar tekrar boşa çıktı.',
+            'success'
+          );
         } catch (err) {
           showToast(err.message, 'error');
           deleteBtn.disabled = false;
-          deleteBtn.textContent = '✕ Reddet / Sil';
+          deleteBtn.textContent = t().adminDeleteBtn;
         }
       }
     });
 
     /* =========================================================================
-       14. OLAY DİNLEYİCİLERİ VE BAŞLATMA
+       15. OLAY DİNLEYİCİLERİ VE BAŞLATMA
        ========================================================================= */
+    dom.langTrBtn.addEventListener('click', () => setLanguage('tr'));
+    dom.langEnBtn.addEventListener('click', () => setLanguage('en'));
+
     dom.modeSelectBtn.addEventListener('click', () => setMode('select'));
     dom.modePanBtn.addEventListener('click', () => setMode('pan'));
 
@@ -3562,7 +4248,7 @@
     });
     dom.refreshBoardBtn.addEventListener('click', async () => {
       await loadAds();
-      showToast('Pano güncellendi.', 'success');
+      showToast(t().toastBoardUpdated, 'success');
     });
 
     dom.clearSelectionBtn.addEventListener('click', clearSelection);
@@ -3573,7 +4259,7 @@
         openOrderModal();
       } else {
         setMode('select');
-        showToast('Panoda boş bir bloğa tıkla veya sürükleyerek alanını seç.', 'info');
+        showToast(t().toastSelectFirst, 'info');
       }
     });
 
@@ -3584,12 +4270,10 @@
     });
     dom.hiddenAdminBtn.addEventListener('click', openAdminModal);
 
-    // Paket butonları
     dom.pkgIndividualBtn.addEventListener('click', () => setSelectedPackage('individual'));
     dom.pkgBrandBtn.addEventListener('click', () => setSelectedPackage('brand'));
     dom.autoExpandBrandBtn.addEventListener('click', autoExpandSelectionTo2x2);
 
-    // Renk paleti seçimi
     dom.colorSwatches.addEventListener('click', (e) => {
       const btn = e.target.closest('.swatch-btn');
       if (!btn) return;
@@ -3602,7 +4286,6 @@
       dom.colorSwatches.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
     });
 
-    // Logo sığdırma modu
     dom.logoFitToggle.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-fit]');
       if (!btn) return;
@@ -3611,25 +4294,23 @@
       btn.classList.add('active');
     });
 
-    // Kopyalama ve Tapu İndirme
     dom.copyOrderCodeBtn.addEventListener('click', () => {
-      copyToClipboard(dom.payOrderCode.textContent, 'Sipariş kodu');
+      copyToClipboard(dom.payOrderCode.textContent, t().copyLabelCode);
     });
     dom.copyIbanBtn.addEventListener('click', () => {
-      copyToClipboard(SITE_CONFIG.IBAN_NUMBER, 'IBAN');
+      copyToClipboard(SITE_CONFIG.IBAN_NUMBER, t().copyLabelIban);
     });
     dom.downloadDeedBtn.addEventListener('click', () => {
       if (!state.lastDeedDataUrl || !state.lastCreatedOrder) return;
       const a = document.createElement('a');
       a.href = state.lastDeedDataUrl;
-      a.download = `piksel-tapusu-${state.lastCreatedOrder.order_code}.png`;
+      a.download = `pixel-deed-${state.lastCreatedOrder.order_code}.png`;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast('Dijital Piksel Tapun indirildi!', 'success');
+      showToast(t().toastDeedDownloaded, 'success');
     });
 
-    // Admin Sekmeleri & Çıkış
     dom.adminFilterTabs.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-filter]');
       if (!btn) return;
@@ -3641,17 +4322,16 @@
 
     dom.adminRefreshBtn.addEventListener('click', async () => {
       await loadAds();
-      showToast('Sipariş listesi yenilendi.', 'success');
+      showToast(t().toastBoardUpdated, 'success');
     });
 
     dom.adminLogoutBtn.addEventListener('click', () => {
       state.adminAuthed = false;
       state.adminSecretSession = '';
       closeModal('adminModal');
-      showToast('Yönetici oturumu kapatıldı.', 'info');
+      showToast(state.lang === 'en' ? 'Signed out.' : 'Yönetici oturumu kapatıldı.', 'info');
     });
 
-    // Tüm Modalların Kapatma Butonları & Dışa Tıklama & ESC
     document.querySelectorAll('[data-close]').forEach(btn => {
       btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
     });
@@ -3675,6 +4355,7 @@
       if (IS_DEMO_MODE) {
         dom.demoBanner.classList.add('visible');
       }
+      await setLanguage(state.lang);
       resizeCanvas(true);
       await loadAds();
       checkAdminHash();
