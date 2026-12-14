@@ -757,19 +757,6 @@
       color: var(--text-1);
     }
 
-    .tiktok-bonus-badge {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(0, 240, 255, 0.14));
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: #f3e8ff;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      line-height: 1.45;
-    }
-
     .warn-box {
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.45);
@@ -1269,8 +1256,11 @@
             Merhaba. <strong>Okul Öncesi Öğretmenliği</strong> okuyan bir üniversite öğrencisiyim. Kira, kitap, ulaşım ve temel yaşam giderlerimi kimseye yük olmadan, kendi emeğim ve ürettiğim bir dijital proje üzerinden karşılamak için bu panoyu kurdum.
           </p>
           <div class="story-quote">
-            Burada bağış toplamıyorum; ortaya kalıcı bir dijital reklam vitrini, anı duvarı ve sosyal medya görünürlüğü koyuyorum.
+            Burada bağış toplamıyorum; ortaya kalıcı bir dijital reklam vitrini ve anı duvarı koyuyorum.
           </div>
+          <p>
+            Pano tam <strong>1.000 × 1.000 piksel</strong> boyutunda ve <strong>10×10 piksellik 10.000 bloktan</strong> oluşuyor. İster 1 blokluk bir öğrenci/anı izi bırakabilir, ister işletmenin logosunu 4+ blokluk vitrine yerleştirerek markanı kalıcı olarak sergileyebilirsin.
+          </p>
           <p>
             Her katkı doğrudan <strong>180.000 TL'lik yıllık üniversite fonu hedefine</strong> eklenir ve alım yaptığın anda sana özel koordinatlı <strong>Dijital Piksel Tapusu</strong> otomatik üretilir. Destek olan, paylaşan veya sadece meraktan gelip inceleyen herkese teşekkürler.
           </p>
@@ -1305,13 +1295,6 @@
           </thead>
           <tbody id="tierTableBody"></tbody>
         </table>
-
-        <div class="tiktok-bonus-badge">
-          <span style="font-size:18px;">🎬</span>
-          <div>
-            <strong>Marka / Esnaf Vitrini Bonusu (4+ Blok):</strong> Logonuzu 20×20 piksel ve üzeri bir alana yerleştirdiğinizde, günlük TikTok/Reels pano güncelleme videosunda markanız eklenirken hesabınız etiketlenir.
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -1336,14 +1319,6 @@
             <p>Logo yükle, web/Instagram linki ekle, vitrinde öne çık.</p>
             <span class="pkg-req">4+ Blok (20×20 px ve üzeri)</span>
           </button>
-        </div>
-
-        <!-- Marka Bonusu Rozeti -->
-        <div class="tiktok-bonus-badge" id="brandBonusBox" style="display:none;">
-          <span style="font-size:18px;">🎬</span>
-          <div>
-            <strong>Bonus Aktif:</strong> Günlük TikTok/Reels videosunda panoya yerleştirilirken markan/hesabın etiketlenme bonusu dahil!
-          </div>
         </div>
 
         <!-- 4 Bloktan Küçük Seçim Uyarısı -->
@@ -1548,7 +1523,7 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <div class="segmented" id="adminFilterTabs">
               <button type="button" class="active" data-filter="pending">Onay Bekleyenler</button>
-              <button type="button" data-filter="approved">Yayındakiler</button>
+              <button type="button" class="approved" data-filter="approved">Yayındakiler</button>
               <button type="button" data-filter="all">Tümü</button>
             </div>
             <div style="display:flex; gap:8px;">
@@ -1563,7 +1538,7 @@
     </div>
   </div>
 
-  <!-- Toast Bildirim Alanı -->
+  <!-- Toast Bildirimleri -->
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Tapu Çizimi İçin Gizli Canvas (1080x1920) -->
@@ -1573,7 +1548,7 @@
     /* =========================================================================
        1. KOLAY DÜZENLENEBİLİR CANLI YAPILANDIRMA SABİTLERİ
        ========================================================================= */
-    const SUPABASE_URL = 'https://mrnnfuynjcebadpackos.supabase.co';
+    const SUPABASE_URL = 'https://mrnnfuynjcebadpackos.supabase.co/rest/v1/';
     const SUPABASE_ANON_KEY = 'sb_publishable_ufVyDvqpq-blPht2yMRknQ_90EAdbim';
     const ADMIN_PASSWORD = 'Ozgur.1029';
     const SHOPIER_PAYMENT_URL = 'https://www.shopier.com/BURAYA_DUKKAN_LINKIN';
@@ -1756,7 +1731,6 @@
       // Order Modal
       pkgIndividualBtn: document.getElementById('pkgIndividualBtn'),
       pkgBrandBtn: document.getElementById('pkgBrandBtn'),
-      brandBonusBox: document.getElementById('brandBonusBox'),
       brandMinBlocksWarn: document.getElementById('brandMinBlocksWarn'),
       warnCurrentBlocks: document.getElementById('warnCurrentBlocks'),
       autoExpandBrandBtn: document.getElementById('autoExpandBrandBtn'),
@@ -2929,7 +2903,6 @@
       dom.pkgBrandBtn.classList.toggle('selected', pkg === 'brand');
 
       const isBrand = pkg === 'brand';
-      dom.brandBonusBox.style.display = isBrand ? 'flex' : 'none';
       dom.fieldLogoGroup.style.display = isBrand ? 'flex' : 'none';
       dom.fieldLabelGroup.style.display = isBrand ? 'none' : 'flex';
 
